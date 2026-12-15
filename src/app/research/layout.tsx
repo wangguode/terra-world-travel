@@ -4,14 +4,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "World Models Research & Knowledge Graph · TERRA-OASIS",
   description:
-    "Explore an interactive citation graph and technical deep-dives across 100+ World Models publications from DeepMind, OpenAI, NVIDIA, World Labs, and Wayve.",
+    "Explore synthetic spatial memory experiments and a working index of world model research.",
   alternates: {
     canonical: "/research",
   },
   openGraph: {
     title: "World Models Research & Knowledge Graph · TERRA-OASIS",
     description:
-      "Interactive citation network and deep-dive articles covering 100+ World Models papers (2024–2026).",
+      "Spatial memory experiments, reading notes and a working index of world model research.",
     url: "https://terra.statementflow.win/research",
     siteName: "TERRA-OASIS",
     type: "website",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "World Models Research & Knowledge Graph · TERRA-OASIS",
     description:
-      "Interactive citation network and deep-dive articles covering 100+ World Models papers (2024–2026).",
+      "Spatial memory experiments, reading notes and a working index of world model research.",
     images: ["/images/showcase/2-knowledge-graph.png"],
   },
 };

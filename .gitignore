@@ -57,3 +57,6 @@ assets/*.webm
 .taste-skill/
 .github/
 .env.local
+
+# Local Cloudflare state
+.wrangler/

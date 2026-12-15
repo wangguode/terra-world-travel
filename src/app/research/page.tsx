@@ -194,7 +194,7 @@ function ResearchContent() {
                     ? (lang === "en" ? "Knowledge Graph" : "学术知识图谱")
                     : viewMode === "blogs"
                     ? (lang === "en" ? "Deep-Dive Blogs" : "深度论文博客")
-                    : (lang === "en" ? "100+ Indexed Papers" : "100+ 篇文献库")}
+                    : (lang === "en" ? "Paper index" : "文献索引")}
                 </span>
               </>
             )}
@@ -235,7 +235,7 @@ function ResearchContent() {
                       : "text-[#515154] hover:text-[#1d1d1f]"
                   }`}
                 >
-                  {lang === "en" ? "100+ Papers" : "100 篇文献库"}
+                  {lang === "en" ? "Papers" : "文献"}
                 </button>
               </div>
             )}
@@ -292,22 +292,21 @@ function ResearchContent() {
                  ===================================================================== */}
               {viewMode === "graph" && (
                 <section className="space-y-8 terra-reveal">
-                  <div className="max-w-3xl space-y-2">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-[#f5f5f7] px-3.5 py-1 text-[13px] font-medium text-[#0071e3]">
-                      <span>Interactive Academic Universe</span>
-                      <span>·</span>
-                      <span>100+ Papers</span>
+                  <div className="grid gap-6 md:grid-cols-[1fr_340px] md:items-center">
+                    <div className="space-y-3">
+                      <h1 className="text-[32px] sm:text-[42px] font-semibold tracking-tight leading-[1.12]">
+                        {lang === "en" ? "World model research" : "世界模型研究"}
+                      </h1>
+                      <p className="text-[16px] text-[#515154] leading-relaxed">
+                        {lang === "en"
+                          ? "Select a node to read the notes. This index is a work in progress; check the original paper before citing."
+                          : "选择图谱节点查看阅读笔记。索引仍在校对中，引用前请核对论文原文。"}
+                      </p>
                     </div>
-                    <h1 className="text-[32px] sm:text-[46px] font-semibold text-[#1d1d1f] tracking-tight leading-[1.12]">
-                      {lang === "en"
-                        ? "Interactive Knowledge Graph of World Models"
-                        : "世界模型前沿学术星空知识图谱"}
-                    </h1>
-                    <p className="text-[16px] text-[#515154] leading-relaxed">
-                      {lang === "en"
-                        ? "Explore citation networks and thematic clusters across 100+ top publications (2024–2026). Click any node to open the full dedicated research article."
-                        : "自由拖拽探索全球 100+ 篇顶尖世界模型文献脉络。点击图谱中任意学术节点即可无缝打开该成果的专属深度研读长文。"}
-                    </p>
+                    <Link href="/research/rollouts" className="rounded-2xl bg-blue-50 border border-blue-100 p-5 hover:bg-blue-100 transition-colors">
+                      <span className="block text-blue-700 text-sm font-semibold">{lang === "en" ? "Experiment 085 · Spatial memory" : "实验 085 · 空间记忆"}</span>
+                      <span className="block mt-1 font-semibold">{lang === "en" ? "When routes change →" : "当记忆里的路变了 →"}</span>
+                    </Link>
                   </div>
 
                   {/* 交互知识图谱 */}

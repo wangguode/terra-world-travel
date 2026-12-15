@@ -1,0 +1,365 @@
+{
+  "conditions": {
+    "clean": {
+      "models": {
+        "frozen": {
+          "exact": 1906,
+          "open_loop": {
+            "correct": 31449,
+            "unknown": 1319,
+            "wrong": 0
+          }
+        },
+        "last": {
+          "exact": 2048,
+          "open_loop": {
+            "correct": 32768,
+            "unknown": 0,
+            "wrong": 0
+          }
+        },
+        "pooled": {
+          "exact": 2035,
+          "open_loop": {
+            "correct": 32654,
+            "unknown": 114,
+            "wrong": 0
+          }
+        },
+        "recent": {
+          "exact": 864,
+          "open_loop": {
+            "correct": 21074,
+            "unknown": 11694,
+            "wrong": 0
+          }
+        },
+        "recent_first": {
+          "exact": 2035,
+          "open_loop": {
+            "correct": 32654,
+            "unknown": 114,
+            "wrong": 0
+          }
+        }
+      },
+      "recent_first_vs": {
+        "last": {
+          "by_scene": {
+            "losses": 2,
+            "ties": 62,
+            "wins": 0
+          },
+          "delta_pp": -0.63
+        },
+        "pooled": {
+          "by_scene": {
+            "losses": 0,
+            "ties": 64,
+            "wins": 0
+          },
+          "delta_pp": 0.0
+        }
+      }
+    },
+    "noisy": {
+      "models": {
+        "frozen": {
+          "exact": 1749,
+          "open_loop": {
+            "correct": 29943,
+            "unknown": 2825,
+            "wrong": 0
+          }
+        },
+        "last": {
+          "exact": 1455,
+          "open_loop": {
+            "correct": 27572,
+            "unknown": 0,
+            "wrong": 5196
+          }
+        },
+        "pooled": {
+          "exact": 1970,
+          "open_loop": {
+            "correct": 32077,
+            "unknown": 691,
+            "wrong": 0
+          }
+        },
+        "recent": {
+          "exact": 672,
+          "open_loop": {
+            "correct": 18845,
+            "unknown": 13918,
+            "wrong": 5
+          }
+        },
+        "recent_first": {
+          "exact": 1961,
+          "open_loop": {
+            "correct": 32031,
+            "unknown": 691,
+            "wrong": 46
+          }
+        }
+      },
+      "recent_first_vs": {
+        "last": {
+          "by_scene": {
+            "losses": 2,
+            "ties": 16,
+            "wins": 46
+          },
+          "delta_pp": 24.71
+        },
+        "pooled": {
+          "by_scene": {
+            "losses": 1,
+            "ties": 63,
+            "wins": 0
+          },
+          "delta_pp": -0.44
+        }
+      }
+    },
+    "noisy_late_shift": {
+      "models": {
+        "frozen": {
+          "changed_edges": {
+            "correct": 0,
+            "unknown": 10,
+            "wrong": 118
+          },
+          "exact": 926,
+          "open_loop": {
+            "correct": 22167,
+            "unknown": 2825,
+            "wrong": 7776
+          },
+          "stable_gaps": {
+            "correct": 611,
+            "unknown": 29,
+            "wrong": 0
+          }
+        },
+        "last": {
+          "changed_edges": {
+            "correct": 0,
+            "unknown": 0,
+            "wrong": 128
+          },
+          "exact": 816,
+          "open_loop": {
+            "correct": 21125,
+            "unknown": 0,
+            "wrong": 11643
+          },
+          "stable_gaps": {
+            "correct": 587,
+            "unknown": 0,
+            "wrong": 53
+          }
+        },
+        "pooled": {
+          "changed_edges": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 126
+          },
+          "exact": 1010,
+          "open_loop": {
+            "correct": 23192,
+            "unknown": 691,
+            "wrong": 8885
+          },
+          "stable_gaps": {
+            "correct": 632,
+            "unknown": 8,
+            "wrong": 0
+          }
+        },
+        "recent": {
+          "changed_edges": {
+            "correct": 0,
+            "unknown": 40,
+            "wrong": 88
+          },
+          "exact": 414,
+          "open_loop": {
+            "correct": 15530,
+            "unknown": 13918,
+            "wrong": 3320
+          },
+          "stable_gaps": {
+            "correct": 453,
+            "unknown": 186,
+            "wrong": 1
+          }
+        },
+        "recent_first": {
+          "changed_edges": {
+            "correct": 0,
+            "unknown": 2,
+            "wrong": 126
+          },
+          "exact": 1007,
+          "open_loop": {
+            "correct": 23173,
+            "unknown": 691,
+            "wrong": 8904
+          },
+          "stable_gaps": {
+            "correct": 631,
+            "unknown": 8,
+            "wrong": 1
+          }
+        }
+      },
+      "recent_first_vs": {
+        "last": {
+          "by_scene": {
+            "losses": 3,
+            "ties": 24,
+            "wins": 37
+          },
+          "delta_pp": 9.33
+        },
+        "pooled": {
+          "by_scene": {
+            "losses": 1,
+            "ties": 63,
+            "wins": 0
+          },
+          "delta_pp": -0.15
+        }
+      }
+    },
+    "noisy_shift": {
+      "models": {
+        "frozen": {
+          "changed_edges": {
+            "correct": 0,
+            "unknown": 10,
+            "wrong": 118
+          },
+          "exact": 926,
+          "open_loop": {
+            "correct": 22167,
+            "unknown": 2825,
+            "wrong": 7776
+          },
+          "stable_gaps": {
+            "correct": 611,
+            "unknown": 29,
+            "wrong": 0
+          }
+        },
+        "last": {
+          "changed_edges": {
+            "correct": 103,
+            "unknown": 0,
+            "wrong": 25
+          },
+          "exact": 1452,
+          "open_loop": {
+            "correct": 27141,
+            "unknown": 0,
+            "wrong": 5627
+          },
+          "stable_gaps": {
+            "correct": 581,
+            "unknown": 0,
+            "wrong": 59
+          }
+        },
+        "pooled": {
+          "changed_edges": {
+            "correct": 8,
+            "unknown": 35,
+            "wrong": 85
+          },
+          "exact": 1070,
+          "open_loop": {
+            "correct": 23784,
+            "unknown": 2850,
+            "wrong": 6134
+          },
+          "stable_gaps": {
+            "correct": 634,
+            "unknown": 6,
+            "wrong": 0
+          }
+        },
+        "recent": {
+          "changed_edges": {
+            "correct": 80,
+            "unknown": 48,
+            "wrong": 0
+          },
+          "exact": 643,
+          "open_loop": {
+            "correct": 18367,
+            "unknown": 14384,
+            "wrong": 17
+          },
+          "stable_gaps": {
+            "correct": 423,
+            "unknown": 216,
+            "wrong": 1
+          }
+        },
+        "recent_first": {
+          "changed_edges": {
+            "correct": 80,
+            "unknown": 7,
+            "wrong": 41
+          },
+          "exact": 1592,
+          "open_loop": {
+            "correct": 28689,
+            "unknown": 944,
+            "wrong": 3135
+          },
+          "stable_gaps": {
+            "correct": 633,
+            "unknown": 6,
+            "wrong": 1
+          }
+        }
+      },
+      "recent_first_vs": {
+        "last": {
+          "by_scene": {
+            "losses": 19,
+            "ties": 17,
+            "wins": 28
+          },
+          "delta_pp": 6.84
+        },
+        "pooled": {
+          "by_scene": {
+            "losses": 0,
+            "ties": 10,
+            "wins": 54
+          },
+          "delta_pp": 25.49
+        }
+      }
+    }
+  },
+  "experiment": "TERRA 085 / synthetic symbolic open-loop",
+  "horizon": 16,
+  "paths_per_scene": {
+    "history": 16,
+    "recent": 8,
+    "test": 32
+  },
+  "seeds_inclusive": [
+    8500,
+    8563
+  ],
+  "test_paths_per_condition": 2048,
+  "test_steps_per_condition": 32768
+}

@@ -4,10 +4,11 @@
   <img src="./public/icon.png" width="96" height="96" alt="Terra-Oasis Logo" style="border-radius: 22px;" />
 </p>
 
-<p align="center">
-  <strong>浏览器端真实地球 3D 卫星地形与城市天际线漫游器 × 100+ 篇世界模型学术知识图谱</strong><br>
-  基于 MapLibre GL JS + Esri 全球卫星实景影像 + AWS Terrarium 3D 高程 + OpenFreeMap 3D 建筑，<strong>零 API Key、零计费依赖、纯前端 60 FPS 秒开</strong>。
-</p>
+[3D Earth](https://terra.statementflow.win/) · [Research index](https://terra.statementflow.win/research) · [Experiment 085](https://terra.statementflow.win/research/rollouts)
+
+**When routes change.** In 64 synthetic worlds, two hidden routes changed between exploration rounds. With a 10% probability of a wrong destination label, recent-first voting predicted all 16 steps correctly on 1,592 of 2,048 test paths, versus 1,070 for pooled voting. Without fresh observations after the change, it did not beat pooled voting. [Aggregate counts](./public/experiments/085.json)
+
+**当记忆里的路变了。** 在 64 个合成环境中，两条隐藏路线在两轮探索之间改道，探索标签有 10% 的概率出错。近期优先策略的 16 步全对率为 77.73%，合并投票为 52.25%。没有改道后的新观测时，近期优先没有优势。这是符号路线实验，不代表视觉生成或真实导航能力。
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-MIT-0071e3.svg" alt="License MIT">

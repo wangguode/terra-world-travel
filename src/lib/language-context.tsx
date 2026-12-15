@@ -1,6 +1,11 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 export type Language = "en" | "zh";
 
@@ -16,19 +21,31 @@ const LanguageContext = createContext<LanguageContextType>({
   toggleLang: () => {},
 });
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("terra_lang") as Language | null;
-      if (saved === "zh" || saved === "en") return saved;
-    }
+// Static exports render in English. Read the saved preference after hydration.
+const subscribe = () => () => {};
+const storedLanguage = (): Language => {
+  try {
+    return localStorage.getItem("terra_lang") === "zh" ? "zh" : "en";
+  } catch {
     return "en";
-  });
+  }
+};
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const saved = useSyncExternalStore(
+    subscribe,
+    storedLanguage,
+    (): Language => "en",
+  );
+  const [override, setOverride] = useState<Language | null>(null);
+  const lang = override ?? saved;
 
   const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    if (typeof window !== "undefined") {
+    setOverride(newLang);
+    try {
       localStorage.setItem("terra_lang", newLang);
+    } catch {
+      /* Keep the preference in memory when storage is blocked. */
     }
   };
 
