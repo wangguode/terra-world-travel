@@ -1,4 +1,34 @@
-# TERRA-OASIS · Earth and world models
+# TERRA · Tabletop robot motion prediction
+
+[**Open evaluation**](https://terra.statementflow.win/) · [Method](https://terra.statementflow.win/#method) · [For teams](https://terra.statementflow.win/#teams)
+
+[![TERRA · recorded block sorting and half-second predictions](./docs/terra-089.jpg)](https://terra.statementflow.win/)
+
+**089 · `/`** — Replay four recorded SO-101 tabletop tasks. Compare action tracking with holding still at 1, 6, 15 and 30 frames. Scrub the video or error plot, jump to the largest tracking error, and export every window as CSV. Switch between English and 中文 in the header.
+
+**桌面操作评测台**：在首页切换积木分拣、方块摆放、打开炉门和按下按钮。录像是真机记录，曲线是浏览器用已记录指令复算的夹爪位置误差。**没有运行 VLA、生成视频或控制真机**，不评估物体运动、策略成功率或闭环性能。方法见 `/#method`，团队试点见 `/#teams`。
+
+### What the numbers mean
+
+- [PBench-Real, Xia et al. (pinned revision)](https://huggingface.co/datasets/PBench/PBench-Real/tree/67f2def131a87093743a9be6e2e9642709c93d14) · [Apache-2.0](./public/experiments/089/LICENSE.txt). Episode 0 per scene, 1,707 frames at 30 Hz. TERRA transcoded the right-rear recordings without audio and [extracted XYZ](./public/experiments/089/trajectories.json) from `observation.eef_state` and `eef_action` (metres → mm, rounded to 0.001 mm). The video shows the endpoint, not a model input.
+- [Scoring code](./public/experiments/089/score.mjs): initialize both predictions at observed XYZ at `t`. Hold stays there. Tracking applies `p ← p + 0.35 × (target − p)` for recorded targets `t … t+h−1`, without reading intermediate observations. Average the Euclidean distance to observed XYZ at `t+h` over all `N−h` overlapping windows (stride 1). These windows are not independent trials.
+- **积木分拣 / desk01**：预测 15 帧（500 ms）时，550 个窗口的平均终点误差为动作跟随 **12.12 mm**、位置保持 **36.16 mm**。改为 1 帧则是 **4.26 mm** 和 **2.57 mm**。四段样本均出现排名反转，不能外推到整个数据集。
+
+### Verify 089
+
+```sh
+node --test scripts/verify-089.mjs  # offline: independent check of all 6,620 windows
+# With Chrome and npm run dev running in another terminal:
+WORLD_URL=http://localhost:3000 node scripts/verify-tabletop.mjs
+# Optional source audit: uv, curl, ffprobe and network on first run
+uv run --with duckdb python scripts/prepare-089.py --check
+```
+
+The [preparation script](./scripts/prepare-089.py) caches only source Parquet and MP4 files in `temp/tabletop/`. It checks pinned SHA-256 digests, frame indices, timestamps, video frame times and extracted data. Set `HF_ENDPOINT=https://hf-mirror.com` if the upstream host is unreachable. Omit `--check` to regenerate with FFmpeg and libx264. No model downloads.
+
+**Team pilot / 团队试点**：一个任务、两个策略版本。拟交付指令与观测对齐审计、分版本和步长的均值与 P95、高误差片段、CSV 与复算脚本。联系 [hello@statementflow.win](mailto:hello@statementflow.win)，先说明日志字段、采样率和误差容限，确认报价和数据处理方式前请勿发送私有轨迹。
+
+## Archive · Earth and world models
 
 [Fly over the Matterhorn](https://terra.statementflow.win/?flight=matterhorn) · [Compare DreamerV3 and PPO](https://terra.statementflow.win/research/dreamer) · [Test spatial memory](https://terra.statementflow.win/research/rollouts) · [Replay 088](https://terra.statementflow.win/research/observation) · [Reading list](https://terra.statementflow.win/research)
 
@@ -12,7 +42,7 @@
 
 [Spend the last observation](https://terra.statementflow.win/research/observation) on a disputed turn or keep the original schedule. In the replay, the check finds a change on a road this trip never takes. Across the same 64 synthetic worlds as 087, giving equal weight to persistent and temporary detours, the full-path hit rate was 71.29% with targeted checks, 66.60% with random checks and 64.82% with fixed sampling. The targeted advantage over fixed sampling was 6.47 percentage points (paired world bootstrap, 95% interval 4.74–8.13). Without a detour it was −0.34 points (−1.76 to 0.98). This is exploratory reuse of known worlds, not held-out navigation. [Per-world results](./public/experiments/088.json) · [Generator](./public/experiments/run-088.mjs)
 
-## Three different kinds of evidence
+## Archive evidence
 
 - **Published benchmark.** The [DreamerV3 authors](https://github.com/danijar/dreamerv3/tree/e01491fad6434b2245a3b8ca201dd7faedcc458c/scores) released Atari 100k scores. This viewer reuses their `bin_runs` function, not their model weights. Each point averages observations within a 20,000-frame interval per seed, then averages the available seeds. Of 26 games × 2 methods × 5 seeds × 20 intervals, 29 intervals had no observation and remain `null`. Check [Up n Down](https://terra.statementflow.win/research/dreamer#up_n_down) before comparing means. These are neither new training runs nor a reproduction of the paper’s overall benchmark statistic. [Paper](https://arxiv.org/abs/2301.04104) · [Data](./public/experiments/dreamer/atari.json) · [Upstream MIT notice](./public/experiments/dreamer/LICENSE.txt)
 - **Synthetic experiments.** In [085](https://terra.statementflow.win/research/rollouts), two routes changed in each of 64 worlds. With noisy labels and new observations, recent-first voting got 1,592 of 2,048 paths entirely right, versus 1,070 for pooled voting. Without fresh evidence it did not win. [086](https://terra.statementflow.win/research/rollouts#sampling) varies the observation budget. [087](https://terra.statementflow.win/research/rollouts#timing) fixes it at 64 observations. Late sampling beat spaced sampling when a midway detour persisted (+9.13 percentage points), but lost when it reverted (−5.42). The [standalone generator](./public/experiments/run-087.mjs) creates new seeded worlds rather than reconstructing 085. These are symbolic tasks, not real navigation tests. The [audit](./docs/085-audit.md) checks aggregate counts, not the unpublished environment generator.
@@ -20,7 +50,7 @@
 
 **中文入口**：[飞越马特洪峰](https://terra.statementflow.win/?flight=matterhorn)用真实影像和高程渲染地形；[公开基准](https://terra.statementflow.win/research/dreamer)可切换 26 款游戏、查看同一时间段内有多少次运行留下了记录；[路线改道实验](https://terra.statementflow.win/research/rollouts)检验旧记忆何时会误导判断。[采样时机实验](https://terra.statementflow.win/research/rollouts#timing)比较同等预算下早采、隔步采和晚采的差异。[第 088 号实验](https://terra.statementflow.win/research/observation)用最后一次采样换取一次主动复查，展示为什么查到了改道也可能帮不上这趟行程。合成实验不代表实地导航。
 
-## Verify the scores
+## Verify the archived scores
 
 From the repository root, using Python 3.10+ and network access. Both scripts accept a directory with the two upstream `.json.gz` files as their optional first argument. Inputs are checked against SHA-256 digests.
 

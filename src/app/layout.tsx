@@ -5,9 +5,9 @@ import { LanguageProvider } from "@/lib/language-context";
 // 全局 SEO 与 OpenGraph 基础元数据配置
 export const metadata: Metadata = {
   metadataBase: new URL("https://terra.statementflow.win"),
-  title: "TERRA-OASIS · Earth & World Model Research",
+  title: "TERRA · Tabletop Robot Motion Prediction",
   description:
-    "Explore Earth with satellite imagery, compare DreamerV3 and PPO on Atari 100k, and inspect spatial memory experiments.",
+    "Compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. Inspect errors frame by frame. No VLA inference.",
   alternates: {
     canonical: "/",
   },
@@ -20,27 +20,18 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "TERRA-OASIS · Earth & World Model Research",
+    title: "TERRA · Tabletop Robot Motion Prediction",
     description:
-      "Explore Earth with satellite imagery, compare DreamerV3 and PPO on Atari 100k, and inspect spatial memory experiments.",
+      "Compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. Inspect errors frame by frame. No VLA inference.",
     url: "https://terra.statementflow.win",
     siteName: "TERRA-OASIS",
     type: "website",
-    images: [
-      {
-        url: "/images/showcase/3-interactive-simulator.png",
-        width: 1200,
-        height: 630,
-        alt: "TERRA-OASIS Playable 3D World Simulator",
-      },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "TERRA-OASIS · Earth & World Model Research",
+    card: "summary",
+    title: "TERRA · Tabletop Robot Motion Prediction",
     description:
-      "Explore Earth with satellite imagery, compare DreamerV3 and PPO on Atari 100k, and inspect spatial memory experiments.",
-    images: ["/images/showcase/3-interactive-simulator.png"],
+      "Compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. Inspect errors frame by frame. No VLA inference.",
   },
   appleWebApp: {
     capable: true,

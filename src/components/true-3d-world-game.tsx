@@ -191,6 +191,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       route.hash = "";
     } else {
       route.searchParams.delete("flight");
+      if (!route.hash) route.hash = "hero-3d-world";
     }
     if (route.href !== window.location.href) window.history.replaceState(window.history.state, "", route);
   }, [activeId, isPilotMode, ready]);

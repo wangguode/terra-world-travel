@@ -31,6 +31,11 @@ export function AppleHeader({
         {/* 左侧品牌标识 */}
         <Link
           href="/"
+          onNavigate={isOverlay ? (event) => {
+            // Removing a query/hash on the same route via Link emits no hashchange.
+            event.preventDefault();
+            window.location.assign(window.location.pathname);
+          } : undefined}
           className={`flex items-center gap-2.5 text-[15px] sm:text-[16px] font-semibold tracking-tight transition hover:opacity-80 no-underline ${
             isOverlay ? "text-white" : "text-[#1d1d1f]"
           }`}

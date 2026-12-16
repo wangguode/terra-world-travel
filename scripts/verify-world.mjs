@@ -40,7 +40,7 @@ async function run() {
       if (msg.type() === "error") report.errors.push(msg.text());
     });
 
-    await page.goto(URL, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.goto(URL + "#hero-3d-world", { waitUntil: "domcontentloaded", timeout: 30000 });
 
     // 1. 验证默认开屏：3D 太空地球全景
     await expect(page.getByRole("status").filter({ hasText: "轨道卫星全景" })).toBeVisible({
