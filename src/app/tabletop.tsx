@@ -86,6 +86,8 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
   const { windows, mean, holdMean, worst } = result;
   const [end, setEnd] = useState<number>(scene.start);
   const [playing, setPlaying] = useState(false);
+  const [ready, setReady] = useState(false);
+  const requested = useRef<number>(scene.start);
   const [failed, setFailed] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const w = windows[end - h];
@@ -97,9 +99,30 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
 
   useEffect(() => {
     const player = video.current!;
-    player.preload = "auto";
-    player.currentTime = (scene.start + 0.5) / fps;
-    if (player.error) setFailed(true);
+    // The static host may ignore Range. These short, curated clips (<3 MB)
+    // must be fully seekable so the first displayed frame matches the chart.
+    const controller = new AbortController();
+    let objectURL: string | undefined;
+    async function loadClip() {
+      try {
+        const response = await fetch(`${folder}/${scene.id}.mp4`, { signal: controller.signal });
+        if (!response.ok) throw new Error("Clip unavailable");
+        const clip = await response.blob();
+        if (controller.signal.aborted) return;
+        objectURL = URL.createObjectURL(clip);
+        player.src = objectURL;
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      }
+    }
+    void loadClip();
+    return () => {
+      controller.abort();
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+      if (objectURL) URL.revokeObjectURL(objectURL);
+    };
   }, [scene]);
 
   useEffect(() => {
@@ -120,7 +143,8 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
     player.pause();
     setPlaying(false);
     setEnd(frame);
-    player.currentTime = (frame + 0.5) / fps;
+    requested.current = frame;
+    if (player.readyState >= 1) player.currentTime = (frame + 0.5) / fps;
   }
   function toggle() {
     const player = video.current!;
@@ -134,16 +158,18 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
       <div className={s.columns}>
         <div className={s.viewer}>
           <div className={s.movie}>
-            <video ref={video} src={`${folder}/${scene.id}.mp4`} muted playsInline preload="none"
+            <video ref={video} data-scene={scene.id} poster={ready || end === scene.start ? `${folder}/${scene.id}.jpg` : undefined} muted playsInline preload="auto"
+              onLoadedMetadata={e => { e.currentTarget.currentTime = (requested.current + 0.5) / fps; }}
+              onSeeked={() => setReady(true)}
               aria-label={scene.task[lang === "en" ? 0 : 1]} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
               onEnded={() => setEnd(last)} onError={() => setFailed(true)} />
-            <button className={s.surface} onClick={toggle} disabled={failed} tabIndex={-1} aria-hidden="true" />
-            <div className={s.camera}><span><i/>{t("Recorded", "真机录像")} · SO-101</span><span>{t("Right rear", "右后视角")} &nbsp; / &nbsp; 30 FPS</span></div>
+            <button className={s.surface} onClick={toggle} disabled={!ready || failed} tabIndex={-1} aria-hidden="true" />
+            <div className={s.camera}><span><i/>{failed ? t("Offline", "不可用") : ready ? t("Recorded", "真机录像") : t("Loading", "加载中")} · SO-101</span><span>{t("Right rear", "右后视角")} &nbsp; / &nbsp; 30 FPS</span></div>
             {failed && <p role="status">{t("Video unavailable. The trajectory still works.", "视频不可用，仍可查看轨迹。")}</p>}
             <div className={s.controls}>
               <input type="range" min={h} max={last} value={end} onChange={e => seek(e.target.valueAsNumber)}
                 aria-label={t("Playback frame", "回放帧")} style={{ backgroundSize: `${100 * (end - h) / (last - h)}% 100%` }} />
-              <button className={s.play} disabled={failed} onClick={toggle} aria-label={playing ? t("Pause", "暂停") : t("Play", "播放")}>
+              <button className={s.play} disabled={!ready || failed} onClick={toggle} aria-label={playing ? t("Pause", "暂停") : t("Play", "播放")}>
                 {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
               </button>
               <button disabled={end === h} onClick={() => seek(end - 1)} aria-label={t("Previous frame", "上一帧")}><ChevronLeft size={19}/></button>

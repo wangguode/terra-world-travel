@@ -6,14 +6,14 @@ const base = process.env.WORLD_URL || 'http://localhost:3000';
 const browser = await chromium.launch({ channel: 'chrome', args: ['--window-size=1600,1200'] });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 850 } });
-  page.setDefaultTimeout(10000);
+  page.setDefaultTimeout(60000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const button = name => page.getByRole('button', { name, exact: typeof name === 'string' });
   const frame = page.getByRole('slider').first();
   const ready = scene => page.waitForFunction(id => {
     const v = document.querySelector('video');
-    return v?.currentSrc.endsWith(`/${id}.mp4`) && v.readyState >= 2 && !v.seeking &&
+    return v?.dataset.scene === id && v.currentSrc.startsWith('blob:') && v.readyState >= 2 && !v.seeking &&
       Math.floor(v.currentTime * 30) === document.querySelector('input[type=range]').valueAsNumber;
   }, scene);
   const shot = async name => {
@@ -22,6 +22,8 @@ try {
   };
   await page.goto(base);
   await shot('en');
+  await expect(frame).toHaveValue('202');
+  await expect(page.locator('video')).toHaveAttribute('poster', /desk01\.jpg$/);
   const values = page.locator('#evaluation section strong');
   await expect(values).toHaveText(['12.12', '36.16']);
   await button('1f').click();
