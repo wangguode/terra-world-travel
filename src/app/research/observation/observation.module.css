@@ -1,0 +1,58 @@
+:global(html):has(.page) { background: #f7fafc; }
+.page {
+  --ink: #112c47; --muted: #4e6278; --rule: #dbe6ef; --blue: #185bcb;
+  background: linear-gradient(145deg, #eff8ff, #fcfdff 39%, #f6fafc);
+  color: var(--ink); min-height: 100vh; padding: 0 max(5vw, (100% - 1160px)/2) 80px;
+  font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.page nav, .page a, .page button, .meta, .scrub, .files, .readout { display: flex; align-items: center; gap: 9px; }
+.page nav { height: 74px; border-bottom: 1px solid var(--rule); gap: 26px; font-size: 14px; font-weight: 600; }
+.page nav a:first-child { margin-right: auto; letter-spacing: .12em; font-size: 17px; }
+.page button { cursor: pointer; }
+.page button:disabled { opacity: .4; cursor: default; }
+.page nav button:hover, .page a:hover { color: var(--blue); text-decoration: underline; }
+.page header { margin: 46px 0 30px; }
+.kicker { color: var(--blue); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; white-space: pre-wrap; }
+.page h1 { font-weight: 650; font-size: clamp(36px, 4.4vw, 64px); margin-top: 12px; letter-spacing: -.043em; text-wrap: balance; }
+.page p { color: var(--muted); line-height: 1.65; margin-top: 12px; }
+.page header p { font-size: 18px; max-width: 800px; text-wrap: pretty; }
+.lab { background: white; border: 1px solid var(--rule); box-shadow: 0 12px 36px #3153800c; border-radius: 22px; display: grid; grid-template-columns: minmax(0,1fr) 320px; overflow: hidden; }
+.plot, .lab aside { padding: 26px; }
+.plot { background: linear-gradient(125deg,#fff,#f2f9ff); display: flex; flex-direction: column; justify-content: space-between; }
+.meta, .readout { justify-content: space-between; flex-wrap: wrap; }
+.meta span, .lab small { font-size: 13px; color: var(--muted); }
+.plot svg[role] { display: block; width: 100%; margin: 12px 0; }
+.scrub { font-size: 14px; font-weight: 600; gap: 16px; }
+.scrub span { min-width: 90px; }
+.scrub input { min-width: 0; flex: 1; accent-color: var(--blue); }
+.scrub button { padding: 6px; }
+.lab aside { border-left: 1px solid var(--rule); font-size: 14px; min-height: 362px; }
+.page h2 { font-size: clamp(24px, 2.5vw, 34px); font-weight: 650; line-height: 1.24; }
+.lab h2 { font-size: 21px; margin-bottom: 20px; }
+.lab aside button { width: 100%; font-weight: 600; border: 1px solid #cbdbe9; border-radius: 11px; padding: 12px 14px; margin: 10px 0; }
+.lab aside button:hover { border-color: var(--blue); }
+.lab aside button:last-of-type[aria-pressed=false] { background: #edf5ff; color: #174fa9; }
+.lab aside button[aria-pressed=true] { background: var(--blue); color: white; border-color: var(--blue); }
+.lab aside p { margin: 15px 0 8px; }
+.readout { font-size: 13px; }
+.readout b { font-family: monospace; }
+.results { margin: 46px 0; }
+.wrap { overflow-x: auto; margin: 22px 0 16px; background: white; border-radius: 16px; border: 1px solid var(--rule); }
+.wrap table { width: 100%; text-align: right; white-space: nowrap; font-size: 15px; }
+.wrap th, .wrap td { padding: 14px 22px; }
+.wrap thead { background: #f1f6fb; font-size: 14px; color: var(--muted); }
+.wrap th:first-child { text-align: left; }
+.wrap tbody tr { border-top: 1px solid var(--rule); }
+.wrap tbody tr:nth-child(3) { background: #edfaf6; color: #066359; }
+.wrap b { margin-right: 8px; }
+.method { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; border-top: 1px solid var(--rule); padding-top: 32px; }
+.method h2 { font-size: 22px; }
+.method code { display: block; margin: 12px 0; font-size: 14px; }
+.files { flex-wrap: wrap; gap: 16px; color: var(--blue); font-size: 14px; font-weight: 600; }
+@media(max-width: 960px) {
+  .lab, .method { grid-template-columns: 100%; gap: 0; }
+  .method > div+div { margin-top: 24px; }
+  .lab aside { border: none; border-top: 1px solid var(--rule); min-height: 0; }
+  .plot, .lab aside { padding: 18px; }
+  .page nav { gap: 14px; }
+}

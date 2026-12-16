@@ -38,10 +38,10 @@ export default function HomePage() {
       detail: t("Accuracy at 5 sampling rates", "五种采样频率下的预测准确率"),
     },
     {
-      href: "/research/rollouts#timing",
-      label: t("Experiment 087", "合成实验 087"),
-      title: t("When to sample?", "何时采样？"),
-      detail: t("64 observations · 3 schedules", "同样观测 64 次，比较三种时机"),
+      href: "/research/observation",
+      label: t("Experiment 088", "合成实验 088"),
+      title: t("One last look?", "出发前再看一眼？"),
+      detail: t("Replay two routes · 3 strategies", "回放两条路径，比较三种采样策略"),
     },
   ];
 

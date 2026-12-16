@@ -97,6 +97,7 @@ export default function Rollouts() {
             <div className={s.jump}>
               <a href="#sampling">{t("086 · How much new evidence is enough? ↓", "086 · 需要多少新观测？ ↓")}</a>
               <a href="#timing">{t("087 · When should we sample? ↓", "087 · 何时采样？ ↓")}</a>
+              <Link href="/research/observation">{t("088 · One last look? →", "088 · 出发前再看一眼？ →")}</Link>
             </div>
           </div>
           <svg
