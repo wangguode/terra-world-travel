@@ -60,6 +60,24 @@ async function run() {
     const dayShot = path.join(OUT_DIR, "earth-pilot-matterhorn-day-1440.png");
     await page.screenshot({ path: dayShot });
     report.screenshots.push(dayShot);
+
+    // Reload at the fixed 1440×900 pilot pose, excluding the globe fly-in.
+    // Count distinct Esri tiles, not bytes: some responses may be cached.
+    const imagery = new Map();
+    const trackImagery = (response) => {
+      const tile = response.url().match(/\/World_Imagery\/MapServer\/tile\/(\d+)\/\d+\/\d+/);
+      if (tile && response.ok()) imagery.set(tile[0], Number(tile[1]));
+    };
+    page.on("response", trackImagery);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitForTerrain();
+    page.off("response", trackImagery);
+    await expect(compass.locator("strong")).toContainText("232°");
+    const detailed = [...imagery.values()].filter(z => z >= 14).length;
+    report.checks.matterhornLod = { tiles: imagery.size, zoom14Plus: detailed };
+    // Allow variance around ~106 total / ~46 detailed; the old double pass was ~170 / ~25.
+    expect(imagery.size).toBeLessThanOrEqual(135);
+    expect(detailed).toBeGreaterThanOrEqual(32);
     const start = await coords.textContent();
 
     // 3. 真实按住 W + Shift 向前物理加速飞行 1.2 秒，验证位移与航速

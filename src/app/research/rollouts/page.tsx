@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Rollouts from "./rollouts";
 
-const title = "When routes change · TERRA 085 & 086";
+const title = "When routes change · TERRA 085–087";
 const description =
-  "Compare three ways to recover missing routes across 64 synthetic worlds. Explore 16-step predictions with and without fresh observations.";
+  "Compare memory rules, observation budgets and sampling schedules on synthetic routes. See when waiting helps or hurts 16-step predictions.";
 const url = "/research/rollouts";
 export const metadata: Metadata = {
   title,

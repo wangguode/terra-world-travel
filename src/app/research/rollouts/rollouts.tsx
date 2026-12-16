@@ -6,6 +6,7 @@ import { ArrowLeft, Download, Globe2, Languages } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import report from "../../../../public/experiments/085.json";
 import sampling from "../../../../public/experiments/086.json";
+import Timing from "./timing";
 import s from "./report.module.css";
 
 type Scenario = keyof typeof report.conditions;
@@ -93,9 +94,10 @@ export default function Rollouts() {
                 "地图和最新观测发生冲突时，模型该相信哪一个？我们在 64 个合成环境中比较了三种策略。",
               )}
             </p>
-            <a className={s.jump} href="#sampling">
-              {t("086 · How much new evidence is enough? ↓", "086 · 需要多少新观测？ ↓")}
-            </a>
+            <div className={s.jump}>
+              <a href="#sampling">{t("086 · How much new evidence is enough? ↓", "086 · 需要多少新观测？ ↓")}</a>
+              <a href="#timing">{t("087 · When should we sample? ↓", "087 · 何时采样？ ↓")}</a>
+            </div>
           </div>
           <svg
             viewBox="0 0 320 148"
@@ -271,6 +273,7 @@ export default function Rollouts() {
             <a download href="/experiments/086.json"><Download size={16} />{t("Download 086 results (JSON)", "下载 086 聚合结果（JSON）")}</a>
           </div>
         </section>
+        <Timing t={t} />
       </div>
     </main>
   );

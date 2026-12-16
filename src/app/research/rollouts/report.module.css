@@ -281,13 +281,15 @@
   }
 }
 .jump {
-  display: inline-block;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
   margin-top: 16px;
   font-size: 15px;
   font-weight: 600;
   color: var(--blue);
 }
-.jump:hover { text-decoration: underline; }
+.jump a:hover { text-decoration: underline; }
 .sampling {
   margin-top: 52px;
   padding-top: 42px;
@@ -351,4 +353,86 @@
 @media (max-width: 690px) {
   .sampling .panel { overflow-x: auto; padding: 16px; }
   .results { min-width: 570px; }
+}
+
+.timing {
+  min-width: 0;
+  --mark: var(--blue);
+  --band: #81b4ff;
+}
+.timing .negative {
+  --mark: #a3401a;
+  --band: #efaa86;
+}
+.timing tbody th { font-weight: 550; }
+.timing strong { color: var(--mark); }
+.timing small {
+  display: inline-block;
+  min-width: 110px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.timing th small { padding-left: 12px; }
+.early, .spaced, .late {
+  display: block;
+  width: 48px;
+  height: 7px;
+  margin: 0 0 6px auto;
+  border-radius: 1px;
+  background: linear-gradient(to right, var(--blue) 50%, #e1ebf9 50%);
+}
+.spaced { background-size: 6px 100%; background-position: 3px; }
+.late { transform: scaleX(-1); }
+.timing .interval .scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  font-size: 12px;
+}
+.timing .scale span { position: static; transform: none; background: none; height: auto; }
+.timing td.interval div::before {
+  content: "";
+  position: absolute;
+  inset: -9px auto -9px 50%;
+  border-left: 1px solid #9aafcb;
+}
+.timing td.interval span { background: var(--band); }
+.timing .interval i { background: var(--mark); }
+.boundary {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.protocol { margin-top: 24px; }
+.protocol summary { cursor: pointer; font-weight: 600; }
+.protocol p { max-width: 80ch; margin-top: 12px; color: var(--muted); }
+.protocol code { display: inline-block; font-size: 14px; }
+.files, .files a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 550;
+}
+.files { flex-wrap: wrap; gap: 0 24px; margin-top: 8px; }
+.files a { min-height: 42px; }
+.files a:hover { text-decoration: underline; }
+@media (max-width: 690px) {
+  .timing small { display: block; min-width: 0; font-size: 11px; white-space: nowrap; }
+  .timing, .timing thead th { font-size: clamp(12px, 3.3vw, 14px); }
+  .timing :is(th,td) { padding: 10px 2px; }
+  .timing th small { padding-left: 0; }
+  .timing th:first-child { width: 25%; }
+  .early, .spaced, .late { width: 32px; height: 6px; }
+  .spaced { background-size: 4px 100%; background-position: 2px; }
+  .timing caption { font-size: 16px; }
+  .boundary { font-size: 14px; }
+}
+@media (max-width: 370px) {
+  .sampling .timingPanel { padding-inline: 8px; }
+  .timing :is(th,td) { padding-inline: 1px; }
+  .timing caption { font-size: 14px; }
 }

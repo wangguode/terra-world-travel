@@ -23,19 +23,25 @@ export default function HomePage() {
       href: "/research/dreamer",
       label: t("Published benchmark", "公开基准"),
       title: t("DreamerV3 vs PPO", "DreamerV3 与 PPO"),
-      detail: t("Atari 100k · Learning curves for 26 games", "Atari 100k · 26 款游戏的训练曲线"),
+      detail: t("Atari 100k · 26 games", "Atari 100k · 26 款游戏的训练曲线"),
     },
     {
       href: "/research/rollouts",
-      label: t("Synthetic experiment 085", "合成实验 085"),
+      label: t("Experiment 085", "合成实验 085"),
       title: t("When routes change", "当记忆里的路变了"),
-      detail: t("Three memory strategies · 64 worlds", "在 64 个环境中比较三种记忆策略"),
+      detail: t("3 strategies · 64 worlds", "在 64 个环境中比较三种记忆策略"),
     },
     {
       href: "/research/rollouts#sampling",
-      label: t("Synthetic experiment 086", "合成实验 086"),
-      title: t("How much new evidence is enough?", "需要多少新观测？"),
-      detail: t("Path accuracy at five sampling rates", "查看五种采样频率下的路径预测准确率"),
+      label: t("Experiment 086", "合成实验 086"),
+      title: t("How much to sample?", "需要多少新观测？"),
+      detail: t("Accuracy at 5 sampling rates", "五种采样频率下的预测准确率"),
+    },
+    {
+      href: "/research/rollouts#timing",
+      label: t("Experiment 087", "合成实验 087"),
+      title: t("When to sample?", "何时采样？"),
+      detail: t("64 observations · 3 schedules", "同样观测 64 次，比较三种时机"),
     },
   ];
 

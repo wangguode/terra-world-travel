@@ -358,10 +358,13 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
         setReady(true);
       }
     });
-    map.on("load", () => {
-      map.setSourceTileLodParams(4, 2, "satellite");
-      setReady(true);
+    // Apply before the first tile pass, including direct ?flight= entries. At 78°
+    // pitch, let the horizon use coarser tiles so nearby slopes keep detail
+    // within the same 2:1 high-pitch tile budget. Leave both DEM sources alone.
+    map.on("style.load", () => {
+      map.setSourceTileLodParams(8, 2, "satellite");
     });
+    map.on("load", () => setReady(true));
     // Only request a DEM near the surface. A 1:1 vertical scale also keeps elevation readings in metres.
     map.on("zoom", () => {
       if (!map.getSource("terrainDem")) return;
