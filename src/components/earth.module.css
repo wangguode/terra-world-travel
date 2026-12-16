@@ -3,7 +3,7 @@
 }
 .info, .tools, .dock, .credits { position:absolute; z-index:20; color:white; }
 .info { text-shadow: 0 2px 12px #020711; pointer-events:none; }
-.info h1 { font-size:clamp(36px,4.6vw,80px); margin:10px 0 12px; font-weight:580; letter-spacing:-.054em; overflow-wrap:anywhere; }
+.info h1 { font-size:clamp(36px,min(4.6vw,8.6dvh),70px); margin:10px 0 12px; font-weight:580; letter-spacing:-.054em; overflow-wrap:anywhere; }
 .mode { color:#81efd3; font-size:12px; letter-spacing:.15em; text-transform:uppercase; font-weight:600; }
 .coords { font:13px/1.9 ui-monospace,monospace; color:#c1d4ec; min-height:25px; }
 .info p { font-size:13px; color:#ccd5e3; margin-top:14px; }
@@ -23,7 +23,6 @@
 .credits { bottom:12px; width:100%; text-align:center; color:#b4c1d1; font-size:11px; pointer-events:none; text-shadow:0 1px 4px black; }
 @media (max-width:1050px) {
  .dock button { flex-direction:column; gap:4px; padding:8px 11px; font-size:12px; }
-
  .coords { font-size:11px; }
 }
 @media (max-width:759px) {
@@ -68,7 +67,7 @@
   cursor:pointer; border-bottom:1px solid #cbe2ff24;
 }
 .launch button svg { color:#9bb9d4; }
-.launch button svg:last-child { margin-left:auto; }
+.launch button svg + svg { margin-left:auto; }
 .launch button:hover { background:#ffffff12; }
 .launch button:first-child {
   margin-bottom:8px; justify-content:center; padding:13px 8px; border:0;
@@ -98,7 +97,13 @@
 @media (max-width:940px) {
   .explorer { --study-height:160px; }
   .intro { width:205px; }
+  .studies { align-items:stretch; padding-block:18px; }
   .launch button { font-size:14px; }
+}
+@media (min-width:760px) and (max-height:700px) {
+  .intro h1 { font-size:42px; margin:5px 0; }
+  .launch { margin-top:16px; }
+  .launch button { padding-block:9px; }
 }
 @media (max-width:759px) {
   .overview { height:100dvh; min-height:640px; }
@@ -106,7 +111,7 @@
   .launch { position:absolute; inset:auto 0 0; grid-template-columns:1fr 1fr; gap:3px; padding:5px; border-radius:18px; background:#081321ef; }
   .launch button { font-size:13px; padding:9px 5px; justify-content:center; gap:6px; border:none; }
   .launch button:first-child { grid-column:1 / -1; margin:0; padding:10px; }
-  .launch button svg:last-child { display:none; }
+  .launch button svg + svg { display:none; }
   .overview .tools { bottom:190px; }
   .studies { grid-template-columns:1fr; padding:6px 5%; }
   .studies a { padding:18px 32px 18px 0; }

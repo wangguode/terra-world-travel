@@ -186,8 +186,12 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
   useEffect(() => {
     if (!ready) return;
     const route = new URL(window.location.href);
-    if (isPilotMode && activeId !== "globe") route.searchParams.set("flight", activeId);
-    else route.searchParams.delete("flight");
+    if (isPilotMode && activeId !== "globe") {
+      route.searchParams.set("flight", activeId);
+      route.hash = "";
+    } else {
+      route.searchParams.delete("flight");
+    }
     if (route.href !== window.location.href) window.history.replaceState(window.history.state, "", route);
   }, [activeId, isPilotMode, ready]);
 
@@ -579,11 +583,13 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     };
   }, []);
 
+  const currentPreset = EARTH_PRESETS.find((p) => p.id === activeId) ?? EARTH_PRESETS[0];
+
   const flyToPreset = (preset: EarthPreset) => {
-    setActiveId(preset.id);
     const map = mapRef.current;
     if (!map) return;
 
+    setActiveId(preset.id);
     map.setCenterClampedToGround(true);
     if (preset.isOrbit) {
       setIsPilotMode(false);
@@ -657,8 +663,6 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     }
   };
 
-  const currentPreset = EARTH_PRESETS.find((p) => p.id === activeId) ?? EARTH_PRESETS[0];
-
   if (renderError) {
     return (
       <div role="alert" className="mx-auto max-w-xl px-8 pt-36 pb-20 text-center text-white">
@@ -673,11 +677,17 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     <nav hidden={minimal} className={overview ? ui.launch : ui.dock} aria-label={t("Destinations", "目的地")}>
       {(overview ? FLIGHTS : EARTH_PRESETS).map((preset) => {
         const primary = overview && preset === FLIGHTS[0];
-        const Icon = primary ? Plane : preset.isOrbit ? Globe2 : ["manhattan", "hongkong"].includes(preset.id) ? Building2 : Mountain;
+        const city = preset.id === "manhattan" || preset.id === "hongkong";
+        const Icon = primary ? Plane : preset.isOrbit ? Globe2 : city ? Building2 : Mountain;
         const name = t(preset.english, preset.label);
         return (
-          <button key={preset.id} disabled={!ready} aria-pressed={overview ? undefined : activeId === preset.id}
-            onClick={() => flyToPreset(preset)}>
+          <button
+            key={preset.id}
+            disabled={!ready}
+            aria-label={overview && !primary ? t(`Fly over ${name}`, `飞越${name}`) : undefined}
+            aria-pressed={overview ? undefined : activeId === preset.id}
+            onClick={() => flyToPreset(preset)}
+          >
             <Icon size={17} aria-hidden />
             {primary ? `${t("Free flight", "自由驾驶")} · ${name}` : name}
             {overview && !primary && <ArrowUpRight size={15} aria-hidden />}
@@ -740,13 +750,13 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
           {telemetry && <>{telemetry.lat}　{telemetry.lon}</>}
         </div>
         {overview ? (
-          <p>{t("Satellite imagery & elevation", "卫星影像与地形高程")}</p>
+          <p>{t("Satellite imagery & terrain", "卫星影像与地形数据")}</p>
         ) : (
           <button className={ui.pilot} onClick={togglePilotMode} disabled={!ready}>
             <Plane size={17} />{isPilotMode ? t("Exit flight", "退出驾驶") : t("Free flight", "自由驾驶")}
           </button>
         )}
-        <p>{isPilotMode ? t("WASD move · Q/E turn · Space/F climb & descend", "WASD 移动 · Q/E 转向 · 空格/F 升降") : t("Drag to move · Scroll to zoom", "拖动平移 · 滚轮缩放")}</p>
+        <p>{isPilotMode ? t("WASD move · Q/E turn · Space/F up/down", "WASD 移动 · Q/E 转向 · 空格/F 升降") : t("Drag to move · Scroll to zoom", "拖动平移 · 滚轮缩放")}</p>
         {overview && destinations}
       </div>
       <div className={ui.tools}>

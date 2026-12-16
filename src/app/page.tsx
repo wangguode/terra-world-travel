@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import earth from "@/components/earth.module.css";
-import { useRouter } from "next/navigation";
 import True3DWorldGame from "@/components/true-3d-world-game";
 import { useLanguage } from "@/lib/language-context";
 import { AppleHeader } from "@/components/apple-header";
@@ -29,13 +29,13 @@ export default function HomePage() {
       href: "/research/rollouts",
       label: t("Synthetic experiment 085", "合成实验 085"),
       title: t("When routes change", "当记忆里的路变了"),
-      detail: t("Compare three memory strategies in 64 worlds", "在 64 个环境中比较三种记忆策略"),
+      detail: t("Three memory strategies · 64 worlds", "在 64 个环境中比较三种记忆策略"),
     },
     {
       href: "/research/rollouts#sampling",
       label: t("Synthetic experiment 086", "合成实验 086"),
       title: t("How much new evidence is enough?", "需要多少新观测？"),
-      detail: t("Check accuracy at five sampling rates", "查看五种采样频率下的路径预测准确率"),
+      detail: t("Path accuracy at five sampling rates", "查看五种采样频率下的路径预测准确率"),
     },
   ];
 
