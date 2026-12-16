@@ -42,7 +42,7 @@ export function AppleHeader({
         {/* 中间极简四栏导航 */}
         <nav
           aria-label="Primary Navigation"
-          className={`hidden md:flex items-center gap-7 font-medium ${
+          className={`hidden lg:flex items-center gap-5 font-medium ${
             isOverlay ? "text-white/75" : "text-[#515154]"
           }`}
         >
@@ -54,6 +54,7 @@ export function AppleHeader({
           >
             {lang === "en" ? "3D Earth" : "3D 真实地球"}
           </Link>
+          <Link href="/research/dreamer" className="font-semibold hover:underline">{lang === "en" ? "Benchmarks" : "模型评测"}</Link>
           <Link
             href="/#knowledge-graph"
             className={`transition no-underline ${

@@ -303,6 +303,9 @@ function ResearchContent() {
                           : "选择图谱节点查看阅读笔记。索引仍在校对中，引用前请核对论文原文。"}
                       </p>
                     </div>
+                    <Link href="/research/dreamer" className="block rounded-2xl border border-blue-100 bg-white p-5 text-blue-800 hover:bg-blue-50">
+                      <strong>DreamerV3 vs PPO →</strong><span className="block text-sm mt-1">{lang === 'en' ? 'Atari 100k · 26 games · 260 published runs' : 'Atari 100k · 26 款游戏 · 260 条公开记录'}</span>
+                    </Link>
                     <Link href="/research/rollouts" className="rounded-2xl bg-blue-50 border border-blue-100 p-5 hover:bg-blue-100 transition-colors">
                       <span className="block text-blue-700 text-sm font-semibold">{lang === "en" ? "Experiment 085 · Spatial memory" : "实验 085 · 空间记忆"}</span>
                       <span className="block mt-1 font-semibold">{lang === "en" ? "When routes change →" : "当记忆里的路变了 →"}</span>

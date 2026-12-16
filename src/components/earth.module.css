@@ -1,0 +1,57 @@
+.orbit canvas {
+  mask-image: radial-gradient(ellipse 43% 66% at 41% 38%, black 28%, #000e 53%, #0006 82%, #0002);
+}
+.info, .tools, .dock, .credits { position:absolute; z-index:20; color:white; }
+.info { top: 22%; left: 5%; text-shadow: 0 2px 12px #020711; pointer-events:none; width: 23%; }
+.info h1 { font-size:clamp(36px,4.6vw,80px); margin:12px 0 18px; font-weight:580; letter-spacing:-.054em; overflow-wrap:anywhere; }
+.mode { color:#81efd3; font-size:12px; letter-spacing:.15em; text-transform:uppercase; font-weight:600; }
+.coords { font:13px/1.9 ui-monospace,monospace; color:#c1d4ec; min-height:50px; }
+.info p { font-size:13px; color:#ccd5e3; margin-top:14px; }
+.tools,.dock { display:flex; gap:5px; padding:6px; background:#081321d9; backdrop-filter:blur(20px); border:1px solid #ffffff24; border-radius:20px; box-shadow:0 12px 42px #0004; }
+.tools { right:4%; top:48%; transform:translateY(-50%); flex-direction:column; border-radius:28px; }
+.dock { left:50%; transform:translateX(-50%); bottom:42px; max-width:96%; overflow:auto; }
+.dock button,.tools button,.pilot { pointer-events:auto; display:flex; align-items:center; justify-content:center; gap:9px; border-radius:14px; cursor:pointer; transition:background .2s; white-space:nowrap; font-size:14px; font-weight:550; }
+.tools button { width:42px; height:42px; border-radius:50%; }
+.tools svg { width:19px; }
+.dock button { padding:13px clamp(12px,1.5vw,28px); color:#d7e1ed; }
+.dock svg { color:#88a3bf; }
+.tools button:hover,.dock button:hover { background:#ffffff20; }
+.dock button[aria-pressed=true] { color:#081321; background:#e9f6ff; }
+.dock button[aria-pressed=true] svg { color:inherit; }
+.pilot { background:#85f3d5; color:#06201d; margin-top:26px; padding:12px 22px; border-radius:30px; }
+.pilot:hover { background:#bcffeb; }
+.credits { bottom:12px; width:100%; text-align:center; color:#b4c1d1; font-size:11px; pointer-events:none; text-shadow:0 1px 4px black; }
+@media (max-width:1050px) {
+ .dock button { flex-direction:column; gap:4px; padding:8px 11px; font-size:12px; }
+ .info { left:3%; width:29%; }
+ .coords { font-size:11px; }
+}
+@media (max-width:759px) {
+ .info { top:106px; left:5%; width:90%; }
+ .info h1 { font-size:30px; margin:2px 0; }
+ .info p,.coords { display:none; }
+ .tools { top:auto; bottom:132px; flex-direction:row; transform:none; padding:3px; gap:0; }
+ .tools button { width:35px; height:35px; }
+ .pilot { position:absolute; margin:0; right:0; top:0; font-size:12px; padding:10px 14px; }
+ .dock { bottom:44px; width:max-content; }
+ .credits { font-size:9px; bottom:7px; padding:0 10px; }
+ .orbit canvas { mask-image:linear-gradient(135deg, black 40%, #0006 76%); }
+}
+.dock[hidden], .info[hidden] { display:none; }
+.compass,.local { color:#fff; border:1px solid #ffffff40; background:linear-gradient(125deg,#081b30e8,#0e2034b8); backdrop-filter:blur(18px); box-shadow:0 6px 28px #08152726; }
+.compass { position:absolute; z-index:20; top:80px; left:50%; transform:translateX(-50%); display:flex; align-items:center; padding:12px 18px; border-radius:28px; font:13px ui-monospace,monospace; white-space:nowrap; pointer-events:none; }
+.compass strong { color:#93f4db; }
+.compass span { border-left:1px solid #ffffff42; padding-left:14px; margin-left:14px; }
+.tools button[aria-pressed=true] {background:#e9f6ff;color:#081321;}
+.credits a {pointer-events:auto;}
+.credits a:hover {text-decoration:underline;}
+@media (min-width:760px) {
+ .local { top:auto; bottom:16%; left:3%; width:max-content; max-width:290px; padding:19px 22px; border-radius:20px; }
+ .local h1 { font-size:30px; margin:5px 0; }
+ .local .coords { min-height:0; margin-top:6px; }
+ .local .pilot { margin-top:13px; padding:9px 16px; font-size:13px; }
+ .local p { font-size:12px; margin-top:12px; line-height:1.55; color:#ecf5ff; }
+ .local .mode {letter-spacing:.08em;}
+}
+.benchmark {pointer-events:auto;display:inline-flex;align-items:center;margin-top:18px;border-bottom:1px solid #a3eed680;color:#b0ffe9;font-size:14px;font-weight:600;text-shadow:0 2px 6px #000;}
+.benchmark:hover,.benchmark:focus-visible {color:white;border-color:white;}

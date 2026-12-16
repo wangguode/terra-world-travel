@@ -5,9 +5,9 @@ import { LanguageProvider } from "@/lib/language-context";
 // 全局 SEO 与 OpenGraph 基础元数据配置
 export const metadata: Metadata = {
   metadataBase: new URL("https://terra.statementflow.win"),
-  title: "TERRA-OASIS · Playable Neural World Simulator",
+  title: "TERRA-OASIS · Earth & World Model Research",
   description:
-    "Open-source playable 3D Earth & action-conditioned world simulator. Stream 60 FPS MapLibre GL v5 3D terrain, satellite imagery, and explore 100+ World Models research papers.",
+    "Explore Earth with satellite imagery, compare DreamerV3 and PPO on Atari 100k, and inspect spatial memory experiments.",
   alternates: {
     canonical: "/",
   },
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "TERRA-OASIS · Playable Neural World Simulator",
+    title: "TERRA-OASIS · Earth & World Model Research",
     description:
-      "Open-source playable 3D Earth & action-conditioned world simulator. Stream 60 FPS MapLibre GL v5 3D terrain and explore 100+ World Models research papers.",
+      "Explore Earth with satellite imagery, compare DreamerV3 and PPO on Atari 100k, and inspect spatial memory experiments.",
     url: "https://terra.statementflow.win",
     siteName: "TERRA-OASIS",
     type: "website",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TERRA-OASIS · Playable Neural World Simulator",
+    title: "TERRA-OASIS · Earth & World Model Research",
     description:
-      "Open-source playable 3D Earth & action-conditioned world simulator with 100+ World Models research knowledge graph.",
+      "Explore Earth with satellite imagery, compare DreamerV3 and PPO on Atari 100k, and inspect spatial memory experiments.",
     images: ["/images/showcase/3-interactive-simulator.png"],
   },
   appleWebApp: {

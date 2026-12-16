@@ -66,76 +66,15 @@ export default function HomePage() {
           />
         </section>
 
-        {/* 3. 深空过渡区：实事求是的 3 大硬核工程架构支柱 */}
-        <section id="ecosystem-pillars" className="relative bg-[#050a14] text-white border-t border-white/8 py-20 sm:py-28">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-14">
-            <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-medium tracking-[0.14em] text-emerald-300 uppercase">
-                <span>OPEN SPATIAL INTELLIGENCE LAB</span>
-              </div>
-              <h2 className="text-[30px] sm:text-[46px] font-semibold tracking-tight leading-[1.1] text-white">
-                {lang === "en"
-                  ? "Real Earth Photogrammetry Meets World Models Research."
-                  : "真实地球 3D 渲染，与世界模型前沿学术研究台。"}
-              </h2>
-              <p className="text-[16px] sm:text-[18px] text-white/65 leading-relaxed">
-                {lang === "en"
-                  ? "No synthetic toy scenes, no billing walls. Stream real global satellite imagery, 3D elevation terrain, and city skylines directly in WebGL alongside 100+ curated World Model papers."
-                  : "告别低模 Demo 与封闭付费墙。在浏览器中直连全球真实卫星影像、3D 数字高程与城市天际线，并配套 100+ 篇世界模型核心论文交互式知识图谱。"}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:p-8 space-y-4 hover:border-white/20 transition">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-mono uppercase tracking-wider text-sky-300">
-                    01 / 3D GLOBE &amp; DEM
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                </div>
-                <h3 className="text-[20px] font-semibold text-white">
-                  {lang === "en" ? "True Orbital-to-Street Flight" : "太空轨道到低空航拍无缝俯冲"}
-                </h3>
-                <p className="text-[14px] sm:text-[15px] text-white/60 leading-relaxed">
-                  {lang === "en"
-                    ? "Powered by MapLibre GL v5 Globe projection, Esri World Imagery, AWS Terrarium 3D elevation, and OpenFreeMap 3D buildings at 60 FPS."
-                    : "基于 MapLibre GL 球体投影、Esri 卫星影像、AWS Terrarium 3D 高程与 OpenFreeMap 3D 建筑，60 FPS 平滑切换全球真实地貌。"}
-                </p>
-              </div>
-
-              <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:p-8 space-y-4 hover:border-white/20 transition">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-mono uppercase tracking-wider text-amber-300">
-                    02 / ZERO-KEY EDGE
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-amber-400" />
-                </div>
-                <h3 className="text-[20px] font-semibold text-white">
-                  {lang === "en" ? "Zero API Key, Static Edge Deploy" : "零 API Key · 纯静态边缘秒开"}
-                </h3>
-                <p className="text-[14px] sm:text-[15px] text-white/60 leading-relaxed">
-                  {lang === "en"
-                    ? "No Google Cloud billing or backend proxy required. Built with Next.js static export and isolated WebGL workers for instant global loading."
-                    : "无需绑定信用卡或后端代理，采用 Next.js 纯静态导出与独立静态 Worker，适配 Cloudflare 全球边缘节点开箱即用。"}
-                </p>
-              </div>
-
-              <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:p-8 space-y-4 hover:border-white/20 transition">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-mono uppercase tracking-wider text-rose-300">
-                    03 / 100+ PAPERS GRAPH
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-rose-400" />
-                </div>
-                <h3 className="text-[20px] font-semibold text-white">
-                  {lang === "en" ? "World Models Citation Universe" : "100+ 篇世界模型学术知识图谱"}
-                </h3>
-                <p className="text-[14px] sm:text-[15px] text-white/60 leading-relaxed">
-                  {lang === "en"
-                    ? "Interactive force-directed graph indexing milestone papers from DeepMind, OpenAI, NVIDIA, World Labs, and Wayve with instant reading."
-                    : "系统梳理 2024–2026 年 DeepMind、OpenAI、NVIDIA、World Labs 等前沿文献引用脉络，支持图谱拖拽与一键 AI 精读。"}
-                </p>
-              </div>
+        <section id="ecosystem-pillars" className="bg-[#f4f8ff] py-16 text-[#142744]">
+          <div className="mx-auto max-w-6xl px-8">
+            <h2 className="text-3xl font-semibold tracking-tight mb-7">{lang === 'en' ? 'Explore world models' : '探索世界模型'}</h2>
+            <div className="grid gap-5 md:grid-cols-3">
+              {[
+                ['/research/dreamer', 'Atari 100k', 'DreamerV3 vs PPO', 'DreamerV3 与 PPO', 'Compare published learning curves across 26 games.', '对比 26 款游戏的公开训练曲线，检查每段数据的样本量。'],
+                ['/research/rollouts','085 / 086','Spatial memory','空间记忆','Inspect prediction errors on synthetic paths.', '沿合成路径观察预测误差如何累积。'],
+                ['/#hero-3d-world', 'MapLibre GL', 'Fly over Earth','地球飞行','Navigate satellite imagery and terrain data, not model predictions.', '浏览卫星影像和地形数据。这里展示的是地图，不是模型生成的画面。'],
+              ].map(([href,tag,en,zh,body,cn])=><Link key={href} href={href} className="rounded-3xl bg-white border border-blue-100 p-6 hover:border-blue-400 focus-visible:outline-blue-600"><span className="text-sm font-semibold text-blue-700">{tag} →</span><h3 className="my-3 text-xl font-semibold">{lang==='en'?en:zh}</h3><p className="text-[15px] leading-relaxed text-slate-600">{lang==='en'?body:cn}</p></Link>)}
             </div>
           </div>
         </section>

@@ -1,7 +1,7 @@
 {
-  "name": "TERRA-OASIS · Playable Neural World Simulator",
+  "name": "TERRA-OASIS · Earth & World Model Research",
   "short_name": "TERRA-OASIS",
-  "description": "Open-source playable 3D Earth simulator with MapLibre GL v5 + AWS 3D Terrain and 100+ World Models research knowledge graph.",
+  "description": "Explore satellite imagery, inspect DreamerV3 and PPO results, and test spatial memory on synthetic routes.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#030712",

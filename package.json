@@ -2,7 +2,7 @@
   "name": "terra-oasis",
   "version": "2.0.0",
   "private": false,
-  "description": "TERRA-OASIS // Open-Source Playable Neural World Model Application (Real-Time Action-Conditioned Causal World Simulator)",
+  "description": "TERRA-OASIS · Earth and world model research explorer",
   "author": "wangguode",
   "license": "MIT",
   "scripts": {
@@ -25,6 +25,7 @@
     "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "recharts": "3.11.1",
     "shadcn": "^4.1.0",
     "tailwind-merge": "^3.5.0",
     "three": "^0.187.0",

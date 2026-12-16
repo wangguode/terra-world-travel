@@ -3,6 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { Globe2, Mountain, Building2, Pause, Play, Maximize, Minimize, Volume2, VolumeX, Sun, Sunset, Plane, Network, Eye, EyeOff } from "lucide-react";
+import { useLanguage } from "@/lib/language-context";
+import ui from "./earth.module.css";
 import { SkySoundEngine } from "@/world/audio";
 
 interface True3DWorldGameProps {
@@ -12,13 +15,11 @@ interface True3DWorldGameProps {
 interface EarthPreset {
   id: string;
   label: string;
-  subtitle: string;
-  title: string;
+  english: string;
   center: [number, number];
   zoom: number;
   pitch: number;
   bearing: number;
-  exaggeration: number;
   isOrbit?: boolean;
 }
 
@@ -26,22 +27,22 @@ type AtmosphereTheme = "day" | "golden";
 
 const SKY_THEMES: Record<AtmosphereTheme, maplibregl.SkySpecification> = {
   day: {
-    "sky-color": "#0d2d5e",
+    "sky-color": "#4281b8",
     "sky-horizon-blend": 0.58,
-    "horizon-color": "#c9e0f5",
+    "horizon-color": "#d6e5eb",
     "horizon-fog-blend": 0.9,
-    "fog-color": "#bfd8f0",
-    "fog-ground-blend": 0.35,
-    "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0],
+    "fog-color": "#a7c3de",
+    "fog-ground-blend": 0.40,
+    "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.46, 4, 0.55, 7, 0],
   },
   golden: {
-    "sky-color": "#1a2444",
+    "sky-color": "#536f92",
     "sky-horizon-blend": 0.68,
-    "horizon-color": "#f2b885",
+    "horizon-color": "#f3d3af",
     "horizon-fog-blend": 0.88,
-    "fog-color": "#d89c78",
-    "fog-ground-blend": 0.38,
-    "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0],
+    "fog-color": "#c4b5a9",
+    "fog-ground-blend": 0.44,
+    "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.46, 4, 0.55, 7, 0],
   },
 };
 
@@ -50,7 +51,7 @@ const LIGHT_THEMES: Record<AtmosphereTheme, maplibregl.LightSpecification> = {
     anchor: "map",
     color: "#fff7ea",
     intensity: 0.48,
-    position: [1.5, 135, 38],
+    position: [1.5, 310, 48],
   },
   golden: {
     anchor: "map",
@@ -64,76 +65,78 @@ const EARTH_PRESETS: EarthPreset[] = [
   {
     id: "globe",
     label: "太空地球",
-    subtitle: "ORBITAL GLOBE · REAL SATELLITE",
-    title: "真实地球 · 轨道卫星全景",
+    english: "Earth",
     center: [104.2, 31.5],
     zoom: 2.15,
-    pitch: 16,
-    bearing: -8,
-    exaggeration: 1.25,
+    pitch: 0,
+    bearing: 0,
     isOrbit: true,
   },
   {
     id: "matterhorn",
     label: "马特洪峰",
-    subtitle: "SWISS ALPS · 4,478M DEM",
-    title: "真实地球 · 瑞士阿尔卑斯马特洪峰",
+    english: "Matterhorn",
     center: [7.6586, 45.9763],
-    zoom: 13.8,
-    pitch: 76,
-    bearing: -32,
-    exaggeration: 1.38,
+    zoom: 12.45,
+    pitch: 67,
+    bearing: -128,
   },
   {
     id: "manhattan",
     label: "纽约曼哈顿",
-    subtitle: "MANHATTAN · 3D SKYLINE",
-    title: "真实地球 · 纽约曼哈顿 3D 天际线",
+    english: "Manhattan",
     center: [-73.9855, 40.7484],
-    zoom: 15.8,
-    pitch: 72,
-    bearing: 24,
-    exaggeration: 1.1,
+    zoom: 13.95,
+    pitch: 55,
+    // Look down the street grid toward the harbor, away from the upper Hudson imagery seam.
+    bearing: -151,
   },
   {
     id: "fuji",
     label: "日本富士山",
-    subtitle: "MT. FUJI · VOLCANIC CONE",
-    title: "真实地球 · 日本富士山 3D 火山地貌",
+    english: "Mount Fuji",
     center: [138.7274, 35.3606],
-    zoom: 12.9,
-    pitch: 72,
+    zoom: 11.55,
+    pitch: 64,
     bearing: 118,
-    exaggeration: 1.35,
   },
   {
     id: "hongkong",
     label: "香港维港",
-    subtitle: "VICTORIA HARBOUR · 3D CITY",
-    title: "真实地球 · 香港维多利亚港与太平山",
+    english: "Hong Kong",
     center: [114.1694, 22.2855],
-    zoom: 15.4,
-    pitch: 70,
+    zoom: 13.6,
+    pitch: 57,
     bearing: -18,
-    exaggeration: 1.25,
   },
   {
     id: "zhangjiajie",
     label: "张家界",
-    subtitle: "ZHANGJIAJIE · KARST PEAKS",
-    title: "真实地球 · 湖南张家界天门山绝壁",
+    english: "Zhangjiajie",
     center: [110.4785, 29.051],
-    zoom: 13.8,
-    pitch: 74,
+    zoom: 12.9,
+    pitch: 62,
     bearing: 38,
-    exaggeration: 1.45,
   },
 ];
 
-// 根据缩放级别估算当前相机相对地面的高度（米）
-function estimateAltitudeMeters(zoom: number, lat: number): number {
-  const metersPerPixel = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, zoom);
-  return Math.max(18, Math.round(metersPerPixel * 260));
+const PILOT_PITCH = 78;
+const RAD = Math.PI / 180;
+
+// MapLibre's center is a point ahead of the pilot. Recover the eye in Mercator
+// units so turning doesn't orbit that point or follow its changing DEM height.
+function pilotEye(map: maplibregl.Map) {
+  const center = maplibregl.MercatorCoordinate.fromLngLat(map.getCenter());
+  const focal = map.getContainer().clientHeight / (2 * Math.tan(map.getVerticalFieldOfView() * RAD / 2));
+  const distance = focal / (512 * 2 ** map.getZoom());
+  const pitch = map.getPitch() * RAD;
+  const bearing = map.getBearing() * RAD;
+  const height = distance * Math.cos(pitch) / center.meterInMercatorCoordinateUnits();
+  const eye = new maplibregl.MercatorCoordinate(
+    center.x - distance * Math.sin(pitch) * Math.sin(bearing),
+    center.y + distance * Math.sin(pitch) * Math.cos(bearing),
+  );
+  return { eye, focal, height, altitude: map.getCenterElevation() + height };
 }
 
 // 将 0..360 航向角格式化为方位字母
@@ -143,7 +146,14 @@ function headingToCardinal(deg: number): string {
   return dirs[Math.round(normalized / 45) % 8];
 }
 
+function orbitZoom(host: HTMLElement) {
+  const diameter = Math.min(host.clientWidth * (host.clientWidth < 760 ? 0.9 : 0.53), host.clientHeight * 0.71);
+  return EARTH_PRESETS[0].zoom + Math.log2(Math.max(1, diameter) / 685);
+}
+
 export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps) {
+  const { lang } = useLanguage();
+  const t = (en: string, zh: string) => lang === "en" ? en : zh;
   const containerRef = useRef<HTMLDivElement>(null);
   const mapHostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -172,17 +182,24 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     isPilotModeRef.current = isPilotMode;
   }, [isPilotMode]);
 
+  useEffect(() => {
+    if (!ready) return;
+    const route = new URL(window.location.href);
+    if (isPilotMode && activeId !== "globe") route.searchParams.set("flight", activeId);
+    else route.searchParams.delete("flight");
+    if (route.href !== window.location.href) window.history.replaceState(window.history.state, "", route);
+  }, [activeId, isPilotMode, ready]);
+
   const [isMuted, setIsMuted] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [telemetry, setTelemetry] = useState({
-    lat: "31.50°N",
-    lon: "104.20°E",
-    agl: 12000,
-    groundElev: 0,
-    speedKmh: 0,
-    heading: 0,
-    fps: 60,
-  });
+  const [telemetry, setTelemetry] = useState<{
+    lat: string; lon: string; zoom: number; groundElev: number | null;
+    speedKmh: number; heading: number;
+  } | null>(null);
+  const [minimal, setMinimal] = useState(false);
+  const [buildings, setBuildings] = useState(false);
+  const [terrainError, setTerrainError] = useState(false);
+  const [imageryError, setImageryError] = useState(false);
 
   useEffect(() => {
     const host = mapHostRef.current;
@@ -192,12 +209,26 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     try {
       // 指定静态托管的独立 Worker，兼容 Next.js 静态导出与 Cloudflare 边缘部署
       maplibregl.setWorkerUrl("/vendor/maplibre-gl-worker.js");
-      const initial = EARTH_PRESETS[0];
+      const target = new URLSearchParams(window.location.search).get("flight");
+      const initial = EARTH_PRESETS.find(p => p.id === target) ?? EARTH_PRESETS[0];
+      if (!initial.isOrbit) {
+        isCinematicRef.current = false;
+        isPilotModeRef.current = true;
+        activeIdRef.current = initial.id;
+        queueMicrotask(() => {
+          setActiveId(initial.id);
+          setIsCinematic(false);
+          setIsPilotMode(true);
+        });
+      }
       map = new maplibregl.Map({
         container: host,
         center: initial.center,
-        zoom: initial.zoom,
-        pitch: initial.pitch,
+        zoom: initial.isOrbit ? orbitZoom(host) : initial.zoom,
+        dragPan: Boolean(initial.isOrbit),
+        canvasContextAttributes: { antialias: true },
+        keyboard: false,
+        pitch: initial.isOrbit ? initial.pitch : PILOT_PITCH,
         bearing: initial.bearing,
         maxPitch: 83,
         attributionControl: false,
@@ -206,6 +237,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
           projection: {
             type: "globe",
           },
+          terrain: initial.isOrbit ? undefined : { source: "terrainDem", exaggeration: 1 },
           light: LIGHT_THEMES.day,
           sources: {
             satellite: {
@@ -220,11 +252,18 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
             terrainDem: {
               type: "raster-dem",
               tiles: [
-                "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+                "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp",
               ],
               encoding: "terrarium",
-              tileSize: 256,
+              tileSize: 512,
               maxzoom: 14,
+            },
+            relief: {
+              type: "raster-dem",
+              tiles: ["https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"],
+              encoding: "terrarium",
+              tileSize: 512,
+              maxzoom: 13,
             },
             openmaptiles: {
               type: "vector",
@@ -239,9 +278,29 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
               source: "satellite",
               minzoom: 0,
               maxzoom: 22,
+              paint: {
+                "raster-contrast": ["interpolate", ["linear"], ["zoom"], 2, 0.12, 9, 0.03],
+                "raster-saturation": -0.025,
+                "raster-brightness-max": 0.94,
+              },
+            },
+            {
+              id: "alpine-relief",
+              type: "hillshade",
+              source: "relief",
+              minzoom: 9,
+              paint: {
+                "hillshade-illumination-anchor": "map",
+                "hillshade-illumination-direction": 315,
+                "hillshade-exaggeration": 0.30,
+                "hillshade-shadow-color": "rgba(19,42,73,0.76)",
+                "hillshade-accent-color": "rgba(28,46,62,0.32)",
+                "hillshade-highlight-color": "rgba(255,246,221,0.30)",
+              },
             },
             {
               id: "real-3d-buildings",
+              layout: { visibility: "none" },
               type: "fill-extrusion",
               source: "openmaptiles",
               "source-layer": "building",
@@ -267,10 +326,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
               },
             },
           ],
-          terrain: {
-            source: "terrainDem",
-            exaggeration: initial.exaggeration,
-          },
+
         },
       });
     } catch {
@@ -282,17 +338,44 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     const sound = new SkySoundEngine();
     soundRef.current = sound;
 
+    const syncFullscreen = () => setIsFullscreen(document.fullscreenElement === containerRef.current);
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) queueMicrotask(() => setIsCinematic(false));
+    map.on("error", (event) => {
+      if ("sourceId" in event && event.sourceId === "satellite") setImageryError(true);
+      if ("sourceId" in event && event.sourceId === "terrainDem") setTerrainError(true);
+    });
+    map.on("sourcedata", (event) => {
+      if (event.sourceId === "terrainDem" && event.tile?.state === "loaded") setTerrainError(false);
+      if (event.sourceId === "satellite" && event.tile?.state === "loaded") {
+        setImageryError(false);
+        setReady(true);
+      }
+    });
     map.on("load", () => {
+      map.setSourceTileLodParams(4, 2, "satellite");
       setReady(true);
+    });
+    // Only request a DEM near the surface. A 1:1 vertical scale also keeps elevation readings in metres.
+    map.on("zoom", () => {
+      if (!map.getSource("terrainDem")) return;
+      if (map.getZoom() >= 9 && !map.getTerrain()) map.setTerrain({ source: "terrainDem", exaggeration: 1 });
+      if (map.getZoom() < 8 && map.getTerrain()) map.setTerrain(null);
+    });
+    map.on("resize", () => {
+      if (activeIdRef.current === "globe" && map.getZoom() < 3 && !map.isMoving()) map.setZoom(orbitZoom(host));
     });
 
     // 自由驾驶模式下，左键拖拽直接自由环顾 360° 视角（像真游戏视角转动）
     let isLooking = false;
+    let lookYaw = 0;
+    let lookPitch = 0;
     let lastMouseX = 0;
     let lastMouseY = 0;
 
     const onPointerDown = (e: PointerEvent) => {
-      if (!isPilotModeRef.current || e.button !== 0) return;
+      if (!isPilotModeRef.current || e.button !== 0 || map.isMoving()) return;
       isLooking = true;
       lastMouseX = e.clientX;
       lastMouseY = e.clientY;
@@ -303,8 +386,8 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       const dy = e.clientY - lastMouseY;
       lastMouseX = e.clientX;
       lastMouseY = e.clientY;
-      map.setBearing(map.getBearing() - dx * 0.28);
-      map.setPitch(Math.max(12, Math.min(83, map.getPitch() - dy * 0.22)));
+      lookYaw -= dx * 0.18;
+      lookPitch -= dy * 0.15;
     };
     const onPointerUp = () => {
       isLooking = false;
@@ -313,6 +396,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     host.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
 
     const stopAutoOnInteract = () => {
       if (isCinematicRef.current) {
@@ -326,12 +410,25 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     const physics = {
       velForward: 0, // 前后速度 (米/秒)
       velRight: 0, // 左右横向速度 (米/秒)
-      velZoom: 0, // 垂直高度缩放速度
+      velUp: 0, // 升降速度 (米/秒)
       velYaw: 0, // Q/E 键盘旋转速度 (度/秒)
     };
 
+    const resetMotion = () => {
+      physics.velForward = physics.velRight = physics.velUp = physics.velYaw = 0;
+      lookYaw = lookPitch = 0;
+      isLooking = false;
+    };
+    map.on("movestart", (event) => {
+      if (!("pilotStep" in event)) resetMotion();
+      if (host.ariaBusy !== "true") host.ariaBusy = "true";
+    });
+    map.on("idle", () => { host.ariaBusy = "false"; });
     const keys: Record<string, boolean> = {};
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || host.getBoundingClientRect().bottom < 100) return;
+      if (e.key === "Escape") setMinimal(false);
+      if (e.key === " " && e.target instanceof HTMLButtonElement) return;
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const k = e.key.toLowerCase();
       if ([" ", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) {
@@ -339,12 +436,13 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       }
       keys[k] = true;
 
-      if (k === "c") {
+      if (k === "c" && !e.repeat && !isPilotModeRef.current) {
         setIsCinematic((v) => !v);
       } else if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) {
         if (isCinematicRef.current) setIsCinematic(false);
         if (!isPilotModeRef.current && map.getZoom() >= 10) {
           setIsPilotMode(true);
+          map.getCanvas().focus({ preventScroll: true });
           map.dragPan.disable();
         }
       }
@@ -354,7 +452,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     };
     const onBlur = () => {
       for (const k of Object.keys(keys)) delete keys[k];
-      isLooking = false;
+      resetMotion();
     };
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
@@ -362,103 +460,77 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
 
     let animId = 0;
     let lastTime = performance.now();
-    let fpsFrames = 0;
-    let fpsAcc = 0;
-    let measuredFps = 60;
+    let sampleTime = 0;
 
     const tick = (now: number) => {
       animId = requestAnimationFrame(tick);
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      const elapsed = (now - lastTime) / 1000;
+      const dt = Math.max(0, Math.min(elapsed, 0.08));
       lastTime = now;
 
       const currentZoom = map.getZoom();
       const center = map.getCenter();
       const bearing = map.getBearing();
 
-      if (isCinematicRef.current && !map.isMoving()) {
-        physics.velForward *= 0.85;
-        physics.velRight *= 0.85;
+      if (!isPilotModeRef.current || map.isMoving()) {
+        resetMotion();
+      }
+      if (isCinematicRef.current && map.isStyleLoaded() && !map.isMoving()) {
         if (activeIdRef.current === "globe" || currentZoom < 4.5) {
           map.setCenter([center.lng + dt * 2.2, center.lat]);
         } else {
           map.setBearing(bearing + dt * 4.8);
         }
-      } else if (!map.isMoving()) {
-        // 根据当前离地高度自动适配移动速度（低空街道如真人/无人机，高空如喷气机）
-        const aglEst = estimateAltitudeMeters(currentZoom, center.lat);
-        const baseMaxSpeed = Math.max(24, Math.min(480, aglEst * 0.42));
-        const maxSpeed = keys["shift"] ? baseMaxSpeed * 2.4 : baseMaxSpeed;
-        const accel = maxSpeed * 3.6;
-        const damping = Math.exp(-5.2 * dt);
+      } else if (!map.isMoving() && isPilotModeRef.current) {
+        const { eye, focal, height, altitude } = pilotEye(map);
+        const ground = map.queryTerrainElevation(eye.toLngLat()) ?? 0;
+        const clearance = altitude - ground;
+        const baseMaxSpeed = Math.max(10, Math.min(105, clearance * 0.12));
+        const maxSpeed = keys.shift ? baseMaxSpeed * 2 : baseMaxSpeed;
+        const forward = Number(!!(keys.w || keys.arrowup)) - Number(!!(keys.s || keys.arrowdown));
+        const right = Number(!!(keys.d || keys.arrowright)) - Number(!!(keys.a || keys.arrowleft));
+        const speed = maxSpeed / Math.max(1, Math.hypot(forward, right));
+        const climb = (Number(!!keys[" "]) - Number(!!keys.f)) * Math.min(45, baseMaxSpeed * 0.6);
+        const yaw = (Number(!!keys.e) - Number(!!keys.q)) * 38;
 
-        let forwardInput = 0;
-        let rightInput = 0;
-        if (keys["w"] || keys["arrowup"]) forwardInput += 1;
-        if (keys["s"] || keys["arrowdown"]) forwardInput -= 1;
-        if (keys["d"] || keys["arrowright"]) rightInput += 1;
-        if (keys["a"] || keys["arrowleft"]) rightInput -= 1;
+        // Ease toward the requested velocity, including reversals and releasing Shift.
+        const ease = (value: number, target: number, rate: number) => {
+          const next = target + (value - target) * Math.exp(-rate * dt);
+          return Math.abs(next) < 0.05 ? 0 : next;
+        };
+        physics.velForward = ease(physics.velForward, forward * speed, 4);
+        physics.velRight = ease(physics.velRight, right * speed, 4);
+        physics.velUp = ease(physics.velUp, climb, 5);
+        physics.velYaw = ease(physics.velYaw, yaw, 7);
 
-        if (forwardInput !== 0) {
-          physics.velForward = Math.max(
-            -maxSpeed,
-            Math.min(maxSpeed, physics.velForward + forwardInput * accel * dt)
+        if (physics.velForward || physics.velRight || physics.velYaw || physics.velUp || lookYaw || lookPitch) {
+          const blend = 1 - Math.exp(-18 * dt);
+          const nextBearing = bearing + physics.velYaw * dt + lookYaw * blend;
+          const pitch = Math.max(12, Math.min(83, map.getPitch() + lookPitch * blend));
+          lookYaw = ease(lookYaw, 0, 18);
+          lookPitch = ease(lookPitch, 0, 18);
+          const rad = (bearing + nextBearing) * RAD / 2;
+          const step = eye.meterInMercatorCoordinateUnits() * dt;
+          eye.x += (physics.velForward * Math.sin(rad) + physics.velRight * Math.cos(rad)) * step;
+          eye.y -= (physics.velForward * Math.cos(rad) - physics.velRight * Math.sin(rad)) * step;
+
+          // Change altitude in metres, not zoom levels. Reconstruct the target
+          // from the moved eye and apply all inputs in one camera update per frame.
+          const rise = Math.max(35 - clearance, physics.velUp * dt);
+          const scale = (height / Math.max(35, height + rise)) * Math.cos(pitch * RAD) / Math.cos(map.getPitch() * RAD);
+          const zoom = Math.max(9, Math.min(17.6, currentZoom + Math.log2(scale)));
+          const distance = focal / (512 * 2 ** zoom);
+          const ahead = distance * Math.sin(pitch * RAD);
+          const target = new maplibregl.MercatorCoordinate(
+            eye.x + ahead * Math.sin(nextBearing * RAD),
+            eye.y - ahead * Math.cos(nextBearing * RAD),
           );
-        } else {
-          physics.velForward *= damping;
-          if (Math.abs(physics.velForward) < 0.2) physics.velForward = 0;
-        }
-
-        if (rightInput !== 0) {
-          physics.velRight = Math.max(
-            -maxSpeed * 0.8,
-            Math.min(maxSpeed * 0.8, physics.velRight + rightInput * accel * 0.85 * dt)
-          );
-        } else {
-          physics.velRight *= damping;
-          if (Math.abs(physics.velRight) < 0.2) physics.velRight = 0;
-        }
-
-        // Q / E 平滑左右偏航转向
-        const yawInput = (keys["e"] ? 1 : 0) - (keys["q"] ? 1 : 0);
-        if (yawInput !== 0) {
-          physics.velYaw = Math.max(-65, Math.min(65, physics.velYaw + yawInput * 190 * dt));
-        } else {
-          physics.velYaw *= damping;
-          if (Math.abs(physics.velYaw) < 0.1) physics.velYaw = 0;
-        }
-
-        // Space 上升（拉远 zoom） / F 贴地下降（拉近 zoom，限制最高 17.6 防止钻入地形）
-        const vertInput = (keys["f"] ? 1 : 0) - (keys[" "] ? 1 : 0);
-        if (vertInput !== 0) {
-          physics.velZoom = Math.max(-1.6, Math.min(1.6, physics.velZoom + vertInput * 4.5 * dt));
-        } else {
-          physics.velZoom *= damping;
-          if (Math.abs(physics.velZoom) < 0.005) physics.velZoom = 0;
-        }
-
-        // 应用真实地球球面位移（沿当前准星朝向 bearing）
-        const hasMove =
-          Math.abs(physics.velForward) > 0.1 ||
-          Math.abs(physics.velRight) > 0.1 ||
-          Math.abs(physics.velYaw) > 0.05 ||
-          Math.abs(physics.velZoom) > 0.003;
-
-        if (hasMove) {
-          const rad = (bearing * Math.PI) / 180;
-          const northMeters = (physics.velForward * Math.cos(rad) - physics.velRight * Math.sin(rad)) * dt;
-          const eastMeters = (physics.velForward * Math.sin(rad) + physics.velRight * Math.cos(rad)) * dt;
-
-          const cosLat = Math.max(0.15, Math.cos((center.lat * Math.PI) / 180));
-          const nextLat = Math.max(-82, Math.min(82, center.lat + northMeters / 111320));
-          const nextLng = center.lng + eastMeters / (111320 * cosLat);
-          const nextZoom = Math.max(2.0, Math.min(17.6, currentZoom + physics.velZoom * dt));
-          const nextBearing = bearing + physics.velYaw * dt;
-
-          map.jumpTo({
-            center: [nextLng, nextLat],
-            zoom: nextZoom,
-            bearing: nextBearing,
-          });
+          const elevation = altitude + rise - distance * Math.cos(pitch * RAD) / target.meterInMercatorCoordinateUnits();
+          // Don't lock in a temporary sea-level target while the first DEM is in flight.
+          if (map.getCenterClampedToGround() && (map.getCenterElevation() !== 0 || map.isSourceLoaded("terrainDem"))) {
+            map.setCenterClampedToGround(false);
+          }
+          map.jumpTo({ center: target.toLngLat().wrap(), elevation, zoom, bearing: nextBearing, pitch }, { pilotStep: true });
         }
 
         const speedNorm = Math.min(
@@ -469,25 +541,21 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       }
 
       // 实时刷新航空遥测仪表
-      fpsFrames++;
-      fpsAcc += dt;
-      if (fpsAcc >= 0.25) {
-        measuredFps = Math.round(fpsFrames / fpsAcc);
-        fpsFrames = 0;
-        fpsAcc = 0;
-        const c = map.getCenter();
+      sampleTime += elapsed;
+      if (sampleTime >= 0.25) {
+        sampleTime = 0;
+        const c = isPilotModeRef.current && map.getZoom() >= 9 ? pilotEye(map).eye.toLngLat().wrap() : map.getCenter().wrap();
         const z = map.getZoom();
-        const elev = map.queryTerrainElevation(c) ?? 0;
+        const elev = map.getTerrain() && map.isSourceLoaded("terrainDem") ? map.queryTerrainElevation(c) : null;
         const speedMps = Math.hypot(physics.velForward, physics.velRight);
         const hdg = Math.round(((map.getBearing() % 360) + 360) % 360);
         setTelemetry({
           lat: `${Math.abs(c.lat).toFixed(3)}°${c.lat >= 0 ? "N" : "S"}`,
           lon: `${Math.abs(c.lng).toFixed(3)}°${c.lng >= 0 ? "E" : "W"}`,
-          agl: estimateAltitudeMeters(z, c.lat),
-          groundElev: Math.max(0, Math.round(elev)),
+          zoom: z,
+          groundElev: elev === null ? null : Math.round(elev),
           speedKmh: Math.round(speedMps * 3.6),
           heading: hdg,
-          fps: measuredFps,
         });
       }
     };
@@ -499,9 +567,11 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       host.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
+      document.removeEventListener("fullscreenchange", syncFullscreen);
       sound.dispose();
       map.remove();
       mapRef.current = null;
@@ -513,25 +583,28 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     const map = mapRef.current;
     if (!map) return;
 
+    map.setCenterClampedToGround(true);
     if (preset.isOrbit) {
       setIsPilotMode(false);
       map.dragPan.enable();
-      setIsCinematic(true);
+      setIsCinematic(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     } else if (enterPilot) {
+      map.getCanvas().focus({ preventScroll: true });
       setIsCinematic(false);
       setIsPilotMode(true);
       map.dragPan.disable();
     }
 
-    map.setTerrain({ source: "terrainDem", exaggeration: preset.exaggeration });
-    map.flyTo({
+    // Switching continents via flyTo would fetch tiles across the intervening ocean.
+    const switchRegion = !preset.isOrbit && map.getZoom() >= 8 && map.getCenter().distanceTo(maplibregl.LngLat.convert(preset.center)) > 100000;
+    const camera = {
       center: preset.center,
-      zoom: preset.zoom,
-      pitch: preset.pitch,
+      zoom: preset.isOrbit ? orbitZoom(map.getContainer()) : preset.zoom,
+      pitch: enterPilot && !preset.isOrbit ? PILOT_PITCH : preset.pitch,
       bearing: preset.bearing,
-      duration: preset.isOrbit ? 2200 : 2500,
-      essential: true,
-    });
+    };
+    if (switchRegion) map.jumpTo(camera);
+    else map.flyTo({ ...camera, duration: preset.isOrbit ? 2200 : 2500 });
   };
 
   // 一键进入 / 退出真实第一人称自由驾驶漫游
@@ -540,6 +613,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     if (!map) return;
 
     if (isPilotMode) {
+      map.setCenterClampedToGround(true);
       setIsPilotMode(false);
       map.dragPan.enable();
       return;
@@ -553,7 +627,9 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
 
     setIsCinematic(false);
     setIsPilotMode(true);
+    map.getCanvas().focus({ preventScroll: true });
     map.dragPan.disable();
+    if (map.getPitch() < PILOT_PITCH) map.easeTo({ pitch: PILOT_PITCH, duration: 650 });
   };
 
   const toggleAtmosphere = () => {
@@ -561,6 +637,8 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     setAtmosphere(next);
     mapRef.current?.setSky(SKY_THEMES[next]);
     mapRef.current?.setLight(LIGHT_THEMES[next]);
+    mapRef.current?.setPaintProperty("alpine-relief", "hillshade-illumination-direction", next === "day" ? 315 : 255);
+    mapRef.current?.setPaintProperty("alpine-relief", "hillshade-exaggeration", next === "day" ? 0.30 : 0.46);
   };
 
   const toggleSound = () => {
@@ -572,10 +650,10 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
       containerRef.current?.requestFullscreen().catch(() => {});
-      setIsFullscreen(true);
+
     } else {
       document.exitFullscreen().catch(() => {});
-      setIsFullscreen(false);
+
     }
   };
 
@@ -603,7 +681,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       />
 
       {/* MapLibre GL v6 3D 真实地球画布 */}
-      <div ref={mapHostRef} className="relative z-10 h-full w-full" />
+      <div ref={mapHostRef} className={`relative z-10 h-full w-full ${currentPreset.isOrbit && (telemetry?.zoom ?? 0) < 3 ? ui.orbit : ""}`} />
 
       {/* 顶/底轻暗角渐晕 */}
       <div
@@ -617,153 +695,59 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
 
       {renderError && (
         <div role="alert" className="absolute inset-0 z-50 flex items-center justify-center bg-[#030712] p-8 text-center text-white">
-          <p>无法启动真实地球 WebGL 渲染器，请启用浏览器硬件加速后重试。</p>
+          <p>{t("WebGL unavailable. Enable hardware acceleration and reload.", "无法启动 WebGL，请启用硬件加速后重试。")}<br/><a className={ui.benchmark} href="/research/dreamer">{t("DreamerV3 benchmark →", "探索 DreamerV3 评测 →")}</a></p>
         </div>
       )}
 
       {/* 自由驾驶模式：顶部航空方向罗盘 + 屏幕中央极简微准星 */}
-      {isPilotMode && (
-        <>
-          <div
-            aria-label="Flight Compass"
-            className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 rounded-full border border-emerald-400/25 bg-[#060b16]/75 px-4 py-1.5 text-[11px] font-mono text-white/90 backdrop-blur-xl"
-          >
-            <span className="text-emerald-400 font-semibold">
-              HDG {String(telemetry.heading).padStart(3, "0")}° {headingToCardinal(telemetry.heading)}
-            </span>
-            <span className="text-white/25">|</span>
-            <span>SPD {telemetry.speedKmh} km/h</span>
-            <span className="hidden sm:inline text-white/25">|</span>
-            <span className="hidden sm:inline text-sky-300">AGL {telemetry.agl} m</span>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center opacity-55"
-          >
-            <div className="relative h-7 w-7">
-              <span className="absolute left-1/2 top-0 h-2 w-[1px] -translate-x-1/2 bg-white" />
-              <span className="absolute left-1/2 bottom-0 h-2 w-[1px] -translate-x-1/2 bg-white" />
-              <span className="absolute top-1/2 left-0 w-2 h-[1px] -translate-y-1/2 bg-white" />
-              <span className="absolute top-1/2 right-0 w-2 h-[1px] -translate-y-1/2 bg-white" />
-              <span className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400" />
-            </div>
-          </div>
-        </>
-      )}
-
-      {/* 太空模式下的极简影院标题引导 */}
-      {currentPreset.isOrbit && !isPilotMode && (
-        <div className="pointer-events-none absolute top-28 left-5 sm:top-24 sm:left-10 z-20 max-w-md space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium tracking-[0.16em] text-sky-300 uppercase backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span>REAL-WORLD 3D EARTH ENGINE</span>
-          </div>
-          <h1 className="text-[28px] sm:text-[42px] font-semibold tracking-tight text-white leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
-            从太空轨道，一秒俯冲真实地球
-          </h1>
-          <p className="hidden sm:block text-[14px] text-white/70 leading-relaxed">
-            支持第一人称物理惯性自由飞行：鼠标拖拽 360° 环顾视角，WASD 沿准星穿行真实雪峰与摩天楼群，Space / F 自由升降。
-          </p>
+      {!minimal && isPilotMode && telemetry && (
+        <div aria-label="Flight Compass" className={ui.compass}>
+          <strong>{String(telemetry.heading).padStart(3, "0")}° {headingToCardinal(telemetry.heading)}</strong>
+          <span>{telemetry.speedKmh} km/h</span>
+          {telemetry.groundElev !== null && <span>{t("Terrain", "地面")} {telemetry.groundElev.toLocaleString(lang === "en" ? "en-US" : "zh-CN")} m</span>}
         </div>
       )}
-
-      {/* 左下角：航空级实时遥测面板 */}
-      <div
-        role="status"
-        className="pointer-events-none absolute bottom-20 left-4 sm:bottom-6 sm:left-8 z-20 rounded-2xl border border-white/12 bg-[#060b16]/70 px-3.5 py-2.5 text-white backdrop-blur-xl"
-      >
-        <div className="flex items-center gap-2 text-[11px] font-medium tracking-wider text-white/95">
-          <span
-            className={`h-1.5 w-1.5 rounded-full ${
-              ready ? (isPilotMode ? "bg-sky-400" : "bg-emerald-400") : "bg-amber-400 animate-pulse"
-            }`}
-          />
-          <span>
-            {!ready
-              ? "正在连接全球卫星与 3D 高程…"
-              : isPilotMode
-                ? `自由驾驶 · ${currentPreset.label}`
-                : currentPreset.title}
-          </span>
+      <div className={`${ui.info} ${currentPreset.isOrbit ? "" : ui.local}`} hidden={minimal}>
+        <div role="status" className={ui.mode}>
+          {terrainError && !currentPreset.isOrbit ? t("Terrain unavailable", "地形暂不可用") : imageryError ? t("Imagery unavailable", "影像不可用") : !ready ? t("Loading imagery…", "正在载入影像…") :
+            isPilotMode ? `${t("Pilot", "自由驾驶")} · ${t(currentPreset.english, currentPreset.label)}` :
+            currentPreset.isOrbit ? t("Orbital view", "轨道卫星全景") : t("Terrain view", "地形视角")}
         </div>
-        <div className="mt-1 hidden sm:flex items-center gap-3 text-[11px] text-white/60 font-mono tabular-nums">
-          <span>{telemetry.lat}</span>
-          <span>{telemetry.lon}</span>
-          {!currentPreset.isOrbit && <span>地面海拔 {telemetry.groundElev}m</span>}
-          <span className="text-emerald-400">{telemetry.fps} FPS</span>
+        {!isPilotMode && <h1>{t(currentPreset.english, currentPreset.label)}</h1>}
+        <div className={ui.coords} aria-label="Camera coordinates">
+          {telemetry && <>{telemetry.lat}　{telemetry.lon}</>}
         </div>
+        <button className={ui.pilot} onClick={togglePilotMode} disabled={!ready}>
+          <Plane size={17} />{isPilotMode ? t("Exit flight", "退出驾驶") : t("Free flight", "自由驾驶")}
+        </button>
+        <p>{isPilotMode ? t("WASD move · Q/E turn · Space/F climb & descend", "WASD 移动 · Q/E 转向 · 空格/F 升降") : t("Drag to move · Scroll to zoom", "拖动平移 · 滚轮缩放")}</p>
+        {currentPreset.isOrbit && !isPilotMode && <a className={ui.benchmark} href="/research/dreamer">{t("DreamerV3 benchmark →", "探索 DreamerV3 评测 →")}</a>}
       </div>
-
-      {/* 底部居中：行星与全球真实地标航拍切换台 */}
-      <div className="absolute bottom-5 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:bottom-6 z-20 flex flex-col items-center gap-2">
-        {isPilotMode && (
-          <div className="pointer-events-none hidden md:block rounded-full border border-white/10 bg-[#060b16]/65 px-3.5 py-1 text-[11px] text-white/75 backdrop-blur-md">
-            按住左键拖拽环顾视角 · WASD 惯性穿行 · Q/E 转向 · Space 上升 / F 贴地 · Shift 加速
-          </div>
-        )}
-        <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#060b16]/75 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl no-scrollbar">
-          {EARTH_PRESETS.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => flyToPreset(preset, isPilotMode)}
-              className={`whitespace-nowrap rounded-full px-3 sm:px-3.5 py-1.5 text-[12px] transition cursor-pointer ${
-                activeId === preset.id
-                  ? "bg-white text-[#060b16] font-semibold shadow-sm"
-                  : "text-white/75 hover:text-white hover:bg-white/10"
-              }`}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
+      <div className={ui.tools}>
+        <button title={minimal ? t("Show controls", "显示控件") : t("Hide controls", "隐藏控件")} onClick={() => setMinimal(v => !v)}>{minimal ? <Eye/> : <EyeOff/>}</button>
+        {!minimal && <>
+        {!currentPreset.isOrbit && <button aria-pressed={buildings} title={t("Building outlines in 3D", "三维建筑轮廓")} onClick={() => {
+          mapRef.current?.setLayoutProperty("real-3d-buildings", "visibility", buildings ? "none" : "visible");
+          setBuildings(!buildings);
+        }}><Building2/></button>}
+        {!isPilotMode && <button title={isCinematic ? t("Pause orbit", "暂停巡航") : t("Resume orbit", "继续巡航")} onClick={() => setIsCinematic(v => !v)}>
+          {isCinematic ? <Pause/> : <Play/>}
+        </button>}
+        <button disabled={!ready} title={atmosphere === "day" ? t("Daylight", "晴空") : t("Sunset", "日落")} onClick={toggleAtmosphere}>{atmosphere === "day" ? <Sun/> : <Sunset/>}</button>
+        <button title={isMuted ? t("Enable wind", "开启风声") : t("Mute wind", "关闭风声")} onClick={toggleSound}>{isMuted ? <VolumeX/> : <Volume2/>}</button>
+        {onToggleSpecs && !isFullscreen && <button title={t("Knowledge graph", "文献图谱")} onClick={onToggleSpecs}><Network/></button>}
+        <button title={isFullscreen ? t("Exit fullscreen", "退出全屏") : t("Fullscreen", "全屏")} onClick={toggleFullscreen}>{isFullscreen ? <Minimize/> : <Maximize/>}</button>
+        </>}
       </div>
-
-      {/* 右下角：自由驾驶切换 + 极简影院工具条 */}
-      <div className="absolute top-16 right-4 sm:top-auto sm:bottom-6 sm:right-8 z-20 flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={togglePilotMode}
-          className={`rounded-full border px-3.5 py-1.5 text-[11px] sm:text-[12px] font-semibold backdrop-blur-xl transition cursor-pointer ${
-            isPilotMode
-              ? "border-sky-400 bg-sky-400 text-[#040812] shadow-[0_0_20px_rgba(56,189,248,0.45)]"
-              : "border-emerald-400/50 bg-emerald-400/15 text-emerald-300 hover:bg-emerald-400/25"
-          }`}
-        >
-          {isPilotMode ? "退出驾驶" : "自由驾驶"}
-        </button>
-        <button
-          type="button"
-          onClick={toggleAtmosphere}
-          className="rounded-full border border-white/15 bg-[#060b16]/70 px-3 py-1.5 text-[11px] sm:text-[12px] text-white/85 backdrop-blur-xl hover:text-white hover:bg-white/10 transition cursor-pointer"
-        >
-          {atmosphere === "day" ? "晴空" : "日落"}
-        </button>
-        <button
-          type="button"
-          onClick={toggleSound}
-          className="hidden xl:inline-flex rounded-full border border-white/15 bg-[#060b16]/70 px-3 py-1.5 text-[12px] text-white/80 backdrop-blur-xl hover:text-white transition cursor-pointer"
-        >
-          {isMuted ? "风声关" : "风声开"}
-        </button>
-        {onToggleSpecs && (
-          <button
-            type="button"
-            onClick={onToggleSpecs}
-            className="hidden xl:inline-flex rounded-full border border-white/15 bg-[#060b16]/70 px-3 py-1.5 text-[12px] text-white/80 backdrop-blur-xl hover:text-white transition cursor-pointer"
-          >
-            文献图谱 ↓
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={toggleFullscreen}
-          className="rounded-full border border-white/15 bg-[#060b16]/70 px-3 py-1.5 text-[11px] sm:text-[12px] text-white/85 backdrop-blur-xl hover:text-white transition cursor-pointer"
-        >
-          {isFullscreen ? "退出" : "全屏"}
-        </button>
-      </div>
+      <nav hidden={minimal} className={ui.dock} aria-label={t("Destinations", "目的地")}>
+        {EARTH_PRESETS.map((preset) => {
+          const Icon = preset.isOrbit ? Globe2 : ["manhattan", "hongkong"].includes(preset.id) ? Building2 : Mountain;
+          return <button key={preset.id} disabled={!ready} aria-pressed={activeId === preset.id} onClick={() => flyToPreset(preset, isPilotMode)}>
+            <Icon size={18} />{t(preset.english, preset.label)}
+          </button>;
+        })}
+      </nav>
+      <div className={ui.credits}><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noreferrer">Esri World Imagery</a> · <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noreferrer">Mapterhorn DEM</a> · OpenFreeMap © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a></div>
     </div>
   );
 }

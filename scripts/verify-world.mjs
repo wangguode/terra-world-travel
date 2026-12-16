@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const URL = process.env.WORLD_URL || "http://127.0.0.1:3100";
-const OUT_DIR = path.resolve("screenshots/world-verification");
+const OUT_DIR = path.resolve(process.env.SHOTS || "screenshots/world-verification");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const report = {
@@ -26,7 +26,15 @@ async function run() {
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
+    report.chrome = browser.version();
+    const compass = page.getByLabel("Flight Compass");
+    const coords = page.getByLabel("Camera coordinates");
+    const waitForTerrain = async () => {
+      await expect(page.locator("#hero-3d-world [aria-busy]")).toHaveAttribute("aria-busy", "false", { timeout: 45000 });
+      await expect(compass).toContainText("地面", { timeout: 10000 });
+    };
 
+    await page.addInitScript(() => localStorage.setItem("terra_lang", "zh"));
     page.on("pageerror", (err) => report.errors.push(String(err)));
     page.on("console", (msg) => {
       if (msg.type() === "error") report.errors.push(msg.text());
@@ -41,22 +49,32 @@ async function run() {
     await page.waitForTimeout(3500);
     report.checks.globeReady = true;
 
-    // 2. 点击「自由驾驶」：自动俯冲马特洪峰并激活 FPS 罗盘与准星
+    // 2. 点击「自由驾驶」：自动俯冲马特洪峰并激活 飞行仪表
     await page.getByRole("button", { name: "自由驾驶" }).click();
     await expect(page.getByRole("status").filter({ hasText: "自由驾驶 · 马特洪峰" })).toBeVisible({
       timeout: 10000,
     });
     await expect(page.getByLabel("Flight Compass")).toBeVisible({ timeout: 10000 });
-    await page.waitForTimeout(4200);
+    await expect(page).toHaveURL(/flight=matterhorn/);
+    await waitForTerrain();
+    const dayShot = path.join(OUT_DIR, "earth-pilot-matterhorn-day-1440.png");
+    await page.screenshot({ path: dayShot });
+    report.screenshots.push(dayShot);
+    const start = await coords.textContent();
 
     // 3. 真实按住 W + Shift 向前物理加速飞行 1.2 秒，验证位移与航速
     await page.keyboard.down("Shift");
     await page.keyboard.down("w");
     await page.waitForTimeout(1200);
-    const compassText = await page.getByLabel("Flight Compass").textContent();
+    await expect(compass.locator("span").first()).toHaveText(/^[1-9]\d* km\/h$/);
+    await expect(coords).not.toHaveText(start, { timeout: 10000 });
+    const compassText = await compass.textContent();
     report.checks.compassDuringFlight = compassText;
     await page.keyboard.up("w");
     await page.keyboard.up("Shift");
+    await expect(compass.locator("span").first()).toHaveText("0 km/h", { timeout: 25000 });
+    await waitForTerrain();
+    report.checks.displacement = [start, await coords.textContent()];
 
     // 切换黄金日落光影，截取第一人称驾驶实机图
     await page.getByRole("button", { name: "晴空" }).click();
@@ -68,12 +86,35 @@ async function run() {
 
     // 4. 切换到纽约曼哈顿低空驾驶视角并截图
     await page.getByRole("button", { name: "纽约曼哈顿" }).click();
-    await page.waitForTimeout(4500);
+    await waitForTerrain();
+    await expect(compass.locator("strong")).toContainText("209°");
     const manhattanPilotShot = path.join(OUT_DIR, "earth-pilot-manhattan-1440.png");
     await page.screenshot({ path: manhattanPilotShot });
     report.screenshots.push(manhattanPilotShot);
 
-    report.passed = report.errors.length === 0;
+    // Yaw should rotate the view, not fly the camera around the target.
+    const stationary = await coords.textContent();
+    const heading = await compass.locator("strong").textContent();
+    await page.keyboard.down("e");
+    await expect(compass.locator("strong")).not.toHaveText(heading, { timeout: 10000 });
+    await page.keyboard.up("e");
+    await waitForTerrain();
+    await expect(coords).toHaveText(stationary);
+    report.checks.turnInPlace = [heading, await compass.locator("strong").textContent(), stationary];
+    await page.keyboard.press("Space", { delay: 500 });
+    await expect(page.getByRole("link", { name: "Esri World Imagery" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Mapterhorn DEM" })).toBeVisible();
+    await expect(page).toHaveURL(/flight=manhattan/);
+    await page.getByRole("button", { name: "退出驾驶" }).click();
+    await expect(page).not.toHaveURL(/flight=/);
+    await expect(page.getByLabel("Flight Compass")).toHaveCount(0);
+    await page.getByRole("button", { name: "自由驾驶" }).click();
+    await expect(page).toHaveURL(/flight=manhattan/);
+    await page.getByRole("button", { name: "太空地球" }).click();
+    await expect(page).not.toHaveURL(/flight=/);
+    await page.waitForTimeout(2600);
+    expect(report.errors).toEqual([]);
+    report.passed = true;
   } catch (err) {
     report.passed = false;
     report.failure = String(err);

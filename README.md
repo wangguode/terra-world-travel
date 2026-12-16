@@ -1,107 +1,38 @@
-# TERRA-OASIS · Real-World 3D Earth Explorer & World Models Research Hub
+# TERRA-OASIS · Earth and world models
 
-<p align="center">
-  <img src="./public/icon.png" width="96" height="96" alt="Terra-Oasis Logo" style="border-radius: 22px;" />
-</p>
+[Fly over the Matterhorn](https://terra.statementflow.win/?flight=matterhorn) · [Compare DreamerV3 and PPO](https://terra.statementflow.win/research/dreamer) · [Test spatial memory](https://terra.statementflow.win/research/rollouts) · [Reading list](https://terra.statementflow.win/research)
 
-[3D Earth](https://terra.statementflow.win/) · [Research index](https://terra.statementflow.win/research) · [Experiment 085](https://terra.statementflow.win/research/rollouts)
+**What happens when an agent learns from imagined experience?** Pick a game, move the slider and inspect the runs behind each point. Start with [Alien](https://terra.statementflow.win/research/dreamer#alien), then try [Freeway](https://terra.statementflow.win/research/dreamer#freeway), where the ranking changes. These curves compare whole algorithms. They do not isolate the effect of imagination.
 
-**When routes change.** In 64 synthetic worlds, two hidden routes changed between exploration rounds. With a 10% probability of a wrong destination label, recent-first voting predicted all 16 steps correctly on 1,592 of 2,048 test paths, versus 1,070 for pooled voting. Without fresh observations after the change, it did not beat pooled voting. [Aggregate counts](./public/experiments/085.json)
+[![Atari 100k: mean score by training interval and seed coverage for Alien](./docs/atari100k.png)](https://terra.statementflow.win/research/dreamer)
 
-**当记忆里的路变了。** 在 64 个合成环境中，两条隐藏路线在两轮探索之间改道，探索标签有 10% 的概率出错。近期优先策略的 16 步全对率为 77.73%，合并投票为 52.25%。没有改道后的新观测时，近期优先没有优势。这是符号路线实验，不代表视觉生成或真实导航能力。
+## Three different kinds of evidence
 
-<p align="center">
-  <img src="https://img.shields.io/badge/License-MIT-0071e3.svg" alt="License MIT">
-  <img src="https://img.shields.io/badge/3D_Engine-MapLibre_GL_v5-0071e3.svg" alt="MapLibre GL v5">
-  <img src="https://img.shields.io/badge/Imagery-Esri_World_Imagery-34c759.svg" alt="Esri World Imagery">
-  <img src="https://img.shields.io/badge/Elevation-AWS_Terrarium_3D_DEM-ff9500.svg" alt="AWS Terrarium 3D DEM">
-  <img src="https://img.shields.io/badge/Buildings-OpenFreeMap_3D-5856d6.svg" alt="OpenFreeMap 3D">
-  <img src="https://img.shields.io/badge/Framework-Next.js_16_Static_Export-000000.svg" alt="Next.js 16">
-</p>
+- **Published benchmark.** The [DreamerV3 authors](https://github.com/danijar/dreamerv3/tree/e01491fad6434b2245a3b8ca201dd7faedcc458c/scores) released Atari 100k scores. This viewer reuses their `bin_runs` function, not their model weights. Each point averages observations within a 20,000-frame interval per seed, then averages the available seeds. Of 26 games × 2 methods × 5 seeds × 20 intervals, 29 intervals had no observation and remain `null`. Check [Up n Down](https://terra.statementflow.win/research/dreamer#up_n_down) before comparing means. These are neither new training runs nor a reproduction of the paper’s overall benchmark statistic. [Paper](https://arxiv.org/abs/2301.04104) · [Data](./public/experiments/dreamer/atari.json) · [Upstream MIT notice](./public/experiments/dreamer/LICENSE.txt)
+- **Synthetic experiments.** In [085](https://terra.statementflow.win/research/rollouts), two routes changed in each of 64 worlds. With noisy labels and new observations, recent-first voting got 1,592 of 2,048 paths entirely right, versus 1,070 for pooled voting. Without fresh evidence it did not win. [086](https://terra.statementflow.win/research/rollouts#sampling) varies the observation budget. These are symbolic tasks, not real navigation tests. The [audit](./docs/085-audit.md) checks aggregate counts, not the unpublished environment generator.
+- **Earth viewer.** MapLibre renders satellite imagery and elevation tiles. The flight is not neural video generation. Desktop: W/A/S/D to fly, Q/E to turn, Space/F to climb or descend. Terrain requires WebGL and network access. The benchmark works without 3D.
 
-<p align="center">
-  <a href="https://terra.statementflow.win">
-    <img src="https://img.shields.io/badge/🌐_在线实时体验_Live_Demo-terra.statementflow.win-0071e3?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live Demo on Cloudflare" />
-  </a>
-</p>
+**中文入口**：[飞越马特洪峰](https://terra.statementflow.win/?flight=matterhorn)用真实影像和高程渲染地形；[公开基准](https://terra.statementflow.win/research/dreamer)可切换 26 款游戏、查看同一时间段内有多少次运行留下了记录；[路线改道实验](https://terra.statementflow.win/research/rollouts)检验旧记忆何时会误导判断。三者不是同一模型的演示。
 
-> 🔗 **在线体验**：[https://terra.statementflow.win](https://terra.statementflow.win) （Cloudflare 全球边缘静态分发，打开即飞）
+## Verify the scores
 
----
+From the repository root, using Python 3.10+ and network access. Both scripts accept a directory with the two upstream `.json.gz` files as their optional first argument. Inputs are checked against SHA-256 digests.
 
-## 📸 实机画面展示 (Interface Showcase)
-
-### 1. 真实地球 3D 卫星地形与城市天际线漫游器 (Real-World 3D Earth Explorer)
-> 拒绝虚拟低模与 Demo 感——直接加载真实地球高分卫星影像、3D 数字高程模型（DEM）与城市 3D 建筑体块。内置 **6 大真实世界航拍地标**（瑞士马特洪峰、纽约曼哈顿、日本富士山、香港维港、湖南张家界、京都清水寺），支持 `WASD` 自由航拍、`Q/E` 倾角调节、360° 电影巡航与 Web Audio 动态高空风声。
-
-<p align="center">
-  <img src="./public/images/showcase/3-interactive-simulator.png" width="100%" alt="Real-World 3D Earth Explorer - Matterhorn Alps" style="border-radius: 16px;" />
-</p>
-
-### 2. 极简白昼产品概览 (Hero Overview)
-> 面向空间智能与世界模型研究者的现代产品化界面，提供清晰架构索引与实时交互入口。
-
-<p align="center">
-  <img src="./public/images/showcase/1-hero-ambient.png" width="100%" alt="Hero Overview" style="border-radius: 16px;" />
-</p>
-
-### 3. 交互式世界模型学术知识图谱 (Knowledge Graph & 100+ Papers)
-> 系统收录 Google DeepMind、OpenAI、NVIDIA、World Labs、Wayve 等机构的 **100+ 篇世界模型前沿文献**。支持物理力学布局、缩放拖拽与节点点击直达深度研读。
-
-<p align="center">
-  <img src="./public/images/showcase/2-knowledge-graph.png" width="100%" alt="Interactive World Model Knowledge Graph" style="border-radius: 16px;" />
-</p>
-
-### 4. 学术研读长文与开发者文档中心 (Research & Docs)
-> 内置杂志级学术长文排版（`/research`）与开发者接口参考文档（`/docs`），覆盖空间智能、视频世界模型与神经渲染核心脉络。
-
-<p align="center">
-  <img src="./public/images/showcase/4-research-publication-view.png" width="100%" alt="Research Publication View" style="border-radius: 16px;" />
-</p>
-
----
-
-## 🧭 技术架构与核心能力 (Architecture)
-
-| 模块 | 实现文件 | 技术方案与亮点 |
-| :--- | :--- | :--- |
-| **真实地球 3D 引擎** | [`src/components/true-3d-world-game.tsx`](./src/components/true-3d-world-game.tsx) | MapLibre GL JS v5 + 独立静态 Worker（`public/vendor/maplibre-gl-worker.js`），完整兼容 Next.js 静态导出 |
-| **全球公开数据源** | 零 Key 零计费 | Esri ArcGIS World Imagery（卫星实景）+ AWS Terrarium Tiles（3D DEM 高程）+ OpenFreeMap Planet（3D 城市建筑） |
-| **自由航拍与巡航** | 键盘 + 鼠标 + HUD | `WASD` 航拍飞行、`Q/E` 俯仰倾角、右键拖拽 3D 环视、滚轮缩放、`C` 键电影巡航、实时 GPS 经纬度与 FPS 遥测 |
-| **动态声学引擎** | [`src/world/audio.ts`](./src/world/audio.ts) | 纯 Web Audio API 实时合成高空气流风声，零外部音频资源 |
-| **世界模型知识图谱** | [`src/components/knowledge-graph-canvas.tsx`](./src/components/knowledge-graph-canvas.tsx) | 100+ 篇经典与前沿 World Model 论文脉络可视化与检索 |
-| **自动化视觉验证** | [`scripts/verify-world.mjs`](./scripts/verify-world.mjs) | Playwright 自动化真机渲染检验（马特洪峰 / 曼哈顿 / 富士山 / 移动端 375px 零溢出） |
-
----
-
-## 🚀 本地快速启动 (Quickstart)
-
-```bash
-# 1. 克隆代码仓库
-git clone https://github.com/wangguode/terra-world-travel.git
-cd terra-world-travel
-
-# 2. 安装依赖 (推荐 Node.js 20+)
-npm install
-
-# 3. 启动本地开发服务器
-npm run dev
-
-# 4. 代码检查、类型检查与静态导出构建
-npm run lint && npm run typecheck && npm run build -- --webpack
+```sh
+python3 scripts/verify-dreamer-data.py     # independent check, standard library only
+uv run --with pandas python scripts/dreamer.py  # rebuild with upstream binning
+python3 scripts/verify-dreamer-data.py
+node public/experiments/audit-085.mjs
 ```
 
----
+## Run locally
 
-## ☁️ 静态边缘部署 (Cloudflare Pages / Workers)
+```sh
+npm ci
+npm run check
+npm run dev
+# In another terminal, with Chrome installed:
+WORLD_URL=http://localhost:3000 node scripts/verify-dreamer.mjs
+```
 
-本项目使用 Next.js `output: "export"` 纯静态导出，无需后端服务器与 API Key 环境变量：
-- **Build command**：`npm run build -- --webpack`
-- **Build output directory**：`out`
-- **Node.js**：`20+`
-
----
-
-## 📄 开源许可证 (License)
-
-本项目基于 [MIT License](./LICENSE) 协议开源。卫星与地理数据版权归各自开放数据源提供方（Esri World Imagery / AWS Open Data Terrarium / OpenFreeMap & OpenStreetMap contributors）所有。
+[MIT](./LICENSE) covers project code. Third-party assets and data retain their own terms. Map credits: [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9), [Mapterhorn DEM](https://mapterhorn.com/attribution/), [OpenFreeMap](https://openfreemap.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).

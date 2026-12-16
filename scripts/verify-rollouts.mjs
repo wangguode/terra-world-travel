@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const origin = new URL(process.env.WORLD_URL || "http://127.0.0.1:8834").origin;
 const data = JSON.parse(await readFile("public/experiments/085.json", "utf8"));
+const sampling = JSON.parse(await readFile("public/experiments/086.json", "utf8"));
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const width of [1440, 1024, 375]) {
@@ -18,10 +19,27 @@ try {
     });
     assert.equal(response.status(), 200);
     await expect(page.locator("h1")).toHaveText("When routes change");
-    const dataURL = await page.locator("a[download]").evaluate((a) => a.href);
+    const dataURL = await page.locator('a[download][href$="085.json"]').evaluate((a) => a.href);
     assert.equal(dataURL, origin + "/experiments/085.json");
     const file = await page.request.get(dataURL);
     assert.deepEqual(await file.json(), data);
+    const rows = page.locator("#sampling tbody tr");
+    await page.locator('a[href="#sampling"]').click();
+    await expect(page).toHaveURL(/#sampling$/);
+    await expect(page.locator("#sampling-title")).toBeInViewport();
+    await expect(rows).toHaveCount(5);
+    const url = await page.locator('#sampling a[download]').evaluate(a => a.href);
+    assert.equal(url, origin + "/experiments/086.json");
+    assert.deepEqual(await (await page.request.get(url)).json(), sampling);
+    for (const [i, row] of sampling.conditions.shift.entries()) {
+      const control = sampling.conditions.stable[i];
+      assert.equal(control.retained, row.retained);
+      await expect(rows.nth(i).locator("th,td")).toHaveText([
+        String(row.retained), row.exact_pct.pooled.toFixed(2) + "%", row.exact_pct.recent_first.toFixed(2) + "%",
+        "", "+" + row.paired_scene_delta_pp.toFixed(2), row.bootstrap95_pp.map(x => x.toFixed(2)).join("–"),
+        control.paired_scene_delta_pp.toFixed(2),
+      ]);
+    }
     for (const [i, id] of [
       "clean",
       "noisy",
@@ -54,6 +72,9 @@ try {
     await expect(page.locator("h1")).toHaveText("当记忆里的路变了");
     await page.reload();
     await expect(page.locator("h1")).toHaveText("当记忆里的路变了");
+    await expect(page.locator("#sampling-title")).toHaveText("需要多少新观测？");
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (process.env.SHOTS) await page.locator("#sampling").screenshot({path:`${process.env.SHOTS}/terra-086-${width}.png`});
     if (process.env.SHOTS)
       await page.screenshot({
         path: `${process.env.SHOTS}/terra-085-${width}.png`,
@@ -68,7 +89,7 @@ try {
       await page.locator('a[href="/research/rollouts"]').click();
       await expect(page.locator("h1")).toHaveText("当记忆里的路变了");
     }
-    console.log(width, "OK: 4 scenarios, raw counts, language, reload, layout");
+    console.log(width, "OK: 4 scenarios, 5 sampling results, 2 JSON downloads, raw counts, language, reload, layout");
     await page.close();
   }
 } finally {

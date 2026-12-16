@@ -1,0 +1,292 @@
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 88% 0, #deecff, transparent 46%),
+    linear-gradient(160deg, #f7faff, #eef3fc);
+  color: #152440;
+  font:
+    15px/1.55 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 32px 60px;
+}
+.page :focus-visible {
+  outline: 3px solid #2668ed;
+  outline-offset: 4px;
+}
+.page
+  :is(
+    nav,
+    nav a,
+    button,
+    .bar,
+    .bar label,
+    .legend,
+    .legend span,
+    .score h3,
+    .score div,
+    .picks a,
+    footer div,
+    footer a
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page nav {
+  height: 66px;
+  border-bottom: 1px solid #cedbef;
+  gap: 24px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.page nav a:first-child {
+  margin-right: auto;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+.page nav svg,
+.eyebrow,
+.page footer a,
+.page nav a:hover {
+  color: #2153cb;
+}
+.page button,
+.bar select {
+  background: white;
+  border: 1px solid #cedbed;
+  padding: 7px 13px;
+  border-radius: 11px;
+  cursor: pointer;
+  color: #172e53;
+  font-size: 14px;
+}
+.page header {
+  margin: 36px 0 26px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 12px;
+  font-weight: 700;
+}
+.page h1 {
+  letter-spacing: -0.04em;
+  font-size: clamp(30px, 3.3vw, 48px);
+  font-weight: 660;
+  line-height: 1.25;
+  margin: 9px 0;
+}
+.page p,
+.legend,
+.range,
+.bar label {
+  color: #48607e;
+}
+.page header p {
+  max-width: 900px;
+  font-size: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(292px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.grid section,
+.page details {
+  background: #ffffffef;
+  box-shadow:
+    0 10px 28px #234e9009,
+    inset 0 1px white;
+  border: 1px solid #dce5f3;
+  border-radius: 22px;
+  padding: 22px 24px;
+  min-width: 0;
+}
+.bar,
+.score div,
+.score h3,
+.picks a {
+  justify-content: space-between;
+}
+.page h2 {
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.page h3 {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.legend,
+.bar label,
+.range,
+.score h3 span,
+.page small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.page small,
+.score h3 span {
+  color: #536783;
+}
+.page .legend {
+  gap: 18px;
+  margin: 22px 0 8px;
+  flex-wrap: wrap;
+}
+.legend small {
+  margin-left: auto;
+}
+.legend i {
+  width: 21px;
+  border-top: 3px solid #215af0;
+}
+.legend span + span i {
+  border-top: 3px dashed #b8580b;
+}
+.plot {
+  height: 276px;
+  font-size: 12px;
+}
+.range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px;
+  border-top: 1px solid #e6edf8;
+  padding-top: 15px;
+  margin-top: 16px;
+}
+.range strong {
+  color: #17305a;
+}
+.range input {
+  grid-column: 1/-1;
+  accent-color: #205bea;
+  cursor: ew-resize;
+  width: 100%;
+  height: 20px;
+}
+.page aside {
+  display: grid;
+  gap: 16px;
+  grid-template-rows: auto 1fr;
+}
+.score h3,
+.picks h3 {
+  margin-bottom: 12px;
+}
+.score div {
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 550;
+}
+.score div + div {
+  border-top: 1px solid #e5ebf4;
+}
+.score small,
+.picks small {
+  display: block;
+}
+.score b {
+  color: #2056db;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+}
+.score div + div b {
+  color: #a44d08;
+}
+.page .score p {
+  font-size: 13px;
+  background: #fff6e8;
+  color: #8a4507;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 8px;
+}
+.picks a {
+  padding: 10px 12px;
+  margin: 1px -10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.picks a:hover,
+.picks a[aria-current] {
+  color: #194cc6;
+  background: #eff5ff;
+}
+.page details {
+  margin-top: 20px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  overflow: auto;
+}
+.page summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.page table {
+  width: 100%;
+  margin-top: 14px;
+  text-align: right;
+  font-size: 14px;
+}
+.page :is(td, th) {
+  padding: 7px 10px;
+  border-top: 1px solid #e2ebf8;
+}
+.page :is(td, th):first-child {
+  text-align: left;
+}
+.page footer {
+  padding-top: 32px;
+}
+.page footer p {
+  max-width: 920px;
+  margin: 10px 0 16px;
+}
+.page footer div {
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  font-weight: 550;
+  font-size: 14px;
+}
+.page footer a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 100%;
+  }
+  .wrap {
+    padding: 0 16px 36px;
+  }
+  .page nav {
+    gap: 10px;
+  }
+  .grid section {
+    padding: 16px;
+  }
+  .legend small {
+    display: none;
+  }
+  .bar label {
+    font-size: 0;
+  }
+  .bar select {
+    max-width: 140px;
+  }
+  .page h2 {
+    font-size: 19px;
+  }
+  .page nav a:nth-child(2) {
+    display: none;
+  }
+}

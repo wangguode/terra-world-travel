@@ -1,0 +1,190 @@
+{
+  "conditions": {
+    "shift": [
+      {
+        "bootstrap95_pp": [
+          21.24,
+          29.88
+        ],
+        "exact_pct": {
+          "pooled": 52.25,
+          "recent_first": 77.73
+        },
+        "losses": 0,
+        "paired_scene_delta_pp": 25.49,
+        "phases": 1,
+        "retained": 128,
+        "scenes": 64,
+        "stride": 1,
+        "ties": 10,
+        "wins": 54
+      },
+      {
+        "bootstrap95_pp": [
+          10.23,
+          15.41
+        ],
+        "exact_pct": {
+          "pooled": 49.05,
+          "recent_first": 61.79
+        },
+        "losses": 1,
+        "paired_scene_delta_pp": 12.74,
+        "phases": 2,
+        "retained": 64,
+        "scenes": 64,
+        "stride": 2,
+        "ties": 13,
+        "wins": 50
+      },
+      {
+        "bootstrap95_pp": [
+          3.02,
+          5.14
+        ],
+        "exact_pct": {
+          "pooled": 47.5,
+          "recent_first": 51.56
+        },
+        "losses": 1,
+        "paired_scene_delta_pp": 4.06,
+        "phases": 4,
+        "retained": 32,
+        "scenes": 64,
+        "stride": 4,
+        "ties": 24,
+        "wins": 39
+      },
+      {
+        "bootstrap95_pp": [
+          0.7,
+          1.57
+        ],
+        "exact_pct": {
+          "pooled": 46.55,
+          "recent_first": 47.66
+        },
+        "losses": 0,
+        "paired_scene_delta_pp": 1.11,
+        "phases": 8,
+        "retained": 16,
+        "scenes": 64,
+        "stride": 8,
+        "ties": 41,
+        "wins": 23
+      },
+      {
+        "bootstrap95_pp": [
+          0.19,
+          0.52
+        ],
+        "exact_pct": {
+          "pooled": 45.95,
+          "recent_first": 46.29
+        },
+        "losses": 0,
+        "paired_scene_delta_pp": 0.34,
+        "phases": 16,
+        "retained": 8,
+        "scenes": 64,
+        "stride": 16,
+        "ties": 48,
+        "wins": 16
+      }
+    ],
+    "stable": [
+      {
+        "bootstrap95_pp": [
+          -1.32,
+          0.0
+        ],
+        "exact_pct": {
+          "pooled": 96.19,
+          "recent_first": 95.75
+        },
+        "losses": 1,
+        "paired_scene_delta_pp": -0.44,
+        "phases": 1,
+        "retained": 128,
+        "scenes": 64,
+        "stride": 1,
+        "ties": 63,
+        "wins": 0
+      },
+      {
+        "bootstrap95_pp": [
+          -0.29,
+          0.0
+        ],
+        "exact_pct": {
+          "pooled": 93.02,
+          "recent_first": 92.92
+        },
+        "losses": 1,
+        "paired_scene_delta_pp": -0.1,
+        "phases": 2,
+        "retained": 64,
+        "scenes": 64,
+        "stride": 2,
+        "ties": 63,
+        "wins": 0
+      },
+      {
+        "bootstrap95_pp": [
+          -0.15,
+          0.0
+        ],
+        "exact_pct": {
+          "pooled": 90.49,
+          "recent_first": 90.44
+        },
+        "losses": 1,
+        "paired_scene_delta_pp": -0.05,
+        "phases": 4,
+        "retained": 32,
+        "scenes": 64,
+        "stride": 4,
+        "ties": 63,
+        "wins": 0
+      },
+      {
+        "bootstrap95_pp": [
+          0.0,
+          0.0
+        ],
+        "exact_pct": {
+          "pooled": 88.39,
+          "recent_first": 88.39
+        },
+        "losses": 0,
+        "paired_scene_delta_pp": 0.0,
+        "phases": 8,
+        "retained": 16,
+        "scenes": 64,
+        "stride": 8,
+        "ties": 64,
+        "wins": 0
+      },
+      {
+        "bootstrap95_pp": [
+          0.0,
+          0.0
+        ],
+        "exact_pct": {
+          "pooled": 86.9,
+          "recent_first": 86.9
+        },
+        "losses": 0,
+        "paired_scene_delta_pp": 0.0,
+        "phases": 16,
+        "retained": 8,
+        "scenes": 64,
+        "stride": 16,
+        "ties": 64,
+        "wins": 0
+      }
+    ]
+  },
+  "distinct_queries_per_condition": 2048,
+  "experiment": "086 synthetic; 085 seeds; all offsets; 10% noise"
+}
