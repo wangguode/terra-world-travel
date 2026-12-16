@@ -43,12 +43,12 @@ export function AppleFooter() {
               </li>
               <li>
                 <Link href="/#hero-3d-world" className="hover:text-[#1d1d1f] transition no-underline text-[#6e6e73]">
-                  {t.nav.sandbox}
+                  {lang === "en" ? "Earth flights" : "地球飞行"}
                 </Link>
               </li>
               <li>
                 <Link href="/#ecosystem-pillars" className="hover:text-[#1d1d1f] transition no-underline text-[#6e6e73]">
-                  {t.nav.pillars}
+                  {lang === "en" ? "Benchmark & experiments" : "基准与实验"}
                 </Link>
               </li>
               <li>

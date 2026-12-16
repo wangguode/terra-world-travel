@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Globe2, Mountain, Building2, Pause, Play, Maximize, Minimize, Volume2, VolumeX, Sun, Sunset, Plane, Network, Eye, EyeOff } from "lucide-react";
+import { ArrowUpRight, Globe2, Mountain, Building2, Pause, Play, Maximize, Minimize, Volume2, VolumeX, Sun, Sunset, Plane, Network, Eye, EyeOff } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import ui from "./earth.module.css";
 import { SkySoundEngine } from "@/world/audio";
@@ -120,6 +120,7 @@ const EARTH_PRESETS: EarthPreset[] = [
   },
 ];
 
+const FLIGHTS = EARTH_PRESETS.filter(preset => !preset.isOrbit);
 const PILOT_PITCH = 78;
 const RAD = Math.PI / 180;
 
@@ -578,7 +579,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     };
   }, []);
 
-  const flyToPreset = (preset: EarthPreset, enterPilot = false) => {
+  const flyToPreset = (preset: EarthPreset) => {
     setActiveId(preset.id);
     const map = mapRef.current;
     if (!map) return;
@@ -588,7 +589,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       setIsPilotMode(false);
       map.dragPan.enable();
       setIsCinematic(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    } else if (enterPilot) {
+    } else {
       map.getCanvas().focus({ preventScroll: true });
       setIsCinematic(false);
       setIsPilotMode(true);
@@ -600,7 +601,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     const camera = {
       center: preset.center,
       zoom: preset.isOrbit ? orbitZoom(map.getContainer()) : preset.zoom,
-      pitch: enterPilot && !preset.isOrbit ? PILOT_PITCH : preset.pitch,
+      pitch: preset.isOrbit ? preset.pitch : PILOT_PITCH,
       bearing: preset.bearing,
     };
     if (switchRegion) map.jumpTo(camera);
@@ -619,9 +620,8 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       return;
     }
 
-    // 如果当前还在太空地球，自动俯冲降落到马特洪峰并进入自由驾驶
-    if (activeId === "globe" || map.getZoom() < 10) {
-      flyToPreset(EARTH_PRESETS[1], true);
+    if (map.getZoom() < 10) {
+      flyToPreset(currentPreset);
       return;
     }
 
@@ -659,10 +659,38 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
 
   const currentPreset = EARTH_PRESETS.find((p) => p.id === activeId) ?? EARTH_PRESETS[0];
 
+  if (renderError) {
+    return (
+      <div role="alert" className="mx-auto max-w-xl px-8 pt-36 pb-20 text-center text-white">
+        {t("Flight requires WebGL. Enable hardware acceleration and reload. The research below works without 3D.",
+          "飞行需要 WebGL，请开启硬件加速后刷新。下方的研究数据无需 3D 即可查看。")}
+      </div>
+    );
+  }
+
+  const overview = currentPreset.isOrbit && !isPilotMode;
+  const destinations = (
+    <nav hidden={minimal} className={overview ? ui.launch : ui.dock} aria-label={t("Destinations", "目的地")}>
+      {(overview ? FLIGHTS : EARTH_PRESETS).map((preset) => {
+        const primary = overview && preset === FLIGHTS[0];
+        const Icon = primary ? Plane : preset.isOrbit ? Globe2 : ["manhattan", "hongkong"].includes(preset.id) ? Building2 : Mountain;
+        const name = t(preset.english, preset.label);
+        return (
+          <button key={preset.id} disabled={!ready} aria-pressed={overview ? undefined : activeId === preset.id}
+            onClick={() => flyToPreset(preset)}>
+            <Icon size={17} aria-hidden />
+            {primary ? `${t("Free flight", "自由驾驶")} · ${name}` : name}
+            {overview && !primary && <ArrowUpRight size={15} aria-hidden />}
+          </button>
+        );
+      })}
+    </nav>
+  );
+
   return (
     <div
       ref={containerRef}
-      className={`relative h-[100dvh] min-h-[640px] w-full overflow-hidden select-none bg-[#030712] font-sans ${
+      className={`relative ${overview && !minimal ? ui.overview : "h-[100dvh] min-h-[640px]"} w-full overflow-hidden select-none bg-[#030712] font-sans ${
         isPilotMode ? "cursor-crosshair" : "cursor-grab"
       }`}
       style={{
@@ -693,12 +721,6 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
         className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-36 bg-gradient-to-t from-[#030712]/85 via-[#030712]/35 to-transparent"
       />
 
-      {renderError && (
-        <div role="alert" className="absolute inset-0 z-50 flex items-center justify-center bg-[#030712] p-8 text-center text-white">
-          <p>{t("WebGL unavailable. Enable hardware acceleration and reload.", "无法启动 WebGL，请启用硬件加速后重试。")}<br/><a className={ui.benchmark} href="/research/dreamer">{t("DreamerV3 benchmark →", "探索 DreamerV3 评测 →")}</a></p>
-        </div>
-      )}
-
       {/* 自由驾驶模式：顶部航空方向罗盘 + 屏幕中央极简微准星 */}
       {!minimal && isPilotMode && telemetry && (
         <div aria-label="Flight Compass" className={ui.compass}>
@@ -707,7 +729,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
           {telemetry.groundElev !== null && <span>{t("Terrain", "地面")} {telemetry.groundElev.toLocaleString(lang === "en" ? "en-US" : "zh-CN")} m</span>}
         </div>
       )}
-      <div className={`${ui.info} ${currentPreset.isOrbit ? "" : ui.local}`} hidden={minimal}>
+      <div className={`${ui.info} ${overview ? ui.intro : ui.local}`} hidden={minimal}>
         <div role="status" className={ui.mode}>
           {terrainError && !currentPreset.isOrbit ? t("Terrain unavailable", "地形暂不可用") : imageryError ? t("Imagery unavailable", "影像不可用") : !ready ? t("Loading imagery…", "正在载入影像…") :
             isPilotMode ? `${t("Pilot", "自由驾驶")} · ${t(currentPreset.english, currentPreset.label)}` :
@@ -717,11 +739,15 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
         <div className={ui.coords} aria-label="Camera coordinates">
           {telemetry && <>{telemetry.lat}　{telemetry.lon}</>}
         </div>
-        <button className={ui.pilot} onClick={togglePilotMode} disabled={!ready}>
-          <Plane size={17} />{isPilotMode ? t("Exit flight", "退出驾驶") : t("Free flight", "自由驾驶")}
-        </button>
+        {overview ? (
+          <p>{t("Satellite imagery & elevation", "卫星影像与地形高程")}</p>
+        ) : (
+          <button className={ui.pilot} onClick={togglePilotMode} disabled={!ready}>
+            <Plane size={17} />{isPilotMode ? t("Exit flight", "退出驾驶") : t("Free flight", "自由驾驶")}
+          </button>
+        )}
         <p>{isPilotMode ? t("WASD move · Q/E turn · Space/F climb & descend", "WASD 移动 · Q/E 转向 · 空格/F 升降") : t("Drag to move · Scroll to zoom", "拖动平移 · 滚轮缩放")}</p>
-        {currentPreset.isOrbit && !isPilotMode && <a className={ui.benchmark} href="/research/dreamer">{t("DreamerV3 benchmark →", "探索 DreamerV3 评测 →")}</a>}
+        {overview && destinations}
       </div>
       <div className={ui.tools}>
         <button title={minimal ? t("Show controls", "显示控件") : t("Hide controls", "隐藏控件")} onClick={() => setMinimal(v => !v)}>{minimal ? <Eye/> : <EyeOff/>}</button>
@@ -739,14 +765,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
         <button title={isFullscreen ? t("Exit fullscreen", "退出全屏") : t("Fullscreen", "全屏")} onClick={toggleFullscreen}>{isFullscreen ? <Minimize/> : <Maximize/>}</button>
         </>}
       </div>
-      <nav hidden={minimal} className={ui.dock} aria-label={t("Destinations", "目的地")}>
-        {EARTH_PRESETS.map((preset) => {
-          const Icon = preset.isOrbit ? Globe2 : ["manhattan", "hongkong"].includes(preset.id) ? Building2 : Mountain;
-          return <button key={preset.id} disabled={!ready} aria-pressed={activeId === preset.id} onClick={() => flyToPreset(preset, isPilotMode)}>
-            <Icon size={18} />{t(preset.english, preset.label)}
-          </button>;
-        })}
-      </nav>
+      {!overview && destinations}
       <div className={ui.credits}><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noreferrer">Esri World Imagery</a> · <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noreferrer">Mapterhorn DEM</a> · OpenFreeMap © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a></div>
     </div>
   );

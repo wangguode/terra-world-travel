@@ -54,7 +54,13 @@ export function AppleHeader({
           >
             {lang === "en" ? "3D Earth" : "3D 真实地球"}
           </Link>
-          <Link href="/research/dreamer" className="font-semibold hover:underline">{lang === "en" ? "Benchmarks" : "模型评测"}</Link>
+          {isOverlay ? (
+            <a href="#ecosystem-pillars" className="hover:text-white">
+              {lang === "en" ? "Benchmark & experiments" : "基准与实验"}
+            </a>
+          ) : (
+            <Link href="/research/dreamer" className="font-semibold hover:underline">{lang === "en" ? "Benchmarks" : "模型评测"}</Link>
+          )}
           <Link
             href="/#knowledge-graph"
             className={`transition no-underline ${

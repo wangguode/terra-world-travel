@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import earth from "@/components/earth.module.css";
 import { useRouter } from "next/navigation";
 import True3DWorldGame from "@/components/true-3d-world-game";
 import { useLanguage } from "@/lib/language-context";
@@ -15,6 +17,27 @@ import { WORLD_MODEL_PAPERS_100, WorldModelPaper } from "@/lib/world-model-paper
 export default function HomePage() {
   const router = useRouter();
   const { lang } = useLanguage();
+  const t = (en: string, zh: string) => lang === "en" ? en : zh;
+  const studies = [
+    {
+      href: "/research/dreamer",
+      label: t("Published benchmark", "公开基准"),
+      title: t("DreamerV3 vs PPO", "DreamerV3 与 PPO"),
+      detail: t("Atari 100k · Learning curves for 26 games", "Atari 100k · 26 款游戏的训练曲线"),
+    },
+    {
+      href: "/research/rollouts",
+      label: t("Synthetic experiment 085", "合成实验 085"),
+      title: t("When routes change", "当记忆里的路变了"),
+      detail: t("Compare three memory strategies in 64 worlds", "在 64 个环境中比较三种记忆策略"),
+    },
+    {
+      href: "/research/rollouts#sampling",
+      label: t("Synthetic experiment 086", "合成实验 086"),
+      title: t("How much new evidence is enough?", "需要多少新观测？"),
+      detail: t("Check accuracy at five sampling rates", "查看五种采样频率下的路径预测准确率"),
+    },
+  ];
 
   // AI 助手抽屉状态
   const [copilotOpen, setCopilotOpen] = useState(false);
@@ -55,8 +78,8 @@ export default function HomePage() {
         }}
       />
 
-      <main className="w-full">
-        {/* 2. 首屏 100dvh 影院级真实 3D 太空地球与低空航拍引擎 */}
+      <main lang={lang} className={earth.explorer}>
+        {/* 2. 地球与实景飞行 */}
         <section id="hero-3d-world" className="relative w-full bg-[#030712]">
           <True3DWorldGame
             onToggleSpecs={() => {
@@ -66,18 +89,16 @@ export default function HomePage() {
           />
         </section>
 
-        <section id="ecosystem-pillars" className="bg-[#f4f8ff] py-16 text-[#142744]">
-          <div className="mx-auto max-w-6xl px-8">
-            <h2 className="text-3xl font-semibold tracking-tight mb-7">{lang === 'en' ? 'Explore world models' : '探索世界模型'}</h2>
-            <div className="grid gap-5 md:grid-cols-3">
-              {[
-                ['/research/dreamer', 'Atari 100k', 'DreamerV3 vs PPO', 'DreamerV3 与 PPO', 'Compare published learning curves across 26 games.', '对比 26 款游戏的公开训练曲线，检查每段数据的样本量。'],
-                ['/research/rollouts','085 / 086','Spatial memory','空间记忆','Inspect prediction errors on synthetic paths.', '沿合成路径观察预测误差如何累积。'],
-                ['/#hero-3d-world', 'MapLibre GL', 'Fly over Earth','地球飞行','Navigate satellite imagery and terrain data, not model predictions.', '浏览卫星影像和地形数据。这里展示的是地图，不是模型生成的画面。'],
-              ].map(([href,tag,en,zh,body,cn])=><Link key={href} href={href} className="rounded-3xl bg-white border border-blue-100 p-6 hover:border-blue-400 focus-visible:outline-blue-600"><span className="text-sm font-semibold text-blue-700">{tag} →</span><h3 className="my-3 text-xl font-semibold">{lang==='en'?en:zh}</h3><p className="text-[15px] leading-relaxed text-slate-600">{lang==='en'?body:cn}</p></Link>)}
-            </div>
-          </div>
-        </section>
+        <nav id="ecosystem-pillars" className={earth.studies} aria-label={t("Benchmark and experiments", "基准与实验")}>
+          {studies.map(({ href, label, title, detail }) => (
+            <Link key={href} href={href} prefetch={false}>
+              <span>{label}</span>
+              <strong>{title}</strong>
+              <small>{detail}</small>
+              <ArrowRight aria-hidden size={18} />
+            </Link>
+          ))}
+        </nav>
 
         {/* 4. 极简白昼编辑区：100+ 篇世界模型交互式学术知识图谱 */}
         <section id="knowledge-graph" className="bg-white py-20 sm:py-28 w-full box-border">
