@@ -152,7 +152,7 @@ function ResearchContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-white text-[#1d1d1f] flex flex-col justify-between overflow-x-hidden selection:bg-[#0071e3] selection:text-white">
+    <div className="min-h-[100dvh] bg-[var(--bg-ground)] text-[var(--ink)] flex flex-col justify-between overflow-x-hidden selection:bg-[var(--accent)] selection:text-[var(--ink-inverse)]">
       {/* 1. 统一 Apple 磨砂玻璃主导航 */}
       <AppleHeader
         onOpenCopilot={() => {
@@ -162,34 +162,34 @@ function ResearchContent() {
       />
 
       {/* 2. Apple 极简纯净副导航 (彻底取消厚重灰横条，采用白底自然留白) */}
-      <div className="bg-white px-6 sm:px-8 py-3 text-[13px] text-[#515154] w-full sticky top-12 z-20">
-        <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-3">
-          <nav aria-label="Breadcrumbs" className="flex items-center gap-2">
-            <Link href="/" className="hover:text-[#0071e3] transition no-underline text-[#515154]">
+      <div className="bg-[var(--bg-ground)] px-6 sm:px-8 py-3 text-[13px] text-[var(--ink-muted)] w-full sticky top-[118px] md:top-[74px] z-20 border-b border-[var(--line-soft)]">
+        <div className="mx-auto max-w-6xl flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <nav aria-label="Breadcrumbs" className="flex flex-wrap items-center gap-2">
+            <Link href="/" className="hover:text-[var(--accent)] transition no-underline text-[var(--ink-muted)] whitespace-nowrap">
               TERRA-OASIS
             </Link>
-            <span className="text-[#d2d2d7]">/</span>
+            <span className="text-[var(--line-strong)]">/</span>
             <button
               type="button"
               onClick={() => {
                 setActiveBlog(null);
                 setViewMode("graph");
               }}
-              className="hover:text-[#0071e3] transition cursor-pointer text-[#515154]"
+              className="hover:text-[var(--accent)] transition cursor-pointer text-[var(--ink-muted)]"
             >
               {lang === "en" ? "Research & Knowledge Base" : "前沿科研与学术知识库"}
             </button>
             {activeBlog ? (
               <>
-                <span className="text-[#d2d2d7]">/</span>
-                <span className="text-[#1d1d1f] font-medium truncate max-w-xs sm:max-w-md">
+                <span className="text-[var(--line-strong)]">/</span>
+                <span className="text-[var(--ink)] font-medium truncate max-w-xs sm:max-w-md">
                   {lang === "en" ? activeBlog.title : activeBlog.titleZh}
                 </span>
               </>
             ) : (
               <>
-                <span className="text-[#d2d2d7]">/</span>
-                <span className="text-[#1d1d1f] font-medium">
+                <span className="text-[var(--line-strong)]">/</span>
+                <span className="text-[var(--ink)] font-medium">
                   {viewMode === "graph"
                     ? (lang === "en" ? "Knowledge Graph" : "学术知识图谱")
                     : viewMode === "blogs"
@@ -201,16 +201,16 @@ function ResearchContent() {
           </nav>
 
           {/* 顶层视图切换胶囊 (Apple 纯白悬浮药丸) */}
-          <div className="flex items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             {!activeBlog && (
-              <div className="inline-flex items-center gap-1 rounded-full bg-[#f5f5f7] p-1">
+              <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-[var(--radius-md)] bg-[var(--bg-surface)] p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode("graph")}
-                  className={`rounded-full px-3 py-1 text-[12px] font-medium transition cursor-pointer ${
+                  className={`rounded-[var(--radius-md)] px-3 py-1 text-[12px] font-medium transition cursor-pointer whitespace-nowrap ${
                     viewMode === "graph"
-                      ? "bg-white text-[#1d1d1f] font-semibold"
-                      : "text-[#515154] hover:text-[#1d1d1f]"
+                      ? "bg-[var(--bg-ground)] text-[var(--ink)] font-semibold"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   }`}
                 >
                   {lang === "en" ? "Knowledge Graph" : "知识图谱"}
@@ -218,10 +218,10 @@ function ResearchContent() {
                 <button
                   type="button"
                   onClick={() => setViewMode("blogs")}
-                  className={`rounded-full px-3 py-1 text-[12px] font-medium transition cursor-pointer ${
+                  className={`rounded-[var(--radius-md)] px-3 py-1 text-[12px] font-medium transition cursor-pointer whitespace-nowrap ${
                     viewMode === "blogs"
-                      ? "bg-white text-[#1d1d1f] font-semibold"
-                      : "text-[#515154] hover:text-[#1d1d1f]"
+                      ? "bg-[var(--bg-ground)] text-[var(--ink)] font-semibold"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   }`}
                 >
                   {lang === "en" ? "Deep-Dive Blogs" : "精选论文博客"}
@@ -229,10 +229,10 @@ function ResearchContent() {
                 <button
                   type="button"
                   onClick={() => setViewMode("papers")}
-                  className={`rounded-full px-3 py-1 text-[12px] font-medium transition cursor-pointer ${
+                  className={`rounded-[var(--radius-md)] px-3 py-1 text-[12px] font-medium transition cursor-pointer whitespace-nowrap ${
                     viewMode === "papers"
-                      ? "bg-white text-[#1d1d1f] font-semibold"
-                      : "text-[#515154] hover:text-[#1d1d1f]"
+                      ? "bg-[var(--bg-ground)] text-[var(--ink)] font-semibold"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   }`}
                 >
                   {lang === "en" ? "Papers" : "文献"}
@@ -244,7 +244,7 @@ function ResearchContent() {
               <button
                 type="button"
                 onClick={() => setActiveBlog(null)}
-                className="rounded-full bg-[#f5f5f7] px-3.5 py-1 text-[12px] font-medium text-[#1d1d1f] hover:bg-[#e8e8ed] transition cursor-pointer"
+                className="rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-3.5 py-1 text-[12px] font-medium text-[var(--ink)] hover:bg-[var(--bg-hover)] transition cursor-pointer"
               >
                 {lang === "en" ? "← Back to Hub" : "← 返回知识库主页"}
               </button>
@@ -255,9 +255,9 @@ function ResearchContent() {
                   setCopilotQuery("");
                   setCopilotOpen(true);
                 }}
-                className="rounded-full bg-[#0071e3] px-3.5 py-1 text-[12px] font-medium text-white hover:bg-[#0077ed] transition cursor-pointer flex items-center gap-1.5"
+                className="rounded-[var(--radius-md)] bg-[var(--accent)] px-3.5 py-1 text-[12px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-hover)] transition cursor-pointer flex items-center gap-1.5"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--bg-ground)]" />
                 <span>{lang === "en" ? "Ask Copilot AI" : "AI 智能问答"}</span>
               </button>
             )}
@@ -297,17 +297,17 @@ function ResearchContent() {
                       <h1 className="text-[32px] sm:text-[42px] font-semibold tracking-tight leading-[1.12]">
                         {lang === "en" ? "World model research" : "世界模型研究"}
                       </h1>
-                      <p className="text-[16px] text-[#515154] leading-relaxed">
+                      <p className="text-[16px] text-[var(--ink-muted)] leading-relaxed">
                         {lang === "en"
                           ? "Select a node to read the notes. This index is a work in progress; check the original paper before citing."
                           : "选择图谱节点查看阅读笔记。索引仍在校对中，引用前请核对论文原文。"}
                       </p>
                     </div>
-                    <Link href="/research/dreamer" className="block rounded-2xl border border-blue-100 bg-white p-5 text-blue-800 hover:bg-blue-50">
+                    <Link href="/research/dreamer" className="block rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--bg-ground)] p-5 text-[var(--accent)] hover:bg-[var(--bg-surface)]">
                       <strong>DreamerV3 vs PPO →</strong><span className="block text-sm mt-1">{lang === 'en' ? 'Atari 100k · 26 games · 260 published runs' : 'Atari 100k · 26 款游戏 · 260 条公开记录'}</span>
                     </Link>
-                    <Link href="/research/rollouts" className="rounded-2xl bg-blue-50 border border-blue-100 p-5 hover:bg-blue-100 transition-colors">
-                      <span className="block text-blue-700 text-sm font-semibold">{lang === "en" ? "Experiment 085 · Spatial memory" : "实验 085 · 空间记忆"}</span>
+                    <Link href="/research/rollouts" className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] border border-[var(--line)] p-5 hover:bg-[var(--bg-hover)] transition-colors">
+                      <span className="block text-[var(--accent)] text-sm font-semibold">{lang === "en" ? "Experiment 085 · Spatial memory" : "实验 085 · 空间记忆"}</span>
                       <span className="block mt-1 font-semibold">{lang === "en" ? "When routes change →" : "当记忆里的路变了 →"}</span>
                     </Link>
                   </div>
@@ -321,22 +321,22 @@ function ResearchContent() {
                   />
 
                   {/* 图谱选中文献精炼卡片 (Apple 官方风格，点击直接全屏沉浸研读) */}
-                  <div className="rounded-[32px] bg-[#f5f5f7] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition">
+                  <div className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition">
                     <div className="space-y-3 max-w-3xl">
                       <div className="flex flex-wrap items-center gap-2 text-[12px]">
-                        <span className="rounded-full bg-white px-3 py-0.5 font-semibold text-[#0071e3]">
+                        <span className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3 py-0.5 font-semibold text-[var(--accent)]">
                           {lang === "en" ? selectedGraphPaper.categoryNameEn : selectedGraphPaper.categoryNameZh}
                         </span>
-                        <span className="text-[#86868b]">{selectedGraphPaper.venue} · {selectedGraphPaper.year}</span>
-                        <span className="text-[#86868b]">·</span>
-                        <span className="text-[#515154] font-medium">{selectedGraphPaper.org}</span>
+                        <span className="text-[var(--ink-faint)]">{selectedGraphPaper.venue} · {selectedGraphPaper.year}</span>
+                        <span className="text-[var(--ink-faint)]">·</span>
+                        <span className="text-[var(--ink-muted)] font-medium">{selectedGraphPaper.org}</span>
                       </div>
 
-                      <h3 className="text-[20px] sm:text-[24px] font-semibold text-[#1d1d1f] tracking-tight leading-snug">
+                      <h3 className="text-[20px] sm:text-[24px] font-semibold text-[var(--ink)] tracking-tight leading-snug">
                         {lang === "en" ? selectedGraphPaper.title : selectedGraphPaper.titleZh}
                       </h3>
 
-                      <p className="text-[14px] sm:text-[15px] text-[#6e6e73] leading-relaxed line-clamp-2 font-normal">
+                      <p className="text-[14px] sm:text-[15px] text-[var(--ink-muted)] leading-relaxed line-clamp-2 font-normal">
                         {selectedGraphPaper.highlight}
                       </p>
                     </div>
@@ -348,7 +348,7 @@ function ResearchContent() {
                           setActiveBlog(getPaperBlog(selectedGraphPaper));
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        className="rounded-full bg-[#0071e3] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#0077ed] active:scale-[0.98] transition cursor-pointer flex items-center gap-1.5"
+                        className="rounded-[var(--radius-md)] bg-[var(--accent)] px-5 py-2 text-[13px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition cursor-pointer flex items-center gap-1.5"
                       >
                         <span>{lang === "en" ? "Read Full Article" : "研读学术深度长文"}</span>
                         <span>→</span>
@@ -357,7 +357,7 @@ function ResearchContent() {
                       <button
                         type="button"
                         onClick={() => handleAskAiAboutPaper(selectedGraphPaper.title)}
-                        className="rounded-full bg-white px-4 py-2 text-[13px] font-medium text-[#1d1d1f] hover:bg-[#e8e8ed] active:scale-[0.98] transition cursor-pointer"
+                        className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-4 py-2 text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--bg-hover)] active:scale-[0.98] transition cursor-pointer"
                       >
                         {lang === "en" ? "Ask AI" : "咨询 AI"}
                       </button>
@@ -372,17 +372,17 @@ function ResearchContent() {
               {viewMode === "blogs" && (
                 <section className="space-y-8 terra-reveal">
                   <div className="max-w-3xl space-y-2">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-[#f5f5f7] px-3.5 py-1 text-[13px] font-medium text-[#0071e3]">
+                    <div className="inline-flex items-center gap-2 rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-3.5 py-1 text-[13px] font-medium text-[var(--accent)]">
                       <span>Peer-Reviewed Deep Dives</span>
                       <span>·</span>
                       <span>Integrated Blog Knowledge Base</span>
                     </div>
-                    <h1 className="text-[32px] sm:text-[46px] font-semibold text-[#1d1d1f] tracking-tight leading-[1.12]">
+                    <h1 className="text-[32px] sm:text-[46px] font-semibold text-[var(--ink)] tracking-tight leading-[1.12]">
                       {lang === "en"
                         ? "Curated World Model Paper Blogs"
                         : "精选前沿世界模型深度研读长文"}
                     </h1>
-                    <p className="text-[16px] text-[#515154] leading-relaxed">
+                    <p className="text-[16px] text-[var(--ink-muted)] leading-relaxed">
                       {lang === "en"
                         ? "Read long-form architectural breakdowns, mathematical equations, code implementations, and empirical benchmark tables directly within the TERRA platform."
                         : "在平台中直接全景研读全球 Top 论文的深度博客：涵盖架构推导、可运行伪代码、消融实验表与工程启示，支持随时唤醒 AI 助手智能问答。"}
@@ -398,10 +398,10 @@ function ResearchContent() {
                           setActiveBlog(blog);
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        className="group rounded-[28px] bg-[#f5f5f7] overflow-hidden p-6 sm:p-8 flex flex-col justify-between space-y-6 hover:bg-[#e8e8ed] transition cursor-pointer"
+                        className="group rounded-[var(--radius-lg)] bg-[var(--bg-surface)] overflow-hidden p-6 sm:p-8 flex flex-col justify-between space-y-6 hover:bg-[var(--bg-hover)] transition cursor-pointer"
                       >
                         <div className="space-y-4">
-                          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] bg-white">
+                          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-ground)]">
                             <Image
                               src={blog.coverImage}
                               alt={blog.title}
@@ -409,33 +409,33 @@ function ResearchContent() {
                               sizes="(max-width: 768px) 100vw, 50vw"
                               className="object-cover group-hover:scale-105 transition duration-500"
                             />
-                            <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-[#0071e3]">
+                            <div className="absolute top-3 left-3 rounded-[var(--radius-md)] bg-[var(--bg-ground)]/90 px-3 py-1 text-[12px] font-semibold text-[var(--accent)]">
                               {blog.category}
                             </div>
                           </div>
 
                           <div className="space-y-2">
-                            <div className="flex items-center gap-2 text-[12px] text-[#86868b]">
-                              <span className="font-semibold text-[#1d1d1f]">{blog.venue}</span>
+                            <div className="flex items-center gap-2 text-[12px] text-[var(--ink-faint)]">
+                              <span className="font-semibold text-[var(--ink)]">{blog.venue}</span>
                               <span>·</span>
                               <span>{blog.date}</span>
                               <span>·</span>
                               <span>{blog.readTime}</span>
                             </div>
 
-                            <h2 className="text-[20px] sm:text-[22px] font-semibold text-[#1d1d1f] tracking-tight leading-snug group-hover:text-[#0071e3] transition">
+                            <h2 className="text-[20px] sm:text-[22px] font-semibold text-[var(--ink)] tracking-tight leading-snug group-hover:text-[var(--accent)] transition">
                               {lang === "en" ? blog.title : blog.titleZh}
                             </h2>
 
-                            <p className="text-[14px] text-[#515154] line-clamp-3 leading-relaxed">
+                            <p className="text-[14px] text-[var(--ink-muted)] line-clamp-3 leading-relaxed">
                               {lang === "en" ? blog.summaryEn : blog.summaryZh}
                             </p>
                           </div>
                         </div>
 
                         <div className="flex items-center justify-between pt-2 text-[13px]">
-                          <span className="text-[#86868b]">{blog.org}</span>
-                          <span className="text-[#0071e3] font-medium flex items-center gap-1">
+                          <span className="text-[var(--ink-faint)]">{blog.org}</span>
+                          <span className="text-[var(--accent)] font-medium flex items-center gap-1">
                             <span>{lang === "en" ? "Read Full Blog" : "研读深度长文"}</span>
                             <span>→</span>
                           </span>
@@ -453,10 +453,10 @@ function ResearchContent() {
                 <section className="space-y-6 terra-reveal">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="space-y-1">
-                      <h2 className="text-[26px] sm:text-[34px] font-semibold text-[#1d1d1f] tracking-tight">
+                      <h2 className="text-[26px] sm:text-[34px] font-semibold text-[var(--ink)] tracking-tight">
                         {lang === "en" ? "Indexed 100 World Model Papers" : "收录的 100 篇前沿世界模型文献"}
                       </h2>
-                      <p className="text-[14px] text-[#515154]">
+                      <p className="text-[14px] text-[var(--ink-muted)]">
                         {lang === "en"
                           ? "Filter by domain, search authors, copy BibTeX, or ask Copilot AI."
                           : "按 6 大领域结构化分类，支持全文快速检索与 BibTeX 引用。"}
@@ -470,7 +470,7 @@ function ResearchContent() {
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder={lang === "en" ? "Filter by title, org, or arXiv..." : "检索论文、机构或主题..."}
-                        className="w-full rounded-full bg-[#f5f5f7] px-4 py-2.5 text-[14px] text-[#1d1d1f] placeholder-[#86868b] outline-none transition"
+                        className="w-full rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-4 py-2.5 text-[14px] text-[var(--ink)] placeholder-[var(--ink-faint)] outline-none transition"
                       />
                     </div>
                   </div>
@@ -480,10 +480,10 @@ function ResearchContent() {
                     <button
                       type="button"
                       onClick={() => setSelectedCategory("all")}
-                      className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition shrink-0 cursor-pointer ${
+                      className={`rounded-[var(--radius-md)] px-4 py-1.5 text-[13px] font-medium transition shrink-0 cursor-pointer ${
                         selectedCategory === "all"
-                          ? "bg-[#0071e3] text-white"
-                          : "bg-[#f5f5f7] text-[#515154] hover:bg-[#e8e8ed] hover:text-[#1d1d1f]"
+                          ? "bg-[var(--accent)] text-[var(--ink-inverse)]"
+                          : "bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
                       }`}
                     >
                       {lang === "en" ? "All (100)" : "全部 (100)"}
@@ -495,10 +495,10 @@ function ResearchContent() {
                           key={cat.id}
                           type="button"
                           onClick={() => setSelectedCategory(cat.id)}
-                          className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition shrink-0 cursor-pointer ${
+                          className={`rounded-[var(--radius-md)] px-4 py-1.5 text-[13px] font-medium transition shrink-0 cursor-pointer ${
                             selectedCategory === cat.id
-                              ? "bg-[#0071e3] text-white"
-                              : "bg-[#f5f5f7] text-[#515154] hover:bg-[#e8e8ed] hover:text-[#1d1d1f]"
+                              ? "bg-[var(--accent)] text-[var(--ink-inverse)]"
+                              : "bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
                           }`}
                         >
                           <span>{lang === "en" ? cat.name : cat.nameZh}</span>
@@ -513,11 +513,11 @@ function ResearchContent() {
                     {filteredPapers.map((paper) => (
                       <div
                         key={paper.id}
-                        className="rounded-[22px] bg-[#f5f5f7] p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:bg-[#e8e8ed] transition"
+                        className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:bg-[var(--bg-hover)] transition"
                       >
                         <div className="space-y-2.5">
-                          <div className="flex items-center justify-between text-[12px] text-[#86868b]">
-                            <span className="rounded-full bg-white px-2.5 py-0.5 font-medium text-[#0071e3]">
+                          <div className="flex items-center justify-between text-[12px] text-[var(--ink-faint)]">
+                            <span className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-2.5 py-0.5 font-medium text-[var(--accent)]">
                               {lang === "en" ? paper.categoryNameEn : paper.categoryNameZh}
                             </span>
                             <span>{paper.venue} · {paper.year}</span>
@@ -525,28 +525,28 @@ function ResearchContent() {
 
                           <h3
                             onClick={() => handleOpenPaper(paper)}
-                            className="text-[17px] font-semibold text-[#1d1d1f] tracking-tight leading-snug cursor-pointer hover:text-[#0071e3] transition"
+                            className="text-[17px] font-semibold text-[var(--ink)] tracking-tight leading-snug cursor-pointer hover:text-[var(--accent)] transition"
                           >
                             {paper.title}
                           </h3>
 
-                          <div className="text-[14px] text-[#515154]">
+                          <div className="text-[14px] text-[var(--ink-muted)]">
                             {paper.titleZh}
                           </div>
 
-                          <p className="text-[13px] text-[#515154] line-clamp-3 leading-relaxed">
+                          <p className="text-[13px] text-[var(--ink-muted)] line-clamp-3 leading-relaxed">
                             {lang === "en" ? paper.abstract : paper.abstractZh}
                           </p>
                         </div>
 
                         <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[12px]">
-                          <span className="text-[#86868b] truncate max-w-[200px]">{paper.org}</span>
+                          <span className="text-[var(--ink-faint)] truncate max-w-[200px]">{paper.org}</span>
 
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => handleCopyBibtex(paper.id, paper.bibtex)}
-                              className="rounded-full bg-white px-3 py-1 font-medium text-[#1d1d1f] hover:bg-[#d2d2d7]/50 transition cursor-pointer"
+                              className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3 py-1 font-medium text-[var(--ink)] hover:bg-[#d2d2d7]/50 transition cursor-pointer"
                             >
                               {copiedBibtexId === paper.id
                                 ? (lang === "en" ? "Copied" : "已复制")
@@ -556,7 +556,7 @@ function ResearchContent() {
                             <button
                               type="button"
                               onClick={() => handleOpenPaper(paper)}
-                              className="rounded-full bg-[#0071e3] px-3 py-1 font-medium text-white hover:bg-[#0077ed] transition cursor-pointer"
+                              className="rounded-[var(--radius-md)] bg-[var(--accent)] px-3 py-1 font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-hover)] transition cursor-pointer"
                             >
                               {lang === "en" ? "Read" : "阅读"}
                             </button>
@@ -569,25 +569,25 @@ function ResearchContent() {
               )}
 
               {/* 精选封面展台 (当未打开具体博客时，展示在最底部作为学术引领) */}
-              <section className="rounded-[32px] bg-[#f5f5f7] p-8 sm:p-12 terra-reveal w-full box-border">
+              <section className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-8 sm:p-12 terra-reveal w-full box-border">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-7 space-y-4">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[13px] font-medium text-[#0071e3]">
+                    <div className="inline-flex items-center gap-2 rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3.5 py-1 text-[13px] font-medium text-[var(--accent)]">
                       <span>Featured Milestone Publication</span>
                       <span>·</span>
                       <span>{featuredPaper.venue}</span>
                     </div>
 
-                    <h2 className="text-[28px] sm:text-[38px] font-semibold text-[#1d1d1f] tracking-tight leading-[1.12]">
+                    <h2 className="text-[28px] sm:text-[38px] font-semibold text-[var(--ink)] tracking-tight leading-[1.12]">
                       {lang === "en" ? featuredPaper.title : featuredPaper.titleZh}
                     </h2>
 
-                    <p className="text-[15px] sm:text-[17px] text-[#515154] leading-relaxed">
+                    <p className="text-[15px] sm:text-[17px] text-[var(--ink-muted)] leading-relaxed">
                       {lang === "en" ? featuredPaper.abstract : featuredPaper.abstractZh}
                     </p>
 
-                    <div className="text-[13px] text-[#86868b]">
-                      <span className="font-medium text-[#1d1d1f]">Organizations: </span>
+                    <div className="text-[13px] text-[var(--ink-faint)]">
+                      <span className="font-medium text-[var(--ink)]">Organizations: </span>
                       {featuredPaper.org}
                     </div>
 
@@ -595,7 +595,7 @@ function ResearchContent() {
                       <button
                         type="button"
                         onClick={() => handleOpenPaper(featuredPaper)}
-                        className="rounded-full bg-[#0071e3] px-5 py-2 text-white font-medium hover:bg-[#0077ed] transition cursor-pointer"
+                        className="rounded-[var(--radius-md)] bg-[var(--accent)] px-5 py-2 text-[var(--ink-inverse)] font-medium hover:bg-[var(--accent-hover)] transition cursor-pointer"
                       >
                         {lang === "en" ? "Read Milestone Paper" : "阅读里程碑论文"}
                       </button>
@@ -603,7 +603,7 @@ function ResearchContent() {
                       <button
                         type="button"
                         onClick={() => handleCopyBibtex(featuredPaper.id, featuredPaper.bibtex)}
-                        className="rounded-full bg-white px-5 py-2 text-[#1d1d1f] font-medium hover:bg-[#e8e8ed] transition cursor-pointer"
+                        className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-5 py-2 text-[var(--ink)] font-medium hover:bg-[var(--bg-hover)] transition cursor-pointer"
                       >
                         {copiedBibtexId === featuredPaper.id
                           ? (lang === "en" ? "BibTeX Copied!" : "已复制 BibTeX!")
@@ -613,7 +613,7 @@ function ResearchContent() {
                   </div>
 
                   <div className="lg:col-span-5">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-white">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-ground)]">
                       <Image
                         src="/images/beijing-pulse/hero-beijing.jpg"
                         alt={featuredPaper.titleZh}
@@ -631,7 +631,7 @@ function ResearchContent() {
       </main>
 
       {/* 4. 统一 Apple 浅灰底脚 */}
-      <AppleFooter />
+      <AppleFooter omitRollouts />
 
       {/* 5. 论文轻量快速抽屉 */}
       <PaperReaderDrawer
@@ -656,7 +656,7 @@ export default function ResearchPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[100dvh] bg-white flex items-center justify-center text-[#515154] text-[15px]">
+        <div className="min-h-[100dvh] bg-[var(--bg-ground)] flex items-center justify-center text-[var(--ink-muted)] text-[15px]">
           Loading Research &amp; Knowledge Base...
         </div>
       }

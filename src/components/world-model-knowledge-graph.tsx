@@ -35,7 +35,7 @@ interface KnowledgeGraphProps {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  "interactive-engines": "#0071e3",
+  "interactive-engines": "#bef976",
   "embodied-robotics": "#34c759",
   "autonomous-driving": "#ff9500",
   "causal-diffusion": "#5856d6",
@@ -79,7 +79,7 @@ export function WorldModelKnowledgeGraph({
       labelZh: "TERRA-OASIS",
       type: "root",
       category: "root",
-      color: "#0071e3",
+      color: "#bef976",
       radius: 26,
       x: 0,
       y: 0,
@@ -102,7 +102,7 @@ export function WorldModelKnowledgeGraph({
         labelZh: cat.nameZh.split("与")[0],
         type: "hub",
         category: cat.id,
-        color: CATEGORY_COLORS[cat.id] || "#0071e3",
+        color: CATEGORY_COLORS[cat.id] || "#bef976",
         radius: 16,
         x: Math.cos(angle) * dist,
         y: Math.sin(angle) * dist,
@@ -280,7 +280,7 @@ export function WorldModelKnowledgeGraph({
       [170, 290, 410].forEach((r) => {
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(0, 0, 0, 0.035)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
         ctx.lineWidth = 1;
         ctx.stroke();
       });
@@ -307,7 +307,7 @@ export function WorldModelKnowledgeGraph({
         ctx.beginPath();
         ctx.moveTo(s.x, s.y);
         ctx.lineTo(t.x, t.y);
-        ctx.strokeStyle = isMatch ? "rgba(0, 113, 227, 0.16)" : "rgba(0, 0, 0, 0.035)";
+        ctx.strokeStyle = isMatch ? "rgba(190, 249, 118, 0.22)" : "rgba(255, 255, 255, 0.06)";
         ctx.lineWidth = s.type === "root" ? 1.5 : 1;
         ctx.stroke();
 
@@ -319,7 +319,7 @@ export function WorldModelKnowledgeGraph({
 
           ctx.beginPath();
           ctx.arc(px, py, 1.8, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(0, 113, 227, 0.75)";
+          ctx.fillStyle = "rgba(190, 249, 118, 0.8)";
           ctx.fill();
         }
       });
@@ -340,12 +340,12 @@ export function WorldModelKnowledgeGraph({
           const selectWave = 1 + Math.sin(animT * 2.5) * 0.06;
           ctx.beginPath();
           ctx.arc(node.x, node.y, (node.radius + 12) * selectWave, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(0, 113, 227, 0.14)";
+          ctx.fillStyle = "rgba(190, 249, 118, 0.16)";
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(node.x, node.y, node.radius + 4.5, 0, Math.PI * 2);
-          ctx.strokeStyle = "#0071e3";
+          ctx.strokeStyle = "#bef976";
           ctx.lineWidth = 2.2;
           ctx.stroke();
         }
@@ -355,12 +355,12 @@ export function WorldModelKnowledgeGraph({
           const rootBreathe = 1 + Math.sin(animT * 1.8) * 0.05;
           ctx.beginPath();
           ctx.arc(node.x, node.y, (node.radius + 8) * rootBreathe, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(0, 113, 227, 0.12)";
+          ctx.fillStyle = "rgba(190, 249, 118, 0.14)";
           ctx.fill();
         } else if (isHovered && !isSelected) {
           ctx.beginPath();
           ctx.arc(node.x, node.y, node.radius + 5.5, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(0, 113, 227, 0.22)";
+          ctx.fillStyle = "rgba(190, 249, 118, 0.24)";
           ctx.fill();
         }
 
@@ -385,7 +385,7 @@ export function WorldModelKnowledgeGraph({
             : node.type === "hub"
             ? "500 11px -apple-system, sans-serif"
             : "400 11px -apple-system, sans-serif";
-          ctx.fillStyle = isSelected ? "#0071e3" : isHovered ? "#0071e3" : "#1d1d1f";
+          ctx.fillStyle = isSelected ? "#bef976" : isHovered ? "#bef976" : "#f2f5f3";
           ctx.textAlign = "center";
           const label = lang === "en" ? node.label : node.labelZh;
           ctx.fillText(label, node.x, node.y + node.radius + 13);
@@ -510,20 +510,20 @@ export function WorldModelKnowledgeGraph({
   };
 
   return (
-    <div className={`relative w-full overflow-hidden rounded-[28px] bg-[#fbfbfd] select-none ${className}`}>
+    <div className={`relative w-full overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-surface)] border border-[var(--line)] select-none ${className}`}>
       {/* 顶部极简领域分类药丸 (Apple 官方极简，无复杂工具箱) */}
       <div className="absolute top-4 inset-x-4 z-10 flex flex-wrap items-center justify-between gap-3 pointer-events-none" data-ui="true">
-        <div className="flex items-center gap-1.5 p-1 rounded-full bg-white pointer-events-auto overflow-x-auto max-w-full">
+        <div className="flex items-center gap-1.5 p-1 rounded-[var(--radius-md)] bg-[var(--bg-ground)] pointer-events-auto overflow-x-auto max-w-full">
           <button
             type="button"
             onClick={() => {
               setSelectedCat("all");
               alphaRef.current = 0.4;
             }}
-            className={`rounded-full px-3.5 py-1 text-[12px] font-medium transition cursor-pointer shrink-0 ${
+            className={`rounded-[var(--radius-md)] px-3.5 py-1 text-[12px] font-medium transition cursor-pointer shrink-0 ${
               selectedCat === "all"
-                ? "bg-[#0071e3] text-white"
-                : "text-[#515154] hover:bg-[#f5f5f7] hover:text-[#1d1d1f]"
+                ? "bg-[var(--accent)] text-[var(--ink-inverse)]"
+                : "text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink)]"
             }`}
           >
             {lang === "en" ? "All" : "全部"} (100)
@@ -536,10 +536,10 @@ export function WorldModelKnowledgeGraph({
                 setSelectedCat(cat.id);
                 alphaRef.current = 0.4;
               }}
-              className={`rounded-full px-3 py-1 text-[12px] font-medium transition cursor-pointer shrink-0 flex items-center gap-1.5 ${
+              className={`rounded-[var(--radius-md)] px-3 py-1 text-[12px] font-medium transition cursor-pointer shrink-0 flex items-center gap-1.5 ${
                 selectedCat === cat.id
-                  ? "bg-[#0071e3] text-white"
-                  : "text-[#515154] hover:bg-[#f5f5f7] hover:text-[#1d1d1f]"
+                  ? "bg-[var(--accent)] text-[var(--ink-inverse)]"
+                  : "text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink)]"
               }`}
             >
               <span
@@ -555,7 +555,7 @@ export function WorldModelKnowledgeGraph({
         <button
           type="button"
           onClick={handleReset}
-          className="pointer-events-auto rounded-full bg-white px-3 py-1 text-[12px] font-medium text-[#515154] hover:text-[#0071e3] transition cursor-pointer"
+          className="pointer-events-auto rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3 py-1 text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] transition cursor-pointer"
         >
           {lang === "en" ? "Reset View" : "重置视角"}
         </button>
@@ -576,7 +576,7 @@ export function WorldModelKnowledgeGraph({
       {/* 悬停浮动微卡片 */}
       {hoveredNode && hoveredNode.paper && (
         <div
-          className="absolute bottom-4 left-4 z-10 max-w-sm rounded-[18px] bg-white p-3.5 text-[13px] pointer-events-none transition"
+          className="absolute bottom-4 left-4 z-10 max-w-sm rounded-[var(--radius-lg)] bg-[var(--bg-ground)] p-3.5 text-[13px] pointer-events-none transition"
           data-ui="true"
         >
           <div className="flex items-center gap-2 mb-1">
@@ -584,11 +584,11 @@ export function WorldModelKnowledgeGraph({
               className="h-2 w-2 rounded-full"
               style={{ backgroundColor: hoveredNode.color }}
             />
-            <span className="font-semibold text-[#1d1d1f] line-clamp-1">
+            <span className="font-semibold text-[var(--ink)] line-clamp-1">
               {lang === "en" ? hoveredNode.paper.title : hoveredNode.paper.titleZh}
             </span>
           </div>
-          <div className="text-[12px] text-[#86868b]">
+          <div className="text-[12px] text-[var(--ink-faint)]">
             {hoveredNode.paper.org} · {hoveredNode.paper.venue}
           </div>
         </div>

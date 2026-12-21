@@ -79,7 +79,7 @@ export default function EarthArchive() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#030712] text-[#1d1d1f] overflow-x-hidden selection:bg-sky-500 selection:text-white">
+    <div className="min-h-[100dvh] bg-[var(--bg-ground)] text-[var(--ink)] overflow-x-hidden selection:bg-[var(--accent)] selection:text-[var(--ink-inverse)]">
       {/* 1. 深空通透悬浮顶栏（零割裂，与 100dvh 地球视口一体成型） */}
       <AppleHeader
         variant="overlay"
@@ -112,21 +112,21 @@ export default function EarthArchive() {
         </nav>
 
         {/* 4. 极简白昼编辑区：100+ 篇世界模型交互式学术知识图谱 */}
-        <section id="knowledge-graph" className="bg-white py-20 sm:py-28 w-full box-border">
+        <section id="knowledge-graph" className="bg-[var(--bg-ground)] py-20 sm:py-28 w-full box-border">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="max-w-3xl space-y-3">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#f5f5f7] px-3.5 py-1 text-[12px] font-semibold text-[#0071e3]">
+                <div className="inline-flex items-center gap-2 rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-3.5 py-1 text-[12px] font-semibold text-[var(--accent)]">
                   <span>100+ Papers Indexed</span>
                   <span>·</span>
                   <span>2024–2026</span>
                 </div>
-                <h2 className="text-[30px] sm:text-[44px] font-semibold text-[#1d1d1f] tracking-tight leading-[1.1]">
+                <h2 className="text-[30px] sm:text-[44px] font-semibold text-[var(--ink)] tracking-tight leading-[1.1]">
                   {lang === "en"
                     ? "Explore the World Models Knowledge Graph"
                     : "世界模型前沿学术星空与文献图谱"}
                 </h2>
-                <p className="text-[15px] sm:text-[17px] text-[#515154] leading-relaxed">
+                <p className="text-[15px] sm:text-[17px] text-[var(--ink-muted)] leading-relaxed">
                   {lang === "en"
                     ? "Drag nodes, zoom the citation network, click any milestone paper to inspect details, or jump directly to the full research reader."
                     : "自由拖拽节点与缩放画布，点击任意文献即可查看核心贡献，或直接进入学术专刊视图与 AI Copilot 深度研读。"}
@@ -136,13 +136,13 @@ export default function EarthArchive() {
               <div className="flex items-center gap-3 shrink-0">
                 <Link
                   href="/research"
-                  className="rounded-full bg-[#1d1d1f] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#333336] transition no-underline"
+                  className="rounded-[var(--radius-md)] bg-[var(--bg-elevated)] px-5 py-2.5 text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--bg-hover)] transition no-underline"
                 >
                   {lang === "en" ? "All Research Papers →" : "进入学术专刊 →"}
                 </Link>
                 <Link
                   href="/docs"
-                  className="rounded-full bg-[#f5f5f7] px-5 py-2.5 text-[13px] font-medium text-[#1d1d1f] hover:bg-[#e8e8ed] transition no-underline"
+                  className="rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-5 py-2.5 text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--bg-hover)] transition no-underline"
                 >
                   {lang === "en" ? "Developer Docs" : "开发者文档"}
                 </Link>
@@ -156,24 +156,24 @@ export default function EarthArchive() {
 
             {/* 选中文献精炼卡片 */}
             <div id="selected-paper-card" className="pt-2">
-              <div className="rounded-[28px] border border-black/5 bg-[#f5f5f7] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="rounded-[var(--radius-lg)] border border-black/5 bg-[var(--bg-surface)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-2.5 max-w-3xl">
                   <div className="flex flex-wrap items-center gap-2 text-[12px]">
-                    <span className="rounded-full bg-white px-3 py-0.5 font-semibold text-[#0071e3]">
+                    <span className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3 py-0.5 font-semibold text-[var(--accent)]">
                       {lang === "en" ? selectedPaper.categoryNameEn : selectedPaper.categoryNameZh}
                     </span>
-                    <span className="text-[#86868b]">
+                    <span className="text-[var(--ink-faint)]">
                       {selectedPaper.venue} · {selectedPaper.year}
                     </span>
-                    <span className="text-[#86868b]">·</span>
-                    <span className="text-[#1d1d1f] font-medium">{selectedPaper.org}</span>
+                    <span className="text-[var(--ink-faint)]">·</span>
+                    <span className="text-[var(--ink)] font-medium">{selectedPaper.org}</span>
                   </div>
 
-                  <h3 className="text-[20px] sm:text-[24px] font-semibold text-[#1d1d1f] tracking-tight leading-snug">
+                  <h3 className="text-[20px] sm:text-[24px] font-semibold text-[var(--ink)] tracking-tight leading-snug">
                     {lang === "en" ? selectedPaper.title : selectedPaper.titleZh}
                   </h3>
 
-                  <p className="text-[14px] text-[#515154] leading-relaxed line-clamp-2">
+                  <p className="text-[14px] text-[var(--ink-muted)] leading-relaxed line-clamp-2">
                     {selectedPaper.highlight}
                   </p>
                 </div>
@@ -182,14 +182,14 @@ export default function EarthArchive() {
                   <button
                     type="button"
                     onClick={() => router.push(`/research?paper=${selectedPaper.id}`)}
-                    className="rounded-full bg-[#0071e3] px-5 py-2.5 text-[13px] font-medium text-white hover:bg-[#0077ed] transition cursor-pointer"
+                    className="rounded-[var(--radius-md)] bg-[var(--accent)] px-5 py-2.5 text-[13px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-hover)] transition cursor-pointer"
                   >
                     {lang === "en" ? "Read Full Article →" : "研读学术长文 →"}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleAskAiAboutPaper(selectedPaper.title)}
-                    className="rounded-full bg-white px-4 py-2.5 text-[13px] font-medium text-[#1d1d1f] hover:bg-[#e8e8ed] transition cursor-pointer"
+                    className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-4 py-2.5 text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--bg-hover)] transition cursor-pointer"
                   >
                     {lang === "en" ? "Ask AI Copilot" : "咨询 AI"}
                   </button>
@@ -200,7 +200,7 @@ export default function EarthArchive() {
         </section>
       </main>
 
-      <div className="bg-white">
+      <div className="bg-[var(--bg-ground)]">
         <AppleFooter />
       </div>
 

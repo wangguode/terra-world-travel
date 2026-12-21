@@ -54,14 +54,14 @@ export function PaperBlogViewer({
   return (
     <article
       data-ui="paper-blog-viewer"
-      className="w-full bg-white text-[#1d1d1f] space-y-12 max-w-5xl mx-auto"
+      className="w-full bg-[var(--bg-ground)] text-[var(--ink)] space-y-12 max-w-5xl mx-auto"
     >
       {/* 1. 顶部控制条 (Apple 极简透白，带返回图谱与 AI 问答) */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-2" data-ui="true">
         <button
           type="button"
           onClick={onBackToGraph}
-          className="inline-flex items-center gap-2 text-[14px] font-medium text-[#0071e3] hover:underline cursor-pointer"
+          className="inline-flex items-center gap-2 text-[14px] font-medium text-[var(--accent)] hover:underline cursor-pointer"
         >
           <span>←</span>
           <span>{lang === "en" ? "Back to Knowledge Graph" : "返回学术知识图谱"}</span>
@@ -75,7 +75,7 @@ export function PaperBlogViewer({
             }
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#f5f5f7] px-3.5 py-1 text-[12px] font-medium text-[#515154] hover:bg-[#e8e8ed] transition no-underline"
+            className="rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-3.5 py-1 text-[12px] font-medium text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] transition no-underline"
           >
             {article.arxiv} ↗
           </a>
@@ -83,9 +83,9 @@ export function PaperBlogViewer({
           <button
             type="button"
             onClick={() => onAskAi(article.title)}
-            className="rounded-full bg-[#0071e3] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#0077ed] transition flex items-center gap-1.5 cursor-pointer"
+            className="rounded-[var(--radius-md)] bg-[var(--accent)] px-4 py-1.5 text-[13px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-hover)] transition flex items-center gap-1.5 cursor-pointer"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--bg-ground)]" />
             <span>{lang === "en" ? "Ask AI About Paper" : "向 AI 助手提问"}</span>
           </button>
         </div>
@@ -93,30 +93,30 @@ export function PaperBlogViewer({
 
       {/* 2. 文章头部大标题区 (Apple 杂志级排版) */}
       <header className="space-y-6">
-        <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#515154]">
-          <span className="rounded-full bg-[#f5f5f7] px-3 py-1 font-semibold text-[#0071e3]">
+        <div className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--ink-muted)]">
+          <span className="rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-3 py-1 font-semibold text-[var(--accent)]">
             {article.category}
           </span>
           <span>·</span>
-          <span className="font-medium text-[#1d1d1f]">{article.venue}</span>
+          <span className="font-medium text-[var(--ink)]">{article.venue}</span>
           <span>·</span>
           <span>{article.date}</span>
           <span>·</span>
           <span>{article.readTime}</span>
         </div>
 
-        <h1 className="text-[34px] sm:text-[46px] lg:text-[52px] font-semibold text-[#1d1d1f] tracking-tight leading-[1.12]">
+        <h1 className="text-[34px] sm:text-[46px] lg:text-[52px] font-semibold text-[var(--ink)] tracking-tight leading-[1.12]">
           {lang === "en" ? article.title : article.titleZh}
         </h1>
 
-        <div className="text-[18px] sm:text-[20px] text-[#515154] leading-relaxed font-normal">
+        <div className="text-[18px] sm:text-[20px] text-[var(--ink-muted)] leading-relaxed font-normal">
           {lang === "en" ? article.summaryEn : article.summaryZh}
         </div>
 
         {/* 作者与机构 */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-[#515154] pt-1">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-[var(--ink-muted)] pt-1">
           <div>
-            <span className="font-semibold text-[#1d1d1f]">
+            <span className="font-semibold text-[var(--ink)]">
               {lang === "en" ? "Research Org: " : "研究机构: "}
             </span>
             <span>{article.org}</span>
@@ -125,7 +125,7 @@ export function PaperBlogViewer({
       </header>
 
       {/* 3. 宽幅学术封面大图 */}
-      <div className="relative aspect-[21/9] w-full max-h-[440px] overflow-hidden rounded-[24px] bg-[#f5f5f7]">
+      <div className="relative aspect-[21/9] w-full max-h-[440px] overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-surface)]">
         <Image
           src={article.coverImage}
           alt={article.title}
@@ -142,11 +142,11 @@ export function PaperBlogViewer({
         <div className="lg:col-span-8 space-y-12">
           {article.sections.map((sec, sIdx) => (
             <section key={sIdx} id={`section-${sIdx}`} className="space-y-5">
-              <h2 className="text-[24px] sm:text-[28px] font-semibold text-[#1d1d1f] tracking-tight">
+              <h2 className="text-[24px] sm:text-[28px] font-semibold text-[var(--ink)] tracking-tight">
                 {lang === "en" ? sec.titleEn : sec.titleZh}
               </h2>
 
-              <div className="space-y-4 text-[16px] sm:text-[17px] text-[#333336] leading-[1.8]">
+              <div className="space-y-4 text-[16px] sm:text-[17px] text-[var(--ink-secondary)] leading-[1.8]">
                 {(lang === "en" ? sec.contentEn : sec.contentZh).map((para, pIdx) => (
                   <p key={pIdx}>{para}</p>
                 ))}
@@ -154,11 +154,11 @@ export function PaperBlogViewer({
 
               {/* 核心 Callout 标注 */}
               {sec.callout && (
-                <div className="rounded-[20px] bg-[#0071e3]/5 p-6 space-y-1.5 border-l-4 border-[#0071e3]">
-                  <div className="text-[13px] font-semibold text-[#0071e3] uppercase tracking-wider">
+                <div className="rounded-[var(--radius-lg)] bg-[var(--accent-soft)] p-6 space-y-1.5 border-l-4 border-[var(--accent)]">
+                  <div className="text-[13px] font-semibold text-[var(--accent)] uppercase tracking-wider">
                     {sec.callout.title}
                   </div>
-                  <p className="text-[15px] text-[#1d1d1f] leading-relaxed font-medium">
+                  <p className="text-[15px] text-[var(--ink)] leading-relaxed font-medium">
                     {sec.callout.text}
                   </p>
                 </div>
@@ -166,13 +166,13 @@ export function PaperBlogViewer({
 
               {/* Mac 风格终端控制台代码块 */}
               {sec.codeBlock && (
-                <div className="rounded-[20px] bg-[#1d1d1f] overflow-hidden text-[#f5f5f7]">
-                  <div className="p-4 bg-[#2c2c2e] flex items-center justify-between">
+                <div className="rounded-[var(--radius-lg)] bg-[var(--bg-elevated)] overflow-hidden text-[#f5f5f7]">
+                  <div className="p-4 bg-[var(--bg-hover)] flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
                       <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
                       <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
-                      <span className="ml-2 text-[12px] text-white/70 font-medium uppercase tracking-wider">
+                      <span className="ml-2 text-[12px] text-[var(--ink)]/70 font-medium uppercase tracking-wider">
                         {sec.codeBlock.language}
                       </span>
                     </div>
@@ -180,7 +180,7 @@ export function PaperBlogViewer({
                     <button
                       type="button"
                       onClick={() => handleCopyCode(sec.codeBlock!.code, sIdx)}
-                      className="rounded-full bg-white/10 px-3 py-1 text-[12px] font-medium text-white hover:bg-white/20 transition cursor-pointer"
+                      className="rounded-[var(--radius-md)] bg-[var(--bg-ground)]/10 px-3 py-1 text-[12px] font-medium text-[var(--ink)] hover:bg-[var(--bg-ground)]/20 transition cursor-pointer"
                     >
                       {copiedCodeIdx === sIdx
                         ? (lang === "en" ? "Copied!" : "已复制代码!")
@@ -199,12 +199,12 @@ export function PaperBlogViewer({
           {/* 定量基准与消融对比表 (Apple 极简风格三线表) */}
           {article.benchmarks.length > 0 && (
             <section id="benchmarks" className="space-y-4 pt-2" data-ui="true">
-              <h2 className="text-[24px] sm:text-[28px] font-semibold text-[#1d1d1f] tracking-tight">
+              <h2 className="text-[24px] sm:text-[28px] font-semibold text-[var(--ink)] tracking-tight">
                 {lang === "en" ? "Empirical Benchmarks" : "定量消融实验与基准测试对比"}
               </h2>
-              <div className="overflow-hidden rounded-[20px] bg-[#f5f5f7]">
+              <div className="overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-surface)]">
                 <table className="w-full text-left text-[14px]">
-                  <thead className="bg-[#e8e8ed] text-[13px] font-semibold text-[#515154]">
+                  <thead className="bg-[var(--bg-hover)] text-[13px] font-semibold text-[var(--ink-muted)]">
                     <tr>
                       <th className="p-4">{lang === "en" ? "Evaluation Metric" : "评测维度"}</th>
                       <th className="p-4">{lang === "en" ? "Baseline" : "基线标准"}</th>
@@ -212,13 +212,13 @@ export function PaperBlogViewer({
                       <th className="p-4">{lang === "en" ? "Relative Gain" : "性能提升"}</th>
                     </tr>
                   </thead>
-                  <tbody className="text-[#1d1d1f]">
+                  <tbody className="text-[var(--ink)]">
                     {article.benchmarks.map((row, rIdx) => (
-                      <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-white/50" : ""}>
-                        <td className="p-4 font-semibold text-[#1d1d1f]">{row.metric}</td>
-                        <td className="p-4 text-[#515154]">{row.baseline}</td>
-                        <td className="p-4 font-semibold text-[#0071e3]">{row.paperSota}</td>
-                        <td className="p-4 font-semibold text-[#34c759]">{row.improvement}</td>
+                      <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-[var(--bg-ground)]/50" : ""}>
+                        <td className="p-4 font-semibold text-[var(--ink)]">{row.metric}</td>
+                        <td className="p-4 text-[var(--ink-muted)]">{row.baseline}</td>
+                        <td className="p-4 font-semibold text-[var(--accent)]">{row.paperSota}</td>
+                        <td className="p-4 font-semibold text-[var(--ok)]">{row.improvement}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -230,20 +230,20 @@ export function PaperBlogViewer({
           {/* BibTeX 引用代码区 */}
           <section id="bibtex" className="space-y-3 pt-2">
             <div className="flex items-center justify-between">
-              <h2 className="text-[20px] font-semibold text-[#1d1d1f]">
+              <h2 className="text-[20px] font-semibold text-[var(--ink)]">
                 {lang === "en" ? "BibTeX Citation" : "学术引用 (BibTeX Citation)"}
               </h2>
               <button
                 type="button"
                 onClick={handleCopyBibtex}
-                className="rounded-full bg-[#f5f5f7] px-3.5 py-1 text-[12px] font-medium text-[#0071e3] hover:bg-[#e8e8ed] transition cursor-pointer"
+                className="rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-3.5 py-1 text-[12px] font-medium text-[var(--accent)] hover:bg-[var(--bg-hover)] transition cursor-pointer"
               >
                 {copiedBibtex
                   ? (lang === "en" ? "BibTeX Copied!" : "已复制引用!")
                   : "Copy BibTeX"}
               </button>
             </div>
-            <div className="rounded-[18px] bg-[#1d1d1f] p-5 text-[12px] text-[#f5f5f7] leading-relaxed overflow-x-auto whitespace-pre">
+            <div className="rounded-[var(--radius-lg)] bg-[var(--bg-elevated)] p-5 text-[12px] text-[#f5f5f7] leading-relaxed overflow-x-auto whitespace-pre">
               <code>{article.bibtex}</code>
             </div>
           </section>
@@ -257,12 +257,12 @@ export function PaperBlogViewer({
                   onSelectArticle(prevArticle);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
-                className="rounded-[20px] bg-[#f5f5f7] p-5 text-left space-y-1 hover:bg-[#e8e8ed] transition cursor-pointer"
+                className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-5 text-left space-y-1 hover:bg-[var(--bg-hover)] transition cursor-pointer"
               >
-                <div className="text-[12px] font-semibold text-[#86868b]">
+                <div className="text-[12px] font-semibold text-[var(--ink-faint)]">
                   {lang === "en" ? "← Previous Article" : "← 上一篇深度研读"}
                 </div>
-                <div className="text-[14px] font-semibold text-[#1d1d1f] line-clamp-1">
+                <div className="text-[14px] font-semibold text-[var(--ink)] line-clamp-1">
                   {lang === "en" ? prevArticle.title : prevArticle.titleZh}
                 </div>
               </button>
@@ -275,12 +275,12 @@ export function PaperBlogViewer({
                   onSelectArticle(nextArticle);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
-                className="rounded-[20px] bg-[#f5f5f7] p-5 text-right space-y-1 hover:bg-[#e8e8ed] transition cursor-pointer"
+                className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-5 text-right space-y-1 hover:bg-[var(--bg-hover)] transition cursor-pointer"
               >
-                <div className="text-[12px] font-semibold text-[#86868b]">
+                <div className="text-[12px] font-semibold text-[var(--ink-faint)]">
                   {lang === "en" ? "Next Article →" : "下一篇深度研读 →"}
                 </div>
-                <div className="text-[14px] font-semibold text-[#0071e3] line-clamp-1">
+                <div className="text-[14px] font-semibold text-[var(--accent)] line-clamp-1">
                   {lang === "en" ? nextArticle.title : nextArticle.titleZh}
                 </div>
               </button>
@@ -292,16 +292,16 @@ export function PaperBlogViewer({
         <aside className="lg:col-span-4 space-y-6">
           <div className="sticky top-24 space-y-6">
             {/* 文章大纲随动 */}
-            <div className="rounded-[22px] bg-[#f5f5f7] p-6 space-y-3">
-              <div className="text-[11px] font-semibold text-[#86868b] uppercase tracking-wider">
+            <div className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-6 space-y-3">
+              <div className="text-[11px] font-semibold text-[var(--ink-faint)] uppercase tracking-wider">
                 {lang === "en" ? "ARTICLE OUTLINE" : "文章目录大纲"}
               </div>
-              <ul className="space-y-2 text-[13px] p-0 list-none text-[#515154]">
+              <ul className="space-y-2 text-[13px] p-0 list-none text-[var(--ink-muted)]">
                 {article.sections.map((sec, idx) => (
                   <li key={idx}>
                     <a
                       href={`#section-${idx}`}
-                      className="hover:text-[#0071e3] transition no-underline block line-clamp-1"
+                      className="hover:text-[var(--accent)] transition no-underline block line-clamp-1"
                     >
                       {lang === "en" ? sec.titleEn : sec.titleZh}
                     </a>
@@ -311,7 +311,7 @@ export function PaperBlogViewer({
                   <li>
                     <a
                       href="#benchmarks"
-                      className="hover:text-[#0071e3] transition no-underline block"
+                      className="hover:text-[var(--accent)] transition no-underline block"
                     >
                       {lang === "en" ? "Empirical Benchmarks" : "消融实验对比"}
                     </a>
@@ -320,7 +320,7 @@ export function PaperBlogViewer({
                 <li>
                   <a
                     href="#bibtex"
-                    className="hover:text-[#0071e3] transition no-underline block"
+                    className="hover:text-[var(--accent)] transition no-underline block"
                   >
                     {lang === "en" ? "BibTeX Citation" : "学术引用"}
                   </a>
@@ -329,11 +329,11 @@ export function PaperBlogViewer({
             </div>
 
             {/* AI 助手问答微部件 */}
-            <div className="rounded-[22px] bg-[#f5f5f7] p-6 space-y-3">
-              <div className="text-[13px] font-semibold text-[#1d1d1f]">
+            <div className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-6 space-y-3">
+              <div className="text-[13px] font-semibold text-[var(--ink)]">
                 {lang === "en" ? "Technical Inquiries?" : "对本文架构有疑问？"}
               </div>
-              <p className="text-[12px] text-[#515154] leading-relaxed">
+              <p className="text-[12px] text-[var(--ink-muted)] leading-relaxed">
                 {lang === "en"
                   ? "Consult Copilot AI for mathematical derivations, model weight formats, or WebGPU integration."
                   : "针对本文中的潜流形数学公式推导、模型权重格式或 WebGPU 边缘集成向 AI 实时提问。"}
@@ -341,7 +341,7 @@ export function PaperBlogViewer({
               <button
                 type="button"
                 onClick={() => onAskAi(article.title)}
-                className="w-full rounded-full bg-[#0071e3] py-2 text-[12px] font-medium text-white hover:bg-[#0077ed] transition text-center cursor-pointer"
+                className="w-full rounded-[var(--radius-md)] bg-[var(--accent)] py-2 text-[12px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-hover)] transition text-center cursor-pointer"
               >
                 {lang === "en" ? "Ask Copilot AI" : "咨询 AI 智能助手"}
               </button>

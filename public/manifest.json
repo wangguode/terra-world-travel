@@ -4,8 +4,8 @@
   "description": "Compare motion prediction baselines on real robot trajectories, explore Earth and browse the research archive.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#030712",
-  "theme_color": "#030712",
+  "background_color": "#0c0f10",
+  "theme_color": "#0c0f10",
   "orientation": "portrait-primary",
   "icons": [
     {

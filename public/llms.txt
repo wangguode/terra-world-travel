@@ -1,20 +1,24 @@
-# TERRA-OASIS
+# TERRA
 
-> Open-source playable 3D Earth & neural world simulator paired with an interactive 100+ World Models research knowledge graph.
+> Offline tabletop robot motion-prediction evaluation. Replay four recorded SO-101 tasks, compare two fixed rules, and inspect published archive experiments. No VLA inference.
 
-- Live Application: https://terra.statementflow.win
-- GitHub Repository: https://github.com/wangguode/terra-world-travel
-- License: MIT / Open Source
+- Live application: https://terra.statementflow.win
+- GitHub repository: https://github.com/wangguode/terra-world-travel
+- Author: https://github.com/wangguode
+- License: MIT for project code; third-party data keep their own terms
 
-## Core Capabilities
+## Core capabilities
 
-- **60 FPS 3D Earth & Low-Altitude Flight Simulator (`/`)**: Real-time browser simulator powered by MapLibre GL v5 Globe projection, Esri World Imagery satellite tiles, AWS Terrarium 3D elevation DEM, and OpenFreeMap 3D buildings with zero API keys required.
-- **100+ World Models Research Hub (`/research`)**: Interactive force-directed citation graph and long-form technical breakdowns indexing milestone World Models papers (DeepMind Genie, Decart Oasis, Google GameNGen, NVIDIA Cosmos, Wayve GAIA-1, World Labs, and more).
-- **Developer Documentation (`/docs`)**: Architecture guides, action-conditioning protocol specifications, code runner examples, and static edge deployment instructions.
+- **Tabletop evaluation (`/`)**: Replay PBench-Real episode 0 clips and score action tracking against a hold baseline at 1, 6, 15 and 30 frames.
+- **Comparison explorer (`/#compare`)**: Switch clips and horizons to compare ground-truth, tracking and hold gripper paths using the same recorded XYZ.
+- **Reproducibility (`/docs/reproducibility`)**: Offline scoring commands, fixed seeds and dataset revisions, and failure modes from the published outputs.
+- **Archive**: DreamerV3 vs PPO published Atari 100k runs, synthetic spatial-memory experiments 085–088, and an Earth flight viewer.
 
-## Key Pages
+## Key pages
 
-- [Home & 3D World Simulator](https://terra.statementflow.win/): Interactive 3D orbital-to-street Earth flight and embedded World Models citation graph.
-- [World Models Research Library](https://terra.statementflow.win/research): Full 100+ paper index, deep-dive engineering blogs, and BibTeX references.
-- [Developer Documentation](https://terra.statementflow.win/docs): Technical protocols, SDK declarations, and deployment documentation.
-- [Source Code](https://github.com/wangguode/terra-world-travel): Next.js static export source code, components, and curated dataset.
+- [Evaluation](https://terra.statementflow.win/): Recorded replay and per-window errors. Desk01 at 15 frames: 12.12 mm tracking vs 36.16 mm hold.
+- [Comparison explorer](https://terra.statementflow.win/#compare): Interactive ground-truth vs prediction comparison.
+- [Reproducibility and failure modes](https://terra.statementflow.win/docs/reproducibility)
+- [DreamerV3 vs PPO](https://terra.statementflow.win/research/dreamer): Alien last interval 1,007.7 vs 275.4.
+- [Observation 088](https://terra.statementflow.win/research/observation): Targeted checks 71.29% on the equal-mix synthetic replay.
+- [Source](https://github.com/wangguode/terra-world-travel)

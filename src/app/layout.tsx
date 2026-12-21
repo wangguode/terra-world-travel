@@ -24,14 +24,23 @@ export const metadata: Metadata = {
     description:
       "Compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. Inspect errors frame by frame. No VLA inference.",
     url: "https://terra.statementflow.win",
-    siteName: "TERRA-OASIS",
+    siteName: "TERRA",
     type: "website",
+    images: [
+      {
+        url: "/og/terra-089.jpg",
+        width: 2880,
+        height: 1900,
+        alt: "TERRA recorded block sorting and half-second predictions",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "TERRA · Tabletop Robot Motion Prediction",
     description:
       "Compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. Inspect errors frame by frame. No VLA inference.",
+    images: ["/og/terra-089.jpg"],
   },
   appleWebApp: {
     capable: true,
@@ -44,7 +53,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#000000",
+  themeColor: "#0c0f10",
 };
 
 export default function RootLayout({
@@ -54,7 +63,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-black text-[#f5f5f7]">
+      <body className="bg-[var(--bg-ground)] text-[var(--ink)]">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

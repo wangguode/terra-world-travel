@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Download, Globe2, Languages } from "lucide-react";
+import { Download } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import report from "../../../../public/experiments/085.json";
 import sampling from "../../../../public/experiments/086.json";
 import Timing from "./timing";
@@ -16,7 +18,7 @@ const n = report.test_paths_per_condition;
 const percent = (count: number) => ((100 * count) / n).toFixed(2) + "%";
 
 export default function Rollouts() {
-  const { lang, toggleLang } = useLanguage();
+  const { lang } = useLanguage();
   const t = (en: string, zh: string) => (lang === "en" ? en : zh);
   const [scenario, select] = useState<Scenario>("noisy_shift");
   const choices: [Scenario, string, string][] = [
@@ -66,22 +68,10 @@ export default function Rollouts() {
     ["last", t("Last observed", "末次观测")],
   ] as const;
   return (
+    <>
+    <SiteHeader />
     <main lang={lang} className={s.page}>
       <div className={s.wrap}>
-        <nav className={s.nav}>
-          <Link href="/" prefetch={false}>
-            <Globe2 size={24} />
-            TERRA-OASIS
-          </Link>
-          <Link href="/research" prefetch={false}>
-            <ArrowLeft size={16} />
-            {t("Research", "研究")}
-          </Link>
-          <button onClick={toggleLang}>
-            <Languages size={17} />
-            {t("中文", "English")}
-          </button>
-        </nav>
         <header className={s.hero}>
           <div>
             <div className={s.kicker}>
@@ -113,25 +103,25 @@ export default function Rollouts() {
                 height="16"
                 patternUnits="userSpaceOnUse"
               >
-                <circle cx="8" cy="8" r="1" fill="#b9d4fa" />
+                <circle cx="8" cy="8" r="1" fill="#3d4744" />
               </pattern>
             </defs>
             <rect width="320" height="148" fill="url(#grid)" />
-            <g stroke="#a1bfee" strokeWidth="3" strokeDasharray="5 7">
+            <g stroke="#6d7a62" strokeWidth="3" strokeDasharray="5 7">
               <path d="M104 88H155Q168 88 181 101L192 112Q200 120 215 120H280" />
             </g>
             <path
-              stroke="#2067ed"
+              stroke="#bef976"
               strokeWidth="5"
               d="M24 120L48 96Q56 88 68 88H116Q132 88 142 78L186 34Q196 24 211 24H280"
             />
-            <g stroke="#2067ed" fill="white" strokeWidth="4">
+            <g stroke="#bef976" fill="#141819" strokeWidth="4">
               <circle cx="24" cy="120" r="7" />
               <circle cx="104" cy="88" r="7" />
               <circle cx="280" cy="24" r="8" />
-              <circle cx="280" cy="120" r="6" stroke="#a1bfee" />
+              <circle cx="280" cy="120" r="6" stroke="#6d7a62" />
             </g>
-            <circle cx="280" cy="24" r="19" fill="#2067ed" opacity=".12" />
+            <circle cx="280" cy="24" r="19" fill="#bef976" opacity=".16" />
           </svg>
         </header>
         <section className={s.panel}>
@@ -275,7 +265,9 @@ export default function Rollouts() {
           </div>
         </section>
         <Timing t={t} />
+        <SiteFooter omitObservation />
       </div>
     </main>
+    </>
   );
 }
