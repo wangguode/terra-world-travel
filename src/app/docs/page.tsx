@@ -107,6 +107,21 @@ function DocsContent() {
           setCopilotOpen(true);
         }}
       />
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 pt-6">
+        <Link
+          href="/docs/reproducibility"
+          className="block rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--bg-surface)] p-5 no-underline hover:bg-[var(--bg-hover)]"
+        >
+          <span className="block text-[12px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+            {lang === "en" ? "Reproducibility & Failure Modes" : "可复现性与失败模式"}
+          </span>
+          <span className="mt-1 block text-[15px] text-[var(--ink)]">
+            {lang === "en"
+              ? "Rerun the offline scoring scripts, check fixed seeds, and read the failure modes already present in the published outputs."
+              : "复跑离线计分脚本，核对固定种子，并阅读已发布输出中的失败模式。"}
+          </span>
+        </Link>
+      </div>
 
       {/* 2. Apple Developer 级纯净极简面包屑栏 */}
       <div className="bg-[var(--bg-ground)] px-6 sm:px-8 py-3.5 text-[13px] text-[var(--ink-muted)] w-full sticky top-[118px] md:top-[74px] z-20 border-b border-[var(--line-soft)]">

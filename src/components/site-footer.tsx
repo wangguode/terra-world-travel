@@ -26,9 +26,15 @@ export function SiteFooter({
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/?flight=matterhorn">{t("Fly over Earth", "地球飞行")} ↗</a>
       <a href="https://github.com/wangguode/terra-world-travel" target="_blank" rel="noopener noreferrer">
-        GitHub ↗
+        {t("Source", "源码")} ↗
       </a>
+      <Link href="/docs/reproducibility">{t("Reproducibility", "可复现性")}</Link>
       <a href="mailto:hello@statementflow.win">hello@statementflow.win</a>
+      <div className="site-footer-matrix">
+        <a href="https://statementflow.win" target="_blank" rel="noopener noreferrer">StatementFlow</a>
+        <a href="https://pulse.statementflow.win" target="_blank" rel="noopener noreferrer">LaunchPulse</a>
+        <a href="https://github.com/wangguode" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </footer>
   );
 }

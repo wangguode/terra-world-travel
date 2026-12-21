@@ -9,6 +9,8 @@ import {
 import { useLanguage } from "@/lib/language-context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { CiteBlock } from "@/components/cite-block";
+import { ComparisonExplorer } from "./comparison-explorer";
 import data from "../../public/experiments/089/trajectories.json";
 import { evaluate, gain, horizons, toCSV } from "../../public/experiments/089/score.mjs";
 import s from "./tabletop.module.css";
@@ -281,6 +283,15 @@ export default function Tabletop() {
           </div>
           <Workbench key={scene.id} scene={scene} h={h} setH={setH} />
         </section>
+        <ComparisonExplorer
+          onOpenReplay={(id, horizon) => {
+            const next = scenes.find((item) => item.id === id);
+            if (!next) return;
+            setScene(next);
+            setH(horizon);
+            document.getElementById("evaluation")?.scrollIntoView({ behavior: "smooth" });
+          }}
+        />
         <section id="method" className={s.method}>
           <div className={s.kicker}>{t("Method", "研究方法")}</div>
           <h2>{t("What changes when you know the commands?", "知道动作指令，预测就一定更准吗？")}</h2>
@@ -315,6 +326,7 @@ export default function Tabletop() {
               <li>{t("Worst-window replays, CSV and rerun script", "高误差片段回放、逐窗口 CSV 和复算脚本")}</li></ul>
           </div>
         </section>
+        <CiteBlock />
         <SiteFooter />
       </div>
     </main>

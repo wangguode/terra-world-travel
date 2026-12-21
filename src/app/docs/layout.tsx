@@ -2,34 +2,34 @@ import type { Metadata } from "next";
 
 // 开发者文档子页面独立 Canonical 与 OpenGraph 配置
 export const metadata: Metadata = {
-  title: "Developer Documentation · TERRA-OASIS",
+  title: "Documentation · TERRA",
   description:
-    "Developer documentation, architecture specifications, action-conditioning protocols, and WebGL 3D Earth deployment guides for TERRA-OASIS.",
+    "TERRA documentation, including reproducibility notes, offline scoring commands, and failure modes from the published evaluation outputs.",
   alternates: {
     canonical: "/docs",
   },
   openGraph: {
-    title: "Developer Documentation · TERRA-OASIS",
+    title: "Documentation · TERRA",
     description:
-      "Architecture guides, action protocols, and zero-key static edge deployment documentation for TERRA-OASIS.",
+      "TERRA documentation, including reproducibility notes, offline scoring commands, and failure modes from the published evaluation outputs.",
     url: "https://terra.statementflow.win/docs",
-    siteName: "TERRA-OASIS",
+    siteName: "TERRA",
     type: "website",
     images: [
       {
-        url: "/images/showcase/5-developer-documentation.png",
-        width: 1200,
-        height: 630,
-        alt: "TERRA-OASIS Developer Documentation",
+        url: "/og/terra-089.jpg",
+        width: 2880,
+        height: 1900,
+        alt: "TERRA tabletop evaluation replay",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Developer Documentation · TERRA-OASIS",
+    title: "Documentation · TERRA",
     description:
-      "Architecture guides, action protocols, and zero-key static edge deployment documentation for TERRA-OASIS.",
-    images: ["/images/showcase/5-developer-documentation.png"],
+      "TERRA documentation, including reproducibility notes, offline scoring commands, and failure modes from the published evaluation outputs.",
+    images: ["/og/terra-089.jpg"],
   },
 };
 

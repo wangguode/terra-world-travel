@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description:
       "Spatial memory experiments, reading notes and a working index of world model research.",
     url: "https://terra.statementflow.win/research",
-    siteName: "TERRA-OASIS",
+    siteName: "TERRA",
     type: "website",
     images: [
       {

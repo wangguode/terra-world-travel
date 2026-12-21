@@ -1,12 +1,20 @@
 # TERRA · Tabletop robot motion prediction
 
-[**Open evaluation**](https://terra.statementflow.win/) · [Method](https://terra.statementflow.win/#method) · [For teams](https://terra.statementflow.win/#teams)
+**Replay recorded robot tasks and score two fixed motion-prediction rules in your browser.** No VLA model runs; the scoring code and the source data checks are in this repo.
+
+[![Live](https://img.shields.io/badge/live-terra.statementflow.win-2563eb?style=flat-square)](https://terra.statementflow.win/)
+![Next.js](https://img.shields.io/badge/Next.js-black?style=flat-square&logo=nextdotjs)
+![License MIT](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)
+
+[**Open evaluation**](https://terra.statementflow.win/) · [Comparison](https://terra.statementflow.win/#compare) · [Method](https://terra.statementflow.win/#method) · [For teams](https://terra.statementflow.win/#teams) · [Reproducibility](https://terra.statementflow.win/docs/reproducibility) · [Verify 089](#verify-089) · [Run locally](#run-locally) · [Author profile](https://github.com/wangguode)
 
 [![TERRA · recorded block sorting and half-second predictions](./docs/terra-089.jpg)](https://terra.statementflow.win/)
 
 **089 · `/`** — Replay four recorded SO-101 tabletop tasks. Compare action tracking with holding still at 1, 6, 15 and 30 frames. Scrub the video or error plot, jump to the largest tracking error, and export every window as CSV. Switch between English and 中文 in the header.
 
-**桌面操作评测台**：在首页切换积木分拣、方块摆放、打开炉门和按下按钮。录像是真机记录，曲线是浏览器用已记录指令复算的夹爪位置误差。**没有运行 VLA、生成视频或控制真机**，不评估物体运动、策略成功率或闭环性能。方法见 `/#method`，团队试点见 `/#teams`。
+The homepage also includes an interactive comparison explorer at `/#compare`. Pick a clip and horizon to see ground-truth, tracking and hold gripper paths, plus the mean endpoint errors already scored from `public/experiments/089/trajectories.json`. Holding still wins at 1 frame on all four clips; tracking wins at 15 frames. These are the same published means as the replay, including desk01 **12.12 / 36.16 mm** at 15 frames.
+
+**桌面操作评测台**：在首页切换积木分拣、方块摆放、打开炉门和按下按钮。录像是真机记录，曲线是浏览器用已记录指令复算的夹爪位置误差。**没有运行 VLA、生成视频或控制真机**，不评估物体运动、策略成功率或闭环性能。对比浏览器见 `/#compare`，方法见 `/#method`，团队试点见 `/#teams`，复现说明见 `/docs/reproducibility`。
 
 ### What the numbers mean
 
@@ -26,6 +34,8 @@ uv run --with duckdb python scripts/prepare-089.py --check
 
 The [preparation script](./scripts/prepare-089.py) caches only source Parquet and MP4 files in `temp/tabletop/`. It checks pinned SHA-256 digests, frame indices, timestamps, video frame times and extracted data. Set `HF_ENDPOINT=https://hf-mirror.com` if the upstream host is unreachable. Omit `--check` to regenerate with FFmpeg and libx264. No model downloads.
 
+The [reproducibility notes](https://terra.statementflow.win/docs/reproducibility) list the same commands, the fixed seeds and dataset revisions, and the failure modes already present in the published outputs.
+
 **Team pilot / 团队试点**：一个任务、两个策略版本。拟交付指令与观测对齐审计、分版本和步长的均值与 P95、高误差片段、CSV 与复算脚本。联系 [hello@statementflow.win](mailto:hello@statementflow.win)，先说明日志字段、采样率和误差容限，确认报价和数据处理方式前请勿发送私有轨迹。
 
 ## Archive · Earth and world models
@@ -44,7 +54,7 @@ The [preparation script](./scripts/prepare-089.py) caches only source Parquet an
 
 ## Archive evidence
 
-- **Published benchmark.** The [DreamerV3 authors](https://github.com/danijar/dreamerv3/tree/e01491fad6434b2245a3b8ca201dd7faedcc458c/scores) released Atari 100k scores. This viewer reuses their `bin_runs` function, not their model weights. Each point averages observations within a 20,000-frame interval per seed, then averages the available seeds. Of 26 games × 2 methods × 5 seeds × 20 intervals, 29 intervals had no observation and remain `null`. Check [Up n Down](https://terra.statementflow.win/research/dreamer#up_n_down) before comparing means. These are neither new training runs nor a reproduction of the paper’s overall benchmark statistic. [Paper](https://arxiv.org/abs/2301.04104) · [Data](./public/experiments/dreamer/atari.json) · [Upstream MIT notice](./public/experiments/dreamer/LICENSE.txt)
+- **Published benchmark.** The [DreamerV3 authors](https://github.com/danijar/dreamerv3/tree/e01491fad6434b2245a3b8ca201dd7faedcc458c/scores) released Atari 100k scores. This viewer reuses their `bin_runs` function, not their model weights. Each point averages observations within a 20,000-frame interval per seed, then averages the available seeds. Of 26 games × 2 methods × 5 seeds × 20 intervals, 29 intervals had no observation and remain `null`. Check [Up n Down](https://terra.statementflow.win/research/dreamer#up_n_down) before comparing means. These are neither new training runs nor a reproduction of the paper’s overall benchmark statistic. Alien’s last interval is **1,007.7** vs **275.4**. [Paper](https://arxiv.org/abs/2301.04104) · [Data](./public/experiments/dreamer/atari.json) · [Upstream MIT notice](./public/experiments/dreamer/LICENSE.txt)
 - **Synthetic experiments.** In [085](https://terra.statementflow.win/research/rollouts), two routes changed in each of 64 worlds. With noisy labels and new observations, recent-first voting got 1,592 of 2,048 paths entirely right, versus 1,070 for pooled voting. Without fresh evidence it did not win. [086](https://terra.statementflow.win/research/rollouts#sampling) varies the observation budget. [087](https://terra.statementflow.win/research/rollouts#timing) fixes it at 64 observations. Late sampling beat spaced sampling when a midway detour persisted (+9.13 percentage points), but lost when it reverted (−5.42). The [standalone generator](./public/experiments/run-087.mjs) creates new seeded worlds rather than reconstructing 085. These are symbolic tasks, not real navigation tests. The [audit](./docs/085-audit.md) checks aggregate counts, not the unpublished environment generator.
 - **Earth viewer.** MapLibre renders satellite imagery and elevation tiles. The flight is not neural video generation. Desktop: W/A/S/D to fly, Q/E to turn, Space/F to climb or descend. Terrain requires WebGL and network access. The benchmark works without 3D.
 
@@ -65,7 +75,25 @@ node --test scripts/verify-rollouts-088.mjs
 node public/experiments/run-088.mjs | cmp - public/experiments/088.json
 ```
 
+## Citation
+
+```bibtex
+@software{wangguode2026terra,
+  author  = {wangguode},
+  title   = {TERRA: Tabletop Robot Motion Prediction},
+  year    = {2026},
+  url     = {https://terra.statementflow.win/},
+  note    = {Offline replay of PBench-Real episode 0 SO-101 trajectories. No VLA inference.}
+}
+```
+
+## Tech stack
+
+Next.js, React, Tailwind CSS and Recharts for the evaluation UI. MapLibre GL, three.js and Spark power the Earth viewer and 3D scenes. Deployed with Cloudflare Workers (`wrangler.json`). Verification scripts are Node.js and Python.
+
 ## Run locally
+
+Node.js 20 (see `.nvmrc`).
 
 ```sh
 npm ci
@@ -76,3 +104,5 @@ WORLD_URL=http://localhost:3000 node scripts/verify-dreamer.mjs
 ```
 
 [MIT](./LICENSE) covers project code. Third-party assets and data retain their own terms. Map credits: [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9), [Mapterhorn DEM](https://mapterhorn.com/attribution/), [OpenFreeMap](https://openfreemap.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+See also: [LaunchPulse](https://pulse.statementflow.win) · [StatementFlow](https://statementflow.win) · [Profile](https://github.com/wangguode)

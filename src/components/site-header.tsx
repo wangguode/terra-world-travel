@@ -37,6 +37,7 @@ export function SiteHeader({ variant = "solid", onOpenCopilot }: SiteHeaderProps
         </Link>
         <nav aria-label={t("Primary", "主导航")}>
           <Link href="/" aria-current={current("/")}>{t("Evaluation", "评测台")}</Link>
+          <Link href="/#compare">{t("Compare", "对比")}</Link>
           <Link href="/#method">{t("Method", "研究方法")}</Link>
           <Link href="/research" aria-current={current("/research")}>{t("Research", "研究归档")}</Link>
           <Link href="/research/dreamer" aria-current={pathname === "/research/dreamer" ? "page" : undefined}>

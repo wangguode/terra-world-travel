@@ -1,0 +1,191 @@
+.section {
+  padding: 64px 0 12px;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font: 600 11px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.kicker span { color: var(--ink-faint); }
+.section h2 {
+  margin: 12px 0;
+  font-size: clamp(26px, 2.35vw, 36px);
+  font-weight: 550;
+  text-wrap: balance;
+}
+.lead, .note, .takeaway {
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+.takeaway {
+  margin: 16px 0 22px;
+  padding: 12px 14px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-radius: var(--radius-md);
+}
+.toolbar {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.group button,
+.series button,
+.stepper button,
+.replay,
+.cell,
+.cellActive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.section .group button[aria-pressed="true"],
+.section .series button[aria-pressed="true"],
+.section .group button[aria-pressed="true"]:hover,
+.section .series button[aria-pressed="true"]:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.section .group button[aria-pressed="false"]:hover,
+.section .series button[aria-pressed="false"]:hover {
+  color: var(--ink);
+  background: var(--bg-hover);
+}
+.matrixWrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+.matrix caption {
+  text-align: left;
+  padding: 14px 16px 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.matrix th,
+.matrix td {
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.matrix th { color: var(--ink-muted); font-weight: 500; }
+.matrix th:first-child,
+.matrix td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--bg-surface);
+  z-index: 1;
+}
+.cell, .cellActive {
+  width: 100%;
+  min-height: 74px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.cell span:first-child,
+.cellActive span:first-child { color: var(--accent); font-weight: 650; }
+.cell span:nth-child(2),
+.cellActive span:nth-child(2) { color: var(--hold); }
+.cell small, .cellActive small { color: var(--ink-faint); font-size: 11px; }
+.cellActive {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+.stage {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.plotCard, .readout {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  padding: 16px;
+}
+.series { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.plotCard svg { width: 100%; height: auto; display: block; }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  list-style: none;
+  padding: 12px 0 0;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.legend i {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+.truth { background: #f2f5f3; }
+.track { background: var(--accent); }
+.hold { background: var(--hold); }
+.windowMeta { margin: 8px 0 14px; }
+.readout dl { display: grid; gap: 10px; margin: 0 0 16px; }
+.readout dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.readout dt { color: var(--ink-muted); }
+.readout dd { margin: 0; font-variant-numeric: tabular-nums; }
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.replay {
+  width: 100%;
+  background: var(--accent);
+  color: var(--ink-inverse);
+  border: 0;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+.note { font-size: 13px; margin: 0; }
+@media (max-width: 900px) {
+  .stage { grid-template-columns: 1fr; }
+  .section { padding-top: 42px; }
+}
+@media (max-width: 590px) {
+  .section h2 { font-size: 26px; }
+  .group button, .series button { font-size: 12px; }
+}
