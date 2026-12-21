@@ -26,11 +26,15 @@
 .header button { margin-left: auto; color: var(--ink); }
 .page .cta { background: var(--lime); color: #151e10; font-weight: 600; border-radius: 8px; min-height: 38px; padding: 0 16px; }
 .page .cta:hover, .play:hover { background: #d4ffa4; color: #151e10; }
-.intro { padding: 32px 0 24px; }
+.intro { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; padding: 22px 0; }
 .kicker { display: flex; align-items: center; gap: 12px; color: var(--lime); font: 600 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .11em; }
 .kicker span { color: #68716a; }
-.intro h1 { margin: 12px 0; font-size: clamp(36px, 3.6vw, 52px); letter-spacing: -.046em; font-weight: 580; text-wrap: balance; }
+.intro h1 { margin: 8px 0; line-height: 1.15; font-size: clamp(36px, 3.6vw, 52px); letter-spacing: -.046em; font-weight: 580; text-wrap: balance; }
 .page p { color: var(--dim); font-size: 16px; line-height: 1.6; }
+.evidence { display: grid; gap: 7px; border-left: 1px solid var(--line); padding-left: 26px; justify-items: start; font-size: 13px; color: var(--lime); }
+.evidence span { color: var(--dim); font: 12px var(--mono); }
+.evidence div { display: flex; gap: 18px; }
+.evidence a:hover { text-decoration: underline; }
 .panel { border-radius: 16px; border: 1px solid var(--line); background: #141819; overflow: hidden; }
 .tasks, .summary { display: flex; align-items: center; padding: 0 24px; gap: 8px; }
 .tasks { min-height: 65px; border-bottom: 1px solid var(--line); }
@@ -68,11 +72,14 @@
 .horizon button[aria-pressed=true] { color: var(--ink); background: #363d3e; box-shadow: 0 1px 4px #0003; }
 .heading { margin: 17px 0 12px; padding-top: 17px; border-top: 1px solid var(--line); }
 .heading h2 { font-size: 17px; font-weight: 550; }
-.values { display: flex; gap: 19%; color: var(--dim); font: 13px var(--mono); }
+.values { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; color: var(--dim); font: 13px var(--mono); }
 .values div { white-space: nowrap; }
-.values label { display: flex; gap: 8px; align-items: center; font: 13px var(--font-sans); color: #c4cbca; }
-.values label::before { content: ''; width: 14px; height: 3px; border-radius: 3px; background: var(--lime); }
-.values div+div label::before { background: var(--violet); }
+.values span { display: flex; gap: 8px; align-items: center; font: 13px var(--font-sans); color: #c4cbca; }
+.values span::before { content: ''; width: 14px; height: 3px; border-radius: 3px; background: var(--lime); }
+.values div+div span::before { background: var(--violet); }
+.values button { display: flex; gap: 2px; min-height: 29px; font: 13px var(--font-sans); color: var(--lime); }
+.values div+div button { color: var(--violet); }
+.values button:hover { text-decoration: underline; }
 .values strong { font: 550 34px/1.4 var(--font-sans); letter-spacing: -.04em; color: var(--ink); }
 .plot { min-height: 114px; flex: 1; margin: 18px 16px 34px 35px; position: relative; color: var(--lime); }
 .plot svg,.plot input { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -90,6 +97,12 @@
 .metrics th { font-weight: 400; color: var(--dim); }
 .metrics th:first-child { width: 34%; font-family: var(--font-sans); text-align: left; }
 .metrics thead th { padding-top: 10px; }
+.audit { border-top: 1px solid var(--line); color: var(--dim); }
+.audit summary { display: flex; align-items: center; gap: 8px; padding: 9px 0; color: #cbd4d0; cursor: pointer; font-size: 13px; list-style: none; }
+.audit summary::-webkit-details-marker { display: none; }
+.audit summary::after { content: '+'; color: var(--lime); font: 18px/1 var(--mono); margin-left: auto; }
+.audit[open] summary::after { content: '−'; }
+.page .audit p { margin: 0 0 12px; font-size: 13px; }
 .summary { min-height: 61px; gap: 24px; font-size: 13px; border-top: 1px solid var(--line); background: #191e1e; }
 .summary span { color: #ced4d3; margin-right: auto; }
 .summary button { font-weight: 500; }
@@ -117,8 +130,8 @@ footer.links { padding: 42px 0; color: var(--dim); }
   .header .wrap,.header nav { gap: 20px; }
   .tasks { padding: 0 14px; gap: 0; }
   .tasks button { padding: 9px 10px; }
-  .values { gap: 14%; }
   .teams { gap: 5%; padding: 28px; }
+  .evidence { padding-left: 16px; }
 }
 @media (max-width: 900px) {
   .wrap { max-width: 680px; width: 92%; }
@@ -135,6 +148,8 @@ footer.links { padding: 42px 0; color: var(--dim); }
   .tasks a { display: none; }
   .summary { justify-content: space-between; }
   .summary span { width: 100%; }
+  .intro { grid-template-columns: 1fr; gap: 14px; }
+  .evidence { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
   .method { padding: 50px 0; }
 }
 @media (max-width: 590px) {
@@ -160,11 +175,12 @@ footer.links { padding: 42px 0; color: var(--dim); }
   .horizon button { min-width: 37px; min-height: 32px; font-size: 11px; }
   .heading h2 { font-size: 16px; }
   .heading small { font-size: 11px; }
-  .values { justify-content: space-between; gap: 0; padding-right: 6%; }
+  .values { gap: 5px; }
   .values strong { font-size: 30px; }
   .frame { gap: 10px; font-size: 11px; }
   .metrics table { font-size: 11px; }
   .plot { min-height: 120px; }
+  .values button { font-size: 11px; white-space: normal; text-align: left; }
   .teams { padding: 22px; }
   .header nav { gap: 6px; }
 }
