@@ -5,8 +5,6 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Download,
-  Globe2,
-  Languages,
   MoveRight,
 } from "lucide-react";
 import {
@@ -20,6 +18,8 @@ import {
   YAxis,
 } from "recharts";
 import { useLanguage } from "@/lib/language-context";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import scores from "../../../../public/experiments/dreamer/atari.json";
 import s from "./explorer.module.css";
 
@@ -54,7 +54,7 @@ function summarize(runs: (number | null)[][], bin: number) {
 }
 
 export default function Explorer() {
-  const { lang, toggleLang } = useLanguage();
+  const { lang } = useLanguage();
   const t = (en: string, zh: string) => (lang === "en" ? en : zh);
   const id = useSyncExternalStore(subscribe, selected, () => "alien");
   const task = scores.tasks.find((row) => row.task === id) ?? scores.tasks[0];
@@ -72,18 +72,10 @@ export default function Explorer() {
     ["up_n_down", t("Missing runs", "样本缺失")],
   ];
   return (
+    <>
+    <SiteHeader />
     <main className={s.page} lang={lang}>
       <div className={s.wrap}>
-        <nav>
-          <Link href="/">
-            <Globe2 size={19} /> TERRA-OASIS
-          </Link>
-          <Link href="/research">{t("Research", "研究索引")}</Link>
-          <button onClick={toggleLang}>
-            <Languages size={16} />
-            {t("中文", "English")}
-          </button>
-        </nav>
         <header>
           <div className={s.eyebrow}>
             Atari 100k　/　{t("Published runs", "公开实验记录")}
@@ -139,7 +131,7 @@ export default function Explorer() {
                 >
                   <CartesianGrid
                     vertical={false}
-                    stroke="#e1e8f3"
+                    stroke="#343b3b"
                     strokeDasharray="3 4"
                   />
                   <XAxis
@@ -149,6 +141,7 @@ export default function Explorer() {
                     axisLine={false}
                     tickLine={false}
                     tickMargin={9}
+                    tick={{ fill: "#a1aaa8" }}
                   />
                   <YAxis
                     width={53}
@@ -156,15 +149,16 @@ export default function Explorer() {
                     axisLine={false}
                     tickLine={false}
                     tickMargin={8}
+                    tick={{ fill: "#a1aaa8" }}
                   />
                   <Tooltip
                     formatter={(v) => format(Number(v))}
                     labelFormatter={(x) => `${Number(x) - 20}k – ${x}k`}
-                    contentStyle={{ borderRadius: 12 }}
+                    contentStyle={{ borderRadius: 12, background: "#141819", border: "1px solid #303536", color: "#f2f5f3" }}
                   />
                   <ReferenceLine
                     x={at.end}
-                    stroke="#6a7e9c"
+                    stroke="#8b9694"
                     strokeDasharray="4 4"
                   />
                   {keys.map((k, i) => (
@@ -172,7 +166,7 @@ export default function Explorer() {
                       key={k}
                       dataKey={k}
                       name={names[k]}
-                      stroke={i ? "#b8580b" : "#215af0"}
+                      stroke={i ? "#e0a15a" : "#bef976"}
                       strokeWidth={3}
                       strokeDasharray={i ? "7 4" : undefined}
                       dot={false}
@@ -303,7 +297,9 @@ export default function Explorer() {
             </Link>
           </div>
         </footer>
+        <SiteFooter />
       </div>
     </main>
+    </>
   );
 }

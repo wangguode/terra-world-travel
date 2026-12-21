@@ -44,7 +44,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#000000",
+  themeColor: "#0c0f10",
 };
 
 export default function RootLayout({
@@ -54,7 +54,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-black text-[#f5f5f7]">
+      <body className="bg-[var(--bg-ground)] text-[var(--ink)]">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDownToLine, ArrowUpRight, Box, Boxes, ChevronLeft, ChevronRight,
-  CircleDot, Database, DoorOpen, Globe2, Info, Languages, Maximize, Pause, Play,
+  CircleDot, Database, DoorOpen, Info, Maximize, Pause, Play,
   ScanLine, Target,
 } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import data from "../../public/experiments/089/trajectories.json";
 import { evaluate, gain, horizons, toCSV } from "../../public/experiments/089/score.mjs";
 import s from "./tabletop.module.css";
@@ -243,7 +244,7 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
 }
 
 export default function Tabletop() {
-  const { lang, toggleLang } = useLanguage();
+  const { lang } = useLanguage();
   const t = (en: string, zh: string) => lang === "en" ? en : zh;
   const [scene, setScene] = useState<Scene>(scenes[0]);
   const [h, setH] = useState(15);
@@ -251,22 +252,9 @@ export default function Tabletop() {
   const brief = t("Robot and task:\nLog format and rate:\nCandidates to compare:\nAcceptable error and horizon:",
     "机器人与任务：\n日志格式与频率：\n希望对比的方案：\n可接受的误差和预测步长：");
   return (
+    <>
+    <SiteHeader />
     <main lang={lang} className={s.page} id="evaluation">
-      <header className={s.header}>
-        <div className={s.wrap}>
-          <a className={s.logo} href="#evaluation"><svg width="31" height="30" viewBox="0 0 31 30" fill="currentColor" aria-hidden="true">
-            <path d="M5 2h26l-3 6H2zm-4 9h21l-3 6h-5l-5 11H2l5-11H0z"/>
-          </svg>TERRA</a>
-          <nav>
-            <a href="#evaluation">{t("Evaluation", "评测台")}</a>
-            <a href="#method">{t("Method", "研究方法")}</a>
-            <Link href="/research" prefetch={false}>{t("Research", "研究归档")}</Link>
-            <a href="?flight=matterhorn"><Globe2 size={15}/>{t("Earth", "地球飞行")}</a>
-          </nav>
-          <button onClick={toggleLang}><Languages size={16}/>{t("中文", "EN")}</button>
-          <a className={s.cta} href="#teams">{t("For teams", "团队评估")}<ArrowUpRight size={16}/></a>
-        </div>
-      </header>
       <div className={s.wrap}>
         <div className={s.intro}>
           <div>
@@ -327,15 +315,9 @@ export default function Tabletop() {
               <li>{t("Worst-window replays, CSV and rerun script", "高误差片段回放、逐窗口 CSV 和复算脚本")}</li></ul>
           </div>
         </section>
-        <footer className={s.links}>
-          <Link href="/research" prefetch={false}>{t("Research archive", "研究归档")}</Link>
-          <Link href="/research/dreamer" prefetch={false}>DreamerV3 vs PPO</Link>
-          <Link href="/research/rollouts" prefetch={false}>{t("Spatial memory", "空间记忆")} · 085–087</Link>
-          <Link href="/research/observation" prefetch={false}>{t("Observation", "主动观测")} · 088</Link>
-          <a href="#knowledge-graph">{t("Knowledge graph", "知识图谱")}</a>
-          <a href="?flight=matterhorn">{t("Fly over Earth", "地球飞行")} ↗</a>
-        </footer>
+        <SiteFooter />
       </div>
     </main>
+    </>
   );
 }

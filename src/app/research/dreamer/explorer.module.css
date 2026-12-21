@@ -1,27 +1,22 @@
 .page {
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 88% 0, #deecff, transparent 46%),
-    linear-gradient(160deg, #f7faff, #eef3fc);
-  color: #152440;
-  font:
-    15px/1.55 system-ui,
-    sans-serif;
+  background: var(--bg-ground);
+  color: var(--ink);
+  font: 15px/1.55 var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 .wrap {
-  max-width: 1200px;
+  max-width: 1184px;
   margin: auto;
-  padding: 0 32px 60px;
+  padding: 0 0 60px;
+  width: var(--wrap);
 }
 .page :focus-visible {
-  outline: 3px solid #2668ed;
-  outline-offset: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .page
   :is(
-    nav,
-    nav a,
     button,
     .bar,
     .bar label,
@@ -37,32 +32,14 @@
   align-items: center;
   gap: 8px;
 }
-.page nav {
-  height: 66px;
-  border-bottom: 1px solid #cedbef;
-  gap: 24px;
-  font-weight: 550;
-  font-size: 14px;
-}
-.page nav a:first-child {
-  margin-right: auto;
-  font-weight: 750;
-  letter-spacing: 0.02em;
-}
-.page nav svg,
-.eyebrow,
-.page footer a,
-.page nav a:hover {
-  color: #2153cb;
-}
 .page button,
 .bar select {
-  background: white;
-  border: 1px solid #cedbed;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
   padding: 7px 13px;
-  border-radius: 11px;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  color: #172e53;
+  color: var(--ink);
   font-size: 14px;
 }
 .page header {
@@ -73,19 +50,21 @@
   letter-spacing: 0.11em;
   font-size: 12px;
   font-weight: 700;
+  color: var(--accent);
+  font-family: var(--font-mono);
 }
 .page h1 {
   letter-spacing: -0.04em;
   font-size: clamp(30px, 3.3vw, 48px);
-  font-weight: 660;
-  line-height: 1.25;
+  font-weight: 580;
+  line-height: 1.15;
   margin: 9px 0;
 }
 .page p,
 .legend,
 .range,
 .bar label {
-  color: #48607e;
+  color: var(--ink-muted);
 }
 .page header p {
   max-width: 900px;
@@ -99,12 +78,9 @@
 }
 .grid section,
 .page details {
-  background: #ffffffef;
-  box-shadow:
-    0 10px 28px #234e9009,
-    inset 0 1px white;
-  border: 1px solid #dce5f3;
-  border-radius: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
   padding: 22px 24px;
   min-width: 0;
 }
@@ -116,12 +92,12 @@
 }
 .page h2 {
   font-size: 23px;
-  font-weight: 650;
+  font-weight: 550;
   letter-spacing: -0.025em;
 }
 .page h3 {
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 550;
   line-height: 1.5;
 }
 .legend,
@@ -134,7 +110,7 @@
 }
 .page small,
 .score h3 span {
-  color: #536783;
+  color: var(--ink-muted);
 }
 .page .legend {
   gap: 18px;
@@ -146,10 +122,10 @@
 }
 .legend i {
   width: 21px;
-  border-top: 3px solid #215af0;
+  border-top: 3px solid var(--accent);
 }
 .legend span + span i {
-  border-top: 3px dashed #b8580b;
+  border-top: 3px dashed var(--series-b);
 }
 .plot {
   height: 276px;
@@ -159,16 +135,16 @@
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 9px;
-  border-top: 1px solid #e6edf8;
+  border-top: 1px solid var(--line);
   padding-top: 15px;
   margin-top: 16px;
 }
 .range strong {
-  color: #17305a;
+  color: var(--ink);
 }
 .range input {
   grid-column: 1/-1;
-  accent-color: #205bea;
+  accent-color: var(--accent);
   cursor: ew-resize;
   width: 100%;
   height: 20px;
@@ -188,25 +164,25 @@
   font-weight: 550;
 }
 .score div + div {
-  border-top: 1px solid #e5ebf4;
+  border-top: 1px solid var(--line);
 }
 .score small,
 .picks small {
   display: block;
 }
 .score b {
-  color: #2056db;
+  color: var(--accent);
   font-size: 26px;
   letter-spacing: -0.03em;
   font-weight: 650;
 }
 .score div + div b {
-  color: #a44d08;
+  color: var(--series-b);
 }
 .page .score p {
   font-size: 13px;
-  background: #fff6e8;
-  color: #8a4507;
+  background: #2a2114;
+  color: #f0c48a;
   border-radius: 10px;
   padding: 10px;
   margin-top: 8px;
@@ -216,16 +192,17 @@
   margin: 1px -10px;
   border-radius: 12px;
   font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
 }
 .picks a:hover,
 .picks a[aria-current] {
-  color: #194cc6;
-  background: #eff5ff;
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 .page details {
   margin-top: 20px;
   padding: 16px 24px;
-  border-radius: 16px;
   overflow: auto;
 }
 .page summary {
@@ -240,7 +217,7 @@
 }
 .page :is(td, th) {
   padding: 7px 10px;
-  border-top: 1px solid #e2ebf8;
+  border-top: 1px solid var(--line);
 }
 .page :is(td, th):first-child {
   text-align: left;
@@ -258,6 +235,10 @@
   font-weight: 550;
   font-size: 14px;
 }
+.page footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
 .page footer a:hover {
   text-decoration: underline;
 }
@@ -266,10 +247,7 @@
     grid-template-columns: 100%;
   }
   .wrap {
-    padding: 0 16px 36px;
-  }
-  .page nav {
-    gap: 10px;
+    padding: 0 0 36px;
   }
   .grid section {
     padding: 16px;
@@ -285,8 +263,5 @@
   }
   .page h2 {
     font-size: 19px;
-  }
-  .page nav a:nth-child(2) {
-    display: none;
   }
 }

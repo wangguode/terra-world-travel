@@ -1,15 +1,15 @@
 .page {
-  --blue: #1455c9;
-  --line: #dae5f4;
-  --muted: #4b607c;
-  background: linear-gradient(155deg, #fff 10%, #edf5ff 54%, #f8fbff);
-  color: #102747;
+  --blue: var(--accent);
+  --line: #303536;
+  --muted: var(--ink-muted);
+  background: var(--bg-ground);
+  color: var(--ink);
   min-height: 100vh;
   font-size: 16px;
   line-height: 1.55;
 }
 .wrap {
-  width: min(1080px, 91%);
+  width: var(--wrap);
   margin: auto;
   padding-bottom: 72px;
 }
@@ -77,16 +77,16 @@
 }
 .panel {
   padding: 28px 34px 34px;
-  background: white;
+  background: var(--bg-surface);
   border: 1px solid var(--line);
-  box-shadow: 0 15px 44px -18px #185ab427;
+  box-shadow: none;
   border-radius: 22px;
 }
 .controls {
   display: flex;
   gap: 5px;
   flex-wrap: wrap;
-  background: #f0f5fc;
+  background: var(--bg-inset);
   border-radius: 12px;
   padding: 5px;
   width: fit-content;
@@ -98,9 +98,9 @@
   color: var(--muted);
 }
 .controls button[aria-pressed="true"] {
-  color: white;
-  background: #165cda;
-  box-shadow: 0 2px 6px #1246a129;
+  color: var(--ink-inverse);
+  background: var(--accent);
+  box-shadow: none;
 }
 .context {
   margin: 16px 0 24px;
@@ -137,17 +137,17 @@
 }
 .row div {
   border-radius: 4px;
-  background: #edf3fb;
+  background: #24292a;
   overflow: hidden;
 }
 .row i {
   display: block;
   height: 14px;
   border-radius: 4px;
-  background: #88a9d8;
+  background: #6d7a62;
 }
 .row:first-of-type i {
-  background: #2469ed;
+  background: var(--accent);
 }
 .row:first-of-type b {
   color: var(--blue);
@@ -197,7 +197,7 @@
 }
 .method h2 {
   grid-row: 1 / 5;
-  color: #102747;
+  color: var(--ink);
 }
 .method a {
   width: fit-content;
@@ -328,15 +328,15 @@
 .results :is(th,td) { padding: 13px 4px; }
 .results th:first-child { text-align: left; }
 .results tbody tr { border-top: 1px solid var(--line); }
-.results tbody tr:hover { background: #f6faff; }
+.results tbody tr:hover { background: var(--bg-hover); }
 .gain { color: var(--blue); font-weight: 650; }
 .results .interval { width: 28%; text-align: center; padding-inline: 24px; }
-.interval div { position: relative; height: 2px; background: #e7effb; }
+.interval div { position: relative; height: 2px; background: #2a3130; }
 .interval span, .interval i {
   position: absolute;
   top: 50%;
   border-radius: 6px;
-  background: #81b4ff;
+  background: #8fbf62;
   height: 6px;
   transform: translateY(-50%);
 }
@@ -345,7 +345,7 @@
   height: 11px;
   transform: translate(-50%, -50%);
   background: var(--blue);
-  box-shadow: 0 0 0 2px white;
+  box-shadow: 0 0 0 2px var(--bg-surface);
 }
 @media (max-width: 960px) {
   .results .interval { display: none; }
@@ -358,11 +358,11 @@
 .timing {
   min-width: 0;
   --mark: var(--blue);
-  --band: #81b4ff;
+  --band: #8fbf62;
 }
 .timing .negative {
-  --mark: #a3401a;
-  --band: #efaa86;
+  --mark: var(--danger);
+  --band: #c47a62;
 }
 .timing tbody th { font-weight: 550; }
 .timing strong { color: var(--mark); }
@@ -379,7 +379,7 @@
   height: 7px;
   margin: 0 0 6px auto;
   border-radius: 1px;
-  background: linear-gradient(to right, var(--blue) 50%, #e1ebf9 50%);
+  background: linear-gradient(to right, var(--blue) 50%, #2a3130 50%);
 }
 .spaced { background-size: 6px 100%; background-position: 3px; }
 .late { transform: scaleX(-1); }
@@ -395,7 +395,7 @@
   content: "";
   position: absolute;
   inset: -9px auto -9px 50%;
-  border-left: 1px solid #9aafcb;
+  border-left: 1px solid #5d6764;
 }
 .timing td.interval span { background: var(--band); }
 .timing .interval i { background: var(--mark); }

@@ -54,31 +54,31 @@ export function PaperReaderDrawer({
       <aside
         data-ui="paper-reader"
         aria-label="Full Paper Reader"
-        className="relative z-10 w-full max-w-xl sm:max-w-2xl h-full bg-white flex flex-col justify-between overflow-hidden"
+        className="relative z-10 w-full max-w-xl sm:max-w-2xl h-full bg-[var(--bg-ground)] flex flex-col justify-between overflow-hidden"
       >
         {/* 顶部工具栏 */}
-        <div className="p-6 bg-[#f5f5f7] flex items-center justify-between">
+        <div className="p-6 bg-[var(--bg-surface)] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-white px-3 py-0.5 text-[12px] font-semibold text-[#0071e3]">
+            <span className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3 py-0.5 text-[12px] font-semibold text-[var(--accent)]">
               {lang === "en" ? paper.categoryNameEn : paper.categoryNameZh}
             </span>
-            <span className="text-[13px] text-[#515154]">{paper.venue}</span>
-            <span className="text-[13px] text-[#86868b]">·</span>
-            <span className="text-[13px] text-[#86868b]">{paper.year}</span>
+            <span className="text-[13px] text-[var(--ink-muted)]">{paper.venue}</span>
+            <span className="text-[13px] text-[var(--ink-faint)]">·</span>
+            <span className="text-[13px] text-[var(--ink-faint)]">{paper.year}</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => onAskAi(paper.title)}
-              className="rounded-full bg-[#0071e3] px-3.5 py-1 text-[13px] font-medium text-white hover:bg-[#0077ed] transition flex items-center gap-1.5 cursor-pointer"
+              className="rounded-[var(--radius-md)] bg-[var(--accent)] px-3.5 py-1 text-[13px] font-medium text-[var(--ink-inverse)] hover:bg-[var(--accent-hover)] transition flex items-center gap-1.5 cursor-pointer"
             >
               <span>{lang === "en" ? "Ask AI Copilot" : "向 AI 助手提问"}</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-[#1d1d1f] hover:bg-[#e8e8ed] transition cursor-pointer"
+              className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3 py-1 text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--bg-hover)] transition cursor-pointer"
             >
               {lang === "en" ? "Close" : "关闭"}
             </button>
@@ -89,9 +89,9 @@ export function PaperReaderDrawer({
         <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8">
           {/* 精美深度博客快速跳转横幅 */}
           {matchedBlog && onOpenBlog && (
-            <div className="rounded-[22px] bg-[#0071e3] p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-[var(--radius-lg)] bg-[var(--accent)] p-5 text-[var(--ink-inverse)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="text-[12px] font-semibold uppercase tracking-wider text-white/80">
+                <div className="text-[12px] font-semibold uppercase tracking-wider text-[var(--ink-inverse)]/80">
                   {lang === "en" ? "Comprehensive Deep-Dive Blog Available" : "本篇包含图文并茂的深度学术长文博客"}
                 </div>
                 <div className="text-[15px] font-semibold">
@@ -104,7 +104,7 @@ export function PaperReaderDrawer({
                   onClose();
                   onOpenBlog(matchedBlog);
                 }}
-                className="shrink-0 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#0071e3] hover:bg-[#f5f5f7] transition cursor-pointer"
+                className="shrink-0 rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-4 py-2 text-[13px] font-semibold text-[var(--accent)] hover:bg-[var(--bg-surface)] transition cursor-pointer"
               >
                 {lang === "en" ? "Read Full Blog ↗" : "阅读深度研读博客 ↗"}
               </button>
@@ -113,17 +113,17 @@ export function PaperReaderDrawer({
 
           {/* 标题与作者机构 */}
           <div className="space-y-3">
-            <h1 className="text-[24px] sm:text-[30px] font-semibold text-[#1d1d1f] tracking-tight leading-[1.18]">
+            <h1 className="text-[24px] sm:text-[30px] font-semibold text-[var(--ink)] tracking-tight leading-[1.18]">
               {paper.title}
             </h1>
-            <div className="text-[18px] text-[#515154] font-medium">
+            <div className="text-[18px] text-[var(--ink-muted)] font-medium">
               {paper.titleZh}
             </div>
-            <div className="text-[14px] text-[#515154] pt-1">
-              <span className="font-semibold text-[#1d1d1f]">Organizations / Authors: </span>
+            <div className="text-[14px] text-[var(--ink-muted)] pt-1">
+              <span className="font-semibold text-[var(--ink)]">Organizations / Authors: </span>
               <span>{paper.org}</span>
             </div>
-            <div className="text-[13px] text-[#86868b]">
+            <div className="text-[13px] text-[var(--ink-faint)]">
               <span>Preprint Reference: </span>
               <a
                 href={
@@ -132,7 +132,7 @@ export function PaperReaderDrawer({
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#0071e3] hover:underline"
+                className="text-[var(--accent)] hover:underline"
               >
                 {paper.arxiv} ↗
               </a>
@@ -140,32 +140,32 @@ export function PaperReaderDrawer({
           </div>
 
           {/* 核心创新与学术亮点 Callout */}
-          <div className="rounded-[20px] bg-[#f5f5f7] p-5 space-y-1.5 border-l-4 border-[#0071e3]">
-            <div className="text-[13px] font-semibold text-[#0071e3]">
+          <div className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-5 space-y-1.5 border-l-4 border-[var(--accent)]">
+            <div className="text-[13px] font-semibold text-[var(--accent)]">
               {lang === "en" ? "Key Innovation & Breakthrough" : "核心理论与定量突破亮点"}
             </div>
-            <p className="text-[14px] text-[#1d1d1f] leading-relaxed">
+            <p className="text-[14px] text-[var(--ink)] leading-relaxed">
               {paper.highlight}
             </p>
           </div>
 
           {/* 论文完整中英文摘要 */}
           <div className="space-y-3">
-            <h2 className="text-[18px] font-semibold text-[#1d1d1f]">
+            <h2 className="text-[18px] font-semibold text-[var(--ink)]">
               {lang === "en" ? "Abstract" : "学术摘要 (Abstract)"}
             </h2>
-            <div className="rounded-[20px] bg-[#f5f5f7] p-6 space-y-4 text-[14px] leading-relaxed text-[#515154]">
-              <p className="italic text-[#1d1d1f]">{paper.abstract}</p>
-              <div className="pt-2 text-[#515154]">{paper.abstractZh}</div>
+            <div className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-6 space-y-4 text-[14px] leading-relaxed text-[var(--ink-muted)]">
+              <p className="italic text-[var(--ink)]">{paper.abstract}</p>
+              <div className="pt-2 text-[var(--ink-muted)]">{paper.abstractZh}</div>
             </div>
           </div>
 
           {/* 深度原理解读 */}
           <div className="space-y-3">
-            <h2 className="text-[18px] font-semibold text-[#1d1d1f]">
+            <h2 className="text-[18px] font-semibold text-[var(--ink)]">
               {lang === "en" ? "Technical Architecture & Significance" : "世界模型架构机制与学术价值"}
             </h2>
-            <div className="space-y-3 text-[14px] text-[#515154] leading-relaxed">
+            <div className="space-y-3 text-[14px] text-[var(--ink-muted)] leading-relaxed">
               <p>
                 {lang === "en"
                   ? `This publication represents a milestone in the evolution of ${paper.categoryNameEn}. By formalizing next-step environmental rollout as an action-conditioned continuous generative process, the authors demonstrate that causal neural simulation can emerge persistent intuitive physics without classical analytical graphics rendering pipelines.`
@@ -182,13 +182,13 @@ export function PaperReaderDrawer({
           {/* BibTeX 引用代码框 */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h2 className="text-[16px] font-semibold text-[#1d1d1f]">
+              <h2 className="text-[16px] font-semibold text-[var(--ink)]">
                 {lang === "en" ? "BibTeX Citation" : "学术引用 (BibTeX)"}
               </h2>
               <button
                 type="button"
                 onClick={handleCopyBibtex}
-                className="rounded-full bg-[#f5f5f7] px-3.5 py-1 text-[12px] font-medium text-[#0071e3] hover:bg-[#e8e8ed] transition cursor-pointer"
+                className="rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-3.5 py-1 text-[12px] font-medium text-[var(--accent)] hover:bg-[var(--bg-hover)] transition cursor-pointer"
               >
                 {copiedBibtex
                   ? (lang === "en" ? "Copied!" : "已复制!")
@@ -196,7 +196,7 @@ export function PaperReaderDrawer({
               </button>
             </div>
 
-            <div className="overflow-x-auto rounded-[16px] bg-[#1d1d1f] p-4 text-[12px] text-[#f5f5f7] leading-relaxed">
+            <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-[var(--bg-elevated)] p-4 text-[12px] text-[#f5f5f7] leading-relaxed">
               <pre className="m-0 whitespace-pre">
                 <code>{paper.bibtex}</code>
               </pre>
@@ -205,8 +205,8 @@ export function PaperReaderDrawer({
         </div>
 
         {/* 底部操作底栏 */}
-        <div className="p-5 bg-[#f5f5f7] flex flex-wrap items-center justify-between gap-3 text-[13px]">
-          <div className="text-[#86868b]">
+        <div className="p-5 bg-[var(--bg-surface)] flex flex-wrap items-center justify-between gap-3 text-[13px]">
+          <div className="text-[var(--ink-faint)]">
             {lang === "en"
               ? "Integrated into TERRA-OASIS World Knowledge Base"
               : "已收录入 TERRA-OASIS 世界模型学术知识库"}
@@ -214,7 +214,7 @@ export function PaperReaderDrawer({
           <button
             type="button"
             onClick={() => onAskAi(paper.title)}
-            className="rounded-full bg-[#0071e3] px-4 py-1.5 text-white font-medium hover:bg-[#0077ed] transition cursor-pointer"
+            className="rounded-[var(--radius-md)] bg-[var(--accent)] px-4 py-1.5 text-[var(--ink-inverse)] font-medium hover:bg-[var(--accent-hover)] transition cursor-pointer"
           >
             {lang === "en" ? "Deep Q&A with AI Copilot" : "向 AI 助手深度提问"}
           </button>

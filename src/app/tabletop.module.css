@@ -1,11 +1,9 @@
 .page {
-  --ink: #f2f5f3;
-  --dim: #a1aaa8;
-  --line: #303536;
-  --lime: #bef976;
-  --violet: #ba9cff;
-  --mono: SFMono-Regular, Menlo, Consolas, monospace;
-  background: #0c0f10;
+  --dim: var(--ink-muted);
+  --lime: var(--accent);
+  --violet: var(--hold);
+  --mono: var(--font-mono);
+  background: var(--bg-ground);
   color: var(--ink);
   min-height: 100dvh;
   font: 14px/1.5 var(--font-sans);
