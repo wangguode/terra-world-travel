@@ -1,11 +1,11 @@
 {
   "name": "TERRA · Tabletop Robot Motion Prediction",
-  "short_name": "TERRA-OASIS",
+  "short_name": "TERRA",
   "description": "Compare motion prediction baselines on real robot trajectories, explore Earth and browse the research archive.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c0f10",
-  "theme_color": "#0c0f10",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
   "orientation": "portrait-primary",
   "icons": [
     {

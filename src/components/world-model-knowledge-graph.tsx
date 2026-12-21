@@ -35,12 +35,12 @@ interface KnowledgeGraphProps {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  "interactive-engines": "#bef976",
-  "embodied-robotics": "#34c759",
-  "autonomous-driving": "#ff9500",
-  "causal-diffusion": "#5856d6",
-  "3d-4d-gaussian": "#af52de",
-  "planning-rl": "#ff2d55",
+  "interactive-engines": "#2563eb",
+  "embodied-robotics": "#059669",
+  "autonomous-driving": "#d97706",
+  "causal-diffusion": "#7c3aed",
+  "3d-4d-gaussian": "#c026d3",
+  "planning-rl": "#e11d48",
 };
 
 export function WorldModelKnowledgeGraph({
@@ -75,11 +75,11 @@ export function WorldModelKnowledgeGraph({
     // 中心核心世界模型节点
     nodes.push({
       id: "root-oasis",
-      label: "TERRA-OASIS 14B",
-      labelZh: "TERRA-OASIS",
+      label: "TERRA",
+      labelZh: "TERRA",
       type: "root",
       category: "root",
-      color: "#bef976",
+      color: "#2563eb",
       radius: 26,
       x: 0,
       y: 0,
@@ -102,7 +102,7 @@ export function WorldModelKnowledgeGraph({
         labelZh: cat.nameZh.split("与")[0],
         type: "hub",
         category: cat.id,
-        color: CATEGORY_COLORS[cat.id] || "#bef976",
+        color: CATEGORY_COLORS[cat.id] || "#2563eb",
         radius: 16,
         x: Math.cos(angle) * dist,
         y: Math.sin(angle) * dist,
@@ -267,10 +267,20 @@ export function WorldModelKnowledgeGraph({
         }
       }
 
-      // Canvas 绘制 (纯正 Apple 白昼通透画风)
+      // Light editorial graph canvas
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, displayWidth, displayHeight);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, displayWidth, displayHeight);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.07)";
+      for (let gx = 12; gx < displayWidth; gx += 18) {
+        for (let gy = 12; gy < displayHeight; gy += 18) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
 
       // 中心位移
       ctx.translate(displayWidth / 2 + panOffset.x, displayHeight / 2 + panOffset.y);
@@ -280,7 +290,7 @@ export function WorldModelKnowledgeGraph({
       [170, 290, 410].forEach((r) => {
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.08)";
         ctx.lineWidth = 1;
         ctx.stroke();
       });
@@ -307,7 +317,7 @@ export function WorldModelKnowledgeGraph({
         ctx.beginPath();
         ctx.moveTo(s.x, s.y);
         ctx.lineTo(t.x, t.y);
-        ctx.strokeStyle = isMatch ? "rgba(190, 249, 118, 0.22)" : "rgba(255, 255, 255, 0.06)";
+        ctx.strokeStyle = isMatch ? "rgba(37, 99, 235, 0.28)" : "rgba(15, 23, 42, 0.1)";
         ctx.lineWidth = s.type === "root" ? 1.5 : 1;
         ctx.stroke();
 
@@ -319,7 +329,7 @@ export function WorldModelKnowledgeGraph({
 
           ctx.beginPath();
           ctx.arc(px, py, 1.8, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(190, 249, 118, 0.8)";
+          ctx.fillStyle = "rgba(37, 99, 235, 0.78)";
           ctx.fill();
         }
       });
@@ -340,12 +350,12 @@ export function WorldModelKnowledgeGraph({
           const selectWave = 1 + Math.sin(animT * 2.5) * 0.06;
           ctx.beginPath();
           ctx.arc(node.x, node.y, (node.radius + 12) * selectWave, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(190, 249, 118, 0.16)";
+          ctx.fillStyle = "rgba(37, 99, 235, 0.14)";
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(node.x, node.y, node.radius + 4.5, 0, Math.PI * 2);
-          ctx.strokeStyle = "#bef976";
+          ctx.strokeStyle = "#2563eb";
           ctx.lineWidth = 2.2;
           ctx.stroke();
         }
@@ -355,12 +365,12 @@ export function WorldModelKnowledgeGraph({
           const rootBreathe = 1 + Math.sin(animT * 1.8) * 0.05;
           ctx.beginPath();
           ctx.arc(node.x, node.y, (node.radius + 8) * rootBreathe, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(190, 249, 118, 0.14)";
+          ctx.fillStyle = "rgba(37, 99, 235, 0.12)";
           ctx.fill();
         } else if (isHovered && !isSelected) {
           ctx.beginPath();
           ctx.arc(node.x, node.y, node.radius + 5.5, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(190, 249, 118, 0.24)";
+          ctx.fillStyle = "rgba(37, 99, 235, 0.18)";
           ctx.fill();
         }
 
@@ -385,7 +395,7 @@ export function WorldModelKnowledgeGraph({
             : node.type === "hub"
             ? "500 11px -apple-system, sans-serif"
             : "400 11px -apple-system, sans-serif";
-          ctx.fillStyle = isSelected ? "#bef976" : isHovered ? "#bef976" : "#f2f5f3";
+          ctx.fillStyle = isSelected ? "#2563eb" : isHovered ? "#2563eb" : "#0f172a";
           ctx.textAlign = "center";
           const label = lang === "en" ? node.label : node.labelZh;
           ctx.fillText(label, node.x, node.y + node.radius + 13);
@@ -510,10 +520,11 @@ export function WorldModelKnowledgeGraph({
   };
 
   return (
-    <div className={`relative w-full overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-surface)] border border-[var(--line)] select-none ${className}`}>
-      {/* 顶部极简领域分类药丸 (Apple 官方极简，无复杂工具箱) */}
-      <div className="absolute top-4 inset-x-4 z-10 flex flex-wrap items-center justify-between gap-3 pointer-events-none" data-ui="true">
-        <div className="flex items-center gap-1.5 p-1 rounded-[var(--radius-md)] bg-[var(--bg-ground)] pointer-events-auto overflow-x-auto max-w-full">
+    <div className={`relative w-full overflow-hidden rounded-[var(--radius-lg)] bg-white border border-[var(--line)] shadow-[var(--shadow-card)] select-none ${className}`}>
+      {/* Category filters wrap cleanly without a default gray scrollbar track */}
+      <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4" data-ui="true">
+        <div className="kg-filter">
+        <div className="kg-filter-track">
           <button
             type="button"
             onClick={() => {
@@ -523,7 +534,7 @@ export function WorldModelKnowledgeGraph({
             className={`rounded-[var(--radius-md)] px-3.5 py-1 text-[12px] font-medium transition cursor-pointer shrink-0 ${
               selectedCat === "all"
                 ? "bg-[var(--accent)] text-[var(--ink-inverse)]"
-                : "text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink)]"
+                : "text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
             }`}
           >
             {lang === "en" ? "All" : "全部"} (100)
@@ -539,7 +550,7 @@ export function WorldModelKnowledgeGraph({
               className={`rounded-[var(--radius-md)] px-3 py-1 text-[12px] font-medium transition cursor-pointer shrink-0 flex items-center gap-1.5 ${
                 selectedCat === cat.id
                   ? "bg-[var(--accent)] text-[var(--ink-inverse)]"
-                  : "text-[var(--ink-muted)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink)]"
+                  : "text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
               }`}
             >
               <span
@@ -550,12 +561,13 @@ export function WorldModelKnowledgeGraph({
             </button>
           ))}
         </div>
+        </div>
 
         {/* 右上角极简重置视角 */}
         <button
           type="button"
           onClick={handleReset}
-          className="pointer-events-auto rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3 py-1 text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] transition cursor-pointer"
+          className="rounded-[var(--radius-md)] bg-white border border-[var(--line)] px-3 py-1 text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] transition cursor-pointer shadow-[var(--shadow-card)]"
         >
           {lang === "en" ? "Reset View" : "重置视角"}
         </button>
@@ -576,7 +588,7 @@ export function WorldModelKnowledgeGraph({
       {/* 悬停浮动微卡片 */}
       {hoveredNode && hoveredNode.paper && (
         <div
-          className="absolute bottom-4 left-4 z-10 max-w-sm rounded-[var(--radius-lg)] bg-[var(--bg-ground)] p-3.5 text-[13px] pointer-events-none transition"
+          className="absolute bottom-4 left-4 z-10 max-w-sm rounded-[var(--radius-lg)] bg-white border border-[var(--line)] shadow-[var(--shadow-card)] p-3.5 text-[13px] pointer-events-none transition"
           data-ui="true"
         >
           <div className="flex items-center gap-2 mb-1">

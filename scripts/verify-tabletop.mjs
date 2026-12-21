@@ -62,7 +62,7 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 850 });
   await page.goto(new URL('/?flight=matterhorn', base).href, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('link', { name: 'TERRA-OASIS', exact: true }).click();
+  await page.getByRole('link', { name: 'TERRA', exact: true }).click();
   await ready('desk01');
   assert.equal(page.url(), new URL('/', base).href);
   assert.deepEqual(errors, []);

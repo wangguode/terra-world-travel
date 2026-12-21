@@ -80,9 +80,8 @@ export default function EarthArchive() {
 
   return (
     <div className="min-h-[100dvh] bg-[var(--bg-ground)] text-[var(--ink)] overflow-x-hidden selection:bg-[var(--accent)] selection:text-[var(--ink-inverse)]">
-      {/* 1. 深空通透悬浮顶栏（零割裂，与 100dvh 地球视口一体成型） */}
       <AppleHeader
-        variant="overlay"
+        variant="solid"
         onOpenCopilot={() => {
           setCopilotQuery("");
           setCopilotOpen(true);

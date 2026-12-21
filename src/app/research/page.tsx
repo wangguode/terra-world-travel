@@ -162,11 +162,11 @@ function ResearchContent() {
       />
 
       {/* 2. Apple 极简纯净副导航 (彻底取消厚重灰横条，采用白底自然留白) */}
-      <div className="bg-[var(--bg-ground)] px-6 sm:px-8 py-3 text-[13px] text-[var(--ink-muted)] w-full sticky top-[118px] md:top-[74px] z-20 border-b border-[var(--line-soft)]">
+      <div className="bg-[var(--bg-ground)] px-6 sm:px-8 py-3 text-[13px] text-[var(--ink-muted)] w-full sticky top-[118px] md:top-[68px] z-20 border-b border-[var(--line-soft)]">
         <div className="mx-auto max-w-6xl flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <nav aria-label="Breadcrumbs" className="flex flex-wrap items-center gap-2">
             <Link href="/" className="hover:text-[var(--accent)] transition no-underline text-[var(--ink-muted)] whitespace-nowrap">
-              TERRA-OASIS
+              TERRA
             </Link>
             <span className="text-[var(--line-strong)]">/</span>
             <button
@@ -203,7 +203,7 @@ function ResearchContent() {
           {/* 顶层视图切换胶囊 (Apple 纯白悬浮药丸) */}
           <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             {!activeBlog && (
-              <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-[var(--radius-md)] bg-[var(--bg-surface)] p-1">
+              <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto scrollbar-none rounded-[var(--radius-md)] bg-[var(--bg-surface)] border border-[var(--line)] p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode("graph")}
@@ -321,7 +321,7 @@ function ResearchContent() {
                   />
 
                   {/* 图谱选中文献精炼卡片 (Apple 官方风格，点击直接全屏沉浸研读) */}
-                  <div className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition">
+                  <div className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] border border-[var(--line)] shadow-[var(--shadow-card)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition">
                     <div className="space-y-3 max-w-3xl">
                       <div className="flex flex-wrap items-center gap-2 text-[12px]">
                         <span className="rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3 py-0.5 font-semibold text-[var(--accent)]">
@@ -398,7 +398,7 @@ function ResearchContent() {
                           setActiveBlog(blog);
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
-                        className="group rounded-[var(--radius-lg)] bg-[var(--bg-surface)] overflow-hidden p-6 sm:p-8 flex flex-col justify-between space-y-6 hover:bg-[var(--bg-hover)] transition cursor-pointer"
+                        className="group rounded-[var(--radius-lg)] bg-[var(--bg-surface)] border border-[var(--line)] shadow-[var(--shadow-card)] overflow-hidden p-6 sm:p-8 flex flex-col justify-between space-y-6 hover:bg-[var(--bg-hover)] transition cursor-pointer"
                       >
                         <div className="space-y-4">
                           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-ground)]">
@@ -470,20 +470,20 @@ function ResearchContent() {
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder={lang === "en" ? "Filter by title, org, or arXiv..." : "检索论文、机构或主题..."}
-                        className="w-full rounded-[var(--radius-md)] bg-[var(--bg-surface)] px-4 py-2.5 text-[14px] text-[var(--ink)] placeholder-[var(--ink-faint)] outline-none transition"
+                        className="w-full rounded-[var(--radius-md)] bg-[var(--bg-surface)] border border-[var(--line)] px-4 py-2.5 text-[14px] text-[var(--ink)] placeholder-[var(--ink-faint)] outline-none transition"
                       />
                     </div>
                   </div>
 
                   {/* 6 大分类过滤 Pills */}
-                  <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+                  <div className="flex flex-wrap items-center gap-2 pb-2">
                     <button
                       type="button"
                       onClick={() => setSelectedCategory("all")}
                       className={`rounded-[var(--radius-md)] px-4 py-1.5 text-[13px] font-medium transition shrink-0 cursor-pointer ${
                         selectedCategory === "all"
                           ? "bg-[var(--accent)] text-[var(--ink-inverse)]"
-                          : "bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
+                          : "bg-[var(--bg-surface)] border border-[var(--line)] text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
                       }`}
                     >
                       {lang === "en" ? "All (100)" : "全部 (100)"}
@@ -498,7 +498,7 @@ function ResearchContent() {
                           className={`rounded-[var(--radius-md)] px-4 py-1.5 text-[13px] font-medium transition shrink-0 cursor-pointer ${
                             selectedCategory === cat.id
                               ? "bg-[var(--accent)] text-[var(--ink-inverse)]"
-                              : "bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
+                              : "bg-[var(--bg-surface)] border border-[var(--line)] text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
                           }`}
                         >
                           <span>{lang === "en" ? cat.name : cat.nameZh}</span>
@@ -513,7 +513,7 @@ function ResearchContent() {
                     {filteredPapers.map((paper) => (
                       <div
                         key={paper.id}
-                        className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:bg-[var(--bg-hover)] transition"
+                        className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] border border-[var(--line)] shadow-[var(--shadow-card)] p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:bg-[var(--bg-hover)] transition"
                       >
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between text-[12px] text-[var(--ink-faint)]">
@@ -569,7 +569,7 @@ function ResearchContent() {
               )}
 
               {/* 精选封面展台 (当未打开具体博客时，展示在最底部作为学术引领) */}
-              <section className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] p-8 sm:p-12 terra-reveal w-full box-border">
+              <section className="rounded-[var(--radius-lg)] bg-[var(--bg-surface)] border border-[var(--line)] shadow-[var(--shadow-card)] p-8 sm:p-12 terra-reveal w-full box-border">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-7 space-y-4">
                     <div className="inline-flex items-center gap-2 rounded-[var(--radius-md)] bg-[var(--bg-ground)] px-3.5 py-1 text-[13px] font-medium text-[var(--accent)]">

@@ -3,7 +3,7 @@ import { Language } from "./language-context";
 export const DICTIONARY = {
   en: {
     nav: {
-      brand: "TERRA-OASIS",
+      brand: "TERRA",
       brandSub: "Neural World Model",
       overview: "Overview",
       sandbox: "Sandbox",
@@ -19,9 +19,9 @@ export const DICTIONARY = {
       langSwitch: "中文",
     },
     hero: {
-      tagline: "TERRA-OASIS Neural World Model",
+      tagline: "TERRA Neural World Model",
       headline: "Physical Worlds, Born of Neural Networks.",
-      lead: "Goodbye manual 3D geometry and handcrafted shaders. TERRA-OASIS is the first action-conditioned causal diffusion world model built for modern browsers. Roam infinitely emerging physical realities at 60 FPS without high-end GPUs.",
+      lead: "Goodbye manual 3D geometry and handcrafted shaders. TERRA is the first action-conditioned causal diffusion world model built for modern browsers. Roam infinitely emerging physical realities at 60 FPS without high-end GPUs.",
       primaryCta: "Launch Interactive Sandbox",
       docsCta: "Read Technical Docs",
       copilotCta: "Ask AI Copilot",
@@ -53,7 +53,7 @@ export const DICTIONARY = {
     },
     pillars: {
       title: "Four Core Technological Pillars",
-      desc: "Moving beyond explicit 3D meshes towards implicit neural world generation, TERRA-OASIS redefines human-machine simulation.",
+      desc: "Moving beyond explicit 3D meshes towards implicit neural world generation, TERRA redefines human-machine simulation.",
       pillar1: {
         title: "Action Conditioning",
         desc: "Rather than passively generating video, keystrokes and displacement vectors are transformed into high-dimensional continuous latents, injected with 16ms latency to steer spacetime predictions.",
@@ -78,7 +78,7 @@ export const DICTIONARY = {
     },
     quickstart: {
       title: "Developer Access & Action Streaming SDK",
-      desc: "Engineered for game developers, robotics simulation, and AI researchers. Connect to TERRA-OASIS action streaming with three lines of code.",
+      desc: "Engineered for game developers, robotics simulation, and AI researchers. Connect to TERRA action streaming with three lines of code.",
       webTitle: "Instant Browser Experience",
       webDesc: "Zero setup or local GPUs required. Open in any modern WebGL browser to experience 60 FPS neural virtual roaming with standard WASD keys.",
       webBtn: "Test in Viewport Above >",
@@ -113,17 +113,17 @@ export const DICTIONARY = {
       license: "Open sourced under Apache-2.0 license · Building foundations for embodied AI and interactive simulators",
     },
     copilot: {
-      title: "TERRA-OASIS AI Copilot",
+      title: "TERRA AI Copilot",
       sub: "Instant technical answers on Action Conditioning, 14B Causal DiT, zero-polygon physics, and SDK integration.",
       placeholder: "Ask about world models, action latents, or Python SDK...",
       send: "Send",
       thinking: "AI is reasoning with World Model knowledge base...",
-      initialMsg: "Hello! I am the TERRA-OASIS official world model technical assistant. Ask me anything about action conditioning, Causal DiT architecture, zero-polygon physics, or Python SDK integration!",
+      initialMsg: "Hello! I am the TERRA official world model technical assistant. Ask me anything about action conditioning, Causal DiT architecture, zero-polygon physics, or Python SDK integration!",
     },
   },
   zh: {
     nav: {
-      brand: "TERRA-OASIS",
+      brand: "TERRA",
       brandSub: "神经世界模型",
       overview: "概览",
       sandbox: "沙盒视窗",
@@ -139,7 +139,7 @@ export const DICTIONARY = {
       langSwitch: "EN",
     },
     hero: {
-      tagline: "TERRA-OASIS 世界模型",
+      tagline: "TERRA 世界模型",
       headline: "物理世界，由神经网络端到端实时生成。",
       lead: "告别传统 3D 几何建模与手工着色器。首个面向现代 Web 浏览器的动作驱动因果扩散世界模型，无需高端显卡，轻按 WASD 即刻漫游无限涌现的时空。",
       primaryCta: "进入交互沙盒",
@@ -173,14 +173,14 @@ export const DICTIONARY = {
     },
     pillars: {
       title: "突破传统图形学极限的四大技术支柱",
-      desc: "从显式手工 3D 建模迈向隐式神经世界生成，TERRA-OASIS 重新定义了人机虚拟环境的交互范式。",
+      desc: "从显式手工 3D 建模迈向隐式神经世界生成，TERRA 重新定义了人机虚拟环境的交互范式。",
       pillar1: {
         title: "动作条件因果注入 (Action Conditioning)",
         desc: "不再是被动生成一段固定视频。模型将用户的按键输入与物理位移矢量作为条件潜变量，毫秒级注入扩散主干，以自回归方式逐帧推演出符合操作意图的时空走向。",
       },
       pillar2: {
         title: "无限长程时空连续性 (Causal DiT Horizon)",
-        desc: "传统自回归视频生成在数秒后容易发生时空漂移与画面坍缩。TERRA-OASIS 采用双智能体时空记忆调度与因果滑动注意力，保证无论漫游多久，物理结构与场景几何永不崩坏。",
+        desc: "传统自回归视频生成在数秒后容易发生时空漂移与画面坍缩。TERRA 采用双智能体时空记忆调度与因果滑动注意力，保证无论漫游多久，物理结构与场景几何永不崩坏。",
       },
       pillar3: {
         title: "自主涌现的内化直觉物理 (Learned Physics)",
@@ -198,7 +198,7 @@ export const DICTIONARY = {
     },
     quickstart: {
       title: "开发者接入与动作流 SDK",
-      desc: "面向游戏引擎、机器人控制与研究人员。三行代码即可连接 TERRA-OASIS 动作流服务，注入连续按键与位姿张量。",
+      desc: "面向游戏引擎、机器人控制与研究人员。三行代码即可连接 TERRA 动作流服务，注入连续按键与位姿张量。",
       webTitle: "客户端免配即玩",
       webDesc: "完全无需安装环境与独立显卡。任何支持 WebGL 的现代浏览器打开即可通过键盘 WASD 实时漫游 60 FPS 神经虚拟沙盒。",
       webBtn: "立即在视窗中体验 >",
@@ -214,7 +214,7 @@ export const DICTIONARY = {
       bibtexCopied: "已复制学术引用 BibTeX",
     },
     faq: {
-      title: "关于 TERRA-OASIS 的常见问题",
+      title: "关于 TERRA 的常见问题",
       desc: "深入了解世界模型技术原理、浏览器运行机制与未来发展路线。",
     },
     mobile: {
@@ -233,12 +233,12 @@ export const DICTIONARY = {
       license: "基于 Apache-2.0 协议开源 · 面向下一代具身智能与交互世界基座",
     },
     copilot: {
-      title: "TERRA-OASIS 智能问答助手",
+      title: "TERRA 智能问答助手",
       sub: "针对动作条件注入、14B 因果扩散主干、零多边形网格物理模拟提供专业即时解答。",
       placeholder: "询问世界模型机制、动作潜变量注入或 Python SDK 接入...",
       send: "发送",
       thinking: "AI 正在基于世界模型因果知识库推理中...",
-      initialMsg: "你好！我是 TERRA-OASIS 官方世界模型智能助手。你可以问我关于动作条件因果注入（Action-Conditioning）、14B Causal DiT 架构、零多边形物理判定以及 Python SDK 接入的任何问题！",
+      initialMsg: "你好！我是 TERRA 官方世界模型智能助手。你可以问我关于动作条件因果注入（Action-Conditioning）、14B Causal DiT 架构、零多边形物理判定以及 Python SDK 接入的任何问题！",
     },
   },
 };

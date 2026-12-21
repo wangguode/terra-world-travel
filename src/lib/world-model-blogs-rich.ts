@@ -399,13 +399,13 @@ export function getPaperBlog(paper: WorldModelPaper): PaperBlogArticle {
         },
       },
       {
-        titleEn: "3. Direct Integration with TERRA-OASIS Backbone",
-        titleZh: "3. 对 TERRA-OASIS 开源体系的技术启示与工程赋能",
+        titleEn: "3. Direct Integration with TERRA Backbone",
+        titleZh: "3. 对 TERRA 开源体系的技术启示与工程赋能",
         contentEn: [
           "This methodology provides direct mathematical grounding for our 14B Causal DiT backbone and WebGPU edge client decoding.",
         ],
         contentZh: [
-          "本论文所验证的连续动作流形与因果注意力机制，直接指导了 TERRA-OASIS 开源体系中 140 亿参数 Causal DiT 骨干网络的设计，并为现代 WebGPU 客户端提供了轻量化边缘端实时着色推流的坚实理论支撑。",
+          "本论文所验证的连续动作流形与因果注意力机制，直接指导了 TERRA 开源体系中 140 亿参数 Causal DiT 骨干网络的设计，并为现代 WebGPU 客户端提供了轻量化边缘端实时着色推流的坚实理论支撑。",
         ],
       },
     ],

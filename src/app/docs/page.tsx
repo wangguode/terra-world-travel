@@ -92,8 +92,8 @@ function DocsContent() {
   const handleAskAiAboutTopic = () => {
     setCopilotQuery(
       lang === "en"
-        ? `Explain the implementation details, signatures, and parameter specifications for "${currentDoc.title}" in TERRA-OASIS`
-        : `请系统解析 TERRA-OASIS 开发文档【${currentDoc.title}】的架构设计、接口签名规范与实际调用代码`
+        ? `Explain the implementation details, signatures, and parameter specifications for "${currentDoc.title}" in TERRA`
+        : `请系统解析 TERRA 开发文档【${currentDoc.title}】的架构设计、接口签名规范与实际调用代码`
     );
     setCopilotOpen(true);
   };
@@ -124,11 +124,11 @@ function DocsContent() {
       </div>
 
       {/* 2. Apple Developer 级纯净极简面包屑栏 */}
-      <div className="bg-[var(--bg-ground)] px-6 sm:px-8 py-3.5 text-[13px] text-[var(--ink-muted)] w-full sticky top-[118px] md:top-[74px] z-20 border-b border-[var(--line-soft)]">
+      <div className="bg-[var(--bg-ground)] px-6 sm:px-8 py-3.5 text-[13px] text-[var(--ink-muted)] w-full sticky top-[118px] md:top-[68px] z-20 border-b border-[var(--line-soft)]">
         <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-3">
           <nav aria-label="Breadcrumbs" className="flex flex-wrap items-center gap-2">
             <Link href="/" className="hover:text-[var(--accent)] transition no-underline text-[var(--ink-muted)]">
-              TERRA-OASIS
+              TERRA
             </Link>
             <span className="text-[var(--line-strong)]">/</span>
             <Link href="/docs" className="hover:text-[var(--accent)] transition no-underline text-[var(--ink-muted)]">
@@ -275,8 +275,8 @@ function DocsContent() {
                 </div>
                 <p className="text-[14px] text-[var(--ink)] leading-relaxed">
                   {lang === "en"
-                    ? "TERRA-OASIS eliminates rigid polygonal meshes and static vertex buffers. The entire physical world, collision surfaces, and daylight illumination are synthesized autoregressively from continuous action conditioning vectors."
-                    : "TERRA-OASIS 彻底摒弃传统游戏引擎中繁复的多边形网格资产绑定，所有刚体物理碰撞与天光太阳高度角演变均由自回归扩散 Transformer 直接基于连续动作向量生成。"}
+                    ? "TERRA eliminates rigid polygonal meshes and static vertex buffers. The entire physical world, collision surfaces, and daylight illumination are synthesized autoregressively from continuous action conditioning vectors."
+                    : "TERRA 彻底摒弃传统游戏引擎中繁复的多边形网格资产绑定，所有刚体物理碰撞与天光太阳高度角演变均由自回归扩散 Transformer 直接基于连续动作向量生成。"}
                 </p>
               </section>
 
@@ -333,18 +333,18 @@ function DocsContent() {
                   </p>
                 </div>
 
-                <div className="rounded-[var(--radius-lg)] bg-[var(--bg-elevated)] overflow-hidden text-[#f5f5f7]">
+                <div className="rounded-[var(--radius-lg)] bg-[#f1f5f9] overflow-hidden text-[var(--ink)] border border-[var(--line)]">
                   {/* 控制台顶部标签栏：带 Mac 窗口三色圆点 */}
-                  <div className="p-4 bg-[var(--bg-hover)] flex flex-wrap items-center justify-between gap-3">
+                  <div className="p-4 bg-white border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="flex items-center gap-1.5">
-                        <span className="h-3 w-3 rounded-[var(--radius-md)] bg-[#ff5f56]" />
-                        <span className="h-3 w-3 rounded-[var(--radius-md)] bg-[#ffbd2e]" />
-                        <span className="h-3 w-3 rounded-[var(--radius-md)] bg-[#27c93f]" />
+                        <span className="h-3 w-3 rounded-full bg-[#ff5f56]" />
+                        <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
+                        <span className="h-3 w-3 rounded-full bg-[#27c93f]" />
                       </div>
 
                       {/* 语言选项切换卡 */}
-                      <div className="inline-flex items-center gap-1 rounded-[var(--radius-md)] bg-[var(--bg-ground)]/10 p-0.5">
+                      <div className="inline-flex items-center gap-1 rounded-[var(--radius-md)] bg-[var(--bg-inset)] p-0.5">
                         {(["python", "typescript", "bash"] as const).map((tab) => {
                           const isTabActive = activeCodeTab === tab;
                           return (
@@ -354,8 +354,8 @@ function DocsContent() {
                               onClick={() => setActiveCodeTab(tab)}
                               className={`rounded-[var(--radius-md)] px-3 py-0.5 text-[12px] font-medium transition cursor-pointer ${
                                 isTabActive
-                                  ? "bg-[var(--bg-ground)] text-[var(--ink)] font-semibold"
-                                  : "text-[var(--ink)]/70 hover:text-[var(--ink)]"
+                                  ? "bg-white text-[var(--ink)] font-semibold shadow-sm"
+                                  : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
                               }`}
                             >
                               {tab === "python"
@@ -372,7 +372,7 @@ function DocsContent() {
                     <button
                       type="button"
                       onClick={handleCopySnippet}
-                      className="rounded-[var(--radius-md)] bg-[var(--bg-ground)]/10 px-3.5 py-1 text-[12px] font-medium text-[var(--ink)] hover:bg-[var(--bg-ground)]/20 transition cursor-pointer"
+                      className="rounded-[var(--radius-md)] bg-[var(--bg-inset)] px-3.5 py-1 text-[12px] font-medium text-[var(--ink)] hover:bg-[var(--bg-hover)] transition cursor-pointer"
                     >
                       {copiedCode
                         ? (lang === "en" ? "Copied!" : "已复制!")

@@ -38,7 +38,7 @@ export const OFFICIAL_DOCS: DocSection[] = [
     category: "Guides",
     title: "Quick Start & Environment Setup",
     badge: "Foundation",
-    framework: "TERRA-OASIS SDK 2.0",
+    framework: "TERRA SDK 2.0",
     platforms: ["Python 3.10+", "Node.js 18+", "WebGPU / WebGL 2.0"],
     declaration: `class TerraWorldSimulator(world_dim="voxel", resolution=(720, 1280), fps=60):
     """Initializes end-to-end neural world simulator client instance."""
@@ -46,7 +46,7 @@ export const OFFICIAL_DOCS: DocSection[] = [
     summaryEn:
       "A complete guide to configuring, connecting, and running the action-conditioned neural world model on local workstations, enterprise GPU clusters, or directly in modern WebGPU-enabled browsers.",
     summaryZh:
-      "了解 TERRA-OASIS 的核心运行逻辑，从环境依赖安装、模型权重加载到在本地工作站、GPU 集群或现代 WebGPU 浏览器中运行并交互漫游自回归神经世界模型。",
+      "了解 TERRA 的核心运行逻辑，从环境依赖安装、模型权重加载到在本地工作站、GPU 集群或现代 WebGPU 浏览器中运行并交互漫游自回归神经世界模型。",
     parameters: [
       {
         name: "world_dim",
@@ -126,7 +126,7 @@ client.sendAction({ move: [0, 0, 1], perturbation: false });`,
     ],
     contentMarkdown: `## Quick Start Guide
 
-TERRA-OASIS is designed as an open-source, modular foundation for action-conditioned neural simulation. Unlike classical rendering pipelines that rasterize 3D meshes, TERRA-OASIS synthesizes the next frame autoregressively based on historical latent tokens and user action vectors.
+TERRA is designed as an open-source, modular foundation for action-conditioned neural simulation. Unlike classical rendering pipelines that rasterize 3D meshes, TERRA synthesizes the next frame autoregressively based on historical latent tokens and user action vectors.
 
 ### Prerequisites
 - Modern browser with WebGL 2.0 or WebGPU support (Chrome 113+, Safari 17+, Firefox 115+)
@@ -307,9 +307,9 @@ The backbone eliminates the infamous 10-second structural collapse through two k
     float sh_coefficients[48]; // Spherical Harmonics degree 3
 };`,
     summaryEn:
-      "How TERRA-OASIS bridges continuous neural latent diffusion with 3D Gaussian Splatting explicit radiance fields to guarantee millimeter-level physical collision geometry.",
+      "How TERRA bridges continuous neural latent diffusion with 3D Gaussian Splatting explicit radiance fields to guarantee millimeter-level physical collision geometry.",
     summaryZh:
-      "详解 TERRA-OASIS 如何将连续神经潜空间自回归扩散与 3D 高斯点云（3DGS）辐射场深度结合，保障毫米级刚体阻挡与真实光影物理渲染。",
+      "详解 TERRA 如何将连续神经潜空间自回归扩散与 3D 高斯点云（3DGS）辐射场深度结合，保障毫米级刚体阻挡与真实光影物理渲染。",
     parameters: [
       {
         name: "sh_coefficients",
@@ -339,7 +339,7 @@ rendered_image = fuser.render(
     ],
     contentMarkdown: `## Hybrid Neural-Geometric Pipeline
 
-By projecting the DiT latent tokens into local Gaussian parameters, TERRA-OASIS maintains exact geometric consistency across arbitrary camera paths while preserving the generative freedom of diffusion.`,
+By projecting the DiT latent tokens into local Gaussian parameters, TERRA maintains exact geometric consistency across arbitrary camera paths while preserving the generative freedom of diffusion.`,
   },
   {
     id: "webgpu-edge-runtime",
@@ -428,7 +428,7 @@ print(f"Sim-to-Real Kinematic Drift: {results.kinematic_drift_error_cm:.2f} cm")
     ],
     contentMarkdown: `## Validating Physical Fidelity
 
-Unlike traditional synthetic simulators, TERRA-OASIS conditions directly on motor actuator torques and continuous foot-contact forces, achieving 94.2% real-world transfer without domain randomization.`,
+Unlike traditional synthetic simulators, TERRA conditions directly on motor actuator torques and continuous foot-contact forces, achieving 94.2% real-world transfer without domain randomization.`,
   },
   {
     id: "cluster-deploy",
@@ -442,7 +442,7 @@ Unlike traditional synthetic simulators, TERRA-OASIS conditions directly on moto
   --set modelSize=14B \\
   --set enableWebRTC=true`,
     summaryEn:
-      "Production deployment guide for hosting low-latency TERRA-OASIS world model clusters supporting 1000+ concurrent interactive streams.",
+      "Production deployment guide for hosting low-latency TERRA world model clusters supporting 1000+ concurrent interactive streams.",
     summaryZh:
       "企业级生产化部署指南，用于在 8×H100 GPU 集群上搭建支持 1000+ 并发交互会话的高吞吐低延迟神经世界模型流媒体网关。",
     parameters: [

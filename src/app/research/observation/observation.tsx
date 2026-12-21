@@ -37,27 +37,27 @@ export default function Observation() {
       <div className={s.plot}>
         <div className={s.meta}><strong>{t('Paired replay', '成对回放')}</strong><span>{t('Synthetic graph', '合成路网')} · {t('Seed', '种子')} {e.seed} / {e.query_index}</span></div>
         <svg viewBox="0 0 816 235" role="img" aria-label={t('Node numbers along two paths. These are not distances.', '两条路径沿途的节点编号，不代表距离。')}>
-          {steps.map(i => <path key={i} d={`M${x(i)} 38v165`} stroke="#343b3b" strokeDasharray="2 5"/>)}
-          <rect x={x(step)-19} y="33" width="38" height="170" rx="18" fill="#273321"/>
-          <path d={`M24 118H${x(fork-1)}`} stroke="#c4cbca" strokeWidth="3"/>
+          {steps.map(i => <path key={i} d={`M${x(i)} 38v165`} stroke="rgba(15,23,42,0.12)" strokeDasharray="2 5"/>)}
+          <rect x={x(step)-19} y="33" width="38" height="170" rx="18" fill="#eff6ff"/>
+          <path d={`M24 118H${x(fork-1)}`} stroke="#475569" strokeWidth="3"/>
           {lanes.map((key, j) => {
             const y = j ? 171 : 65;
-            const color = j ? '#ba9cff' : '#bef976';
+            const color = j ? '#7c3aed' : '#2563eb';
             return <g key={key} fill={color}>
               <text x="791" y={j ? 215 : 27} textAnchor="end" fontSize="17" fontWeight="600">{labels[key]}</text>
               <path d={`M${x(fork-1)+16} 118c10 0 10 ${y-118} 32 ${y-118}H792`} stroke={color} strokeDasharray={choice ? undefined : '5 6'} strokeWidth="3" fill="none"/>
               {steps.filter(i => i >= fork || !j).map(i => {
                 const cy = i < fork ? 118 : y;
-                const ink = i < fork ? '#c4cbca' : color;
+                const ink = i < fork ? '#475569' : color;
                 const visible = i < fork || choice;
                 return <g key={i}>
-                  <circle cx={x(i)} cy={cy} r="16" strokeOpacity={i > step && visible ? 0.5 : 1} stroke={ink} strokeWidth="1.7" fill={i === step ? ink : '#141819'}/>
-                  <text x={x(i)} y={cy+5.5} fontSize="16" textAnchor="middle" fontWeight="600" fill={i === step ? '#151e10' : ink}>{visible ? (i ? e[key].truth[i-1] : e.start) : '?'}</text>
+                  <circle cx={x(i)} cy={cy} r="16" strokeOpacity={i > step && visible ? 0.5 : 1} stroke={ink} strokeWidth="1.7" fill={i === step ? ink : '#ffffff'}/>
+                  <text x={x(i)} y={cy+5.5} fontSize="16" textAnchor="middle" fontWeight="600" fill={i === step ? '#ffffff' : ink}>{visible ? (i ? e[key].truth[i-1] : e.start) : '?'}</text>
                 </g>;
               })}
             </g>;
           })}
-          <text x="24" y="215" fontSize="16" fill="#a1aaa8">{t('Shared path', '共同路径')} · 0–{fork-1}</text>
+          <text x="24" y="215" fontSize="16" fill="#64748b">{t('Shared path', '共同路径')} · 0–{fork-1}</text>
         </svg>
         <div className={s.scrub}><span>{t('Step', '步数')} {step} / {data.horizon}</span>
           <input type="range" min="0" max={data.horizon} value={step} disabled={!choice} aria-label={t('Replay step', '回放步数')} onChange={ev => seek(+ev.target.value)}/>

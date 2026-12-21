@@ -166,13 +166,13 @@ export function PaperBlogViewer({
 
               {/* Mac 风格终端控制台代码块 */}
               {sec.codeBlock && (
-                <div className="rounded-[var(--radius-lg)] bg-[var(--bg-elevated)] overflow-hidden text-[#f5f5f7]">
-                  <div className="p-4 bg-[var(--bg-hover)] flex items-center justify-between">
+                <div className="rounded-[var(--radius-lg)] bg-[#f1f5f9] overflow-hidden text-[var(--ink)] border border-[var(--line)]">
+                  <div className="p-4 bg-white border-b border-[var(--line)] flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
                       <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
                       <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
-                      <span className="ml-2 text-[12px] text-[var(--ink)]/70 font-medium uppercase tracking-wider">
+                      <span className="ml-2 text-[12px] text-[var(--ink-muted)] font-medium uppercase tracking-wider">
                         {sec.codeBlock.language}
                       </span>
                     </div>
@@ -180,7 +180,7 @@ export function PaperBlogViewer({
                     <button
                       type="button"
                       onClick={() => handleCopyCode(sec.codeBlock!.code, sIdx)}
-                      className="rounded-[var(--radius-md)] bg-[var(--bg-ground)]/10 px-3 py-1 text-[12px] font-medium text-[var(--ink)] hover:bg-[var(--bg-ground)]/20 transition cursor-pointer"
+                      className="rounded-[var(--radius-md)] bg-[var(--bg-inset)] px-3 py-1 text-[12px] font-medium text-[var(--ink)] hover:bg-[var(--bg-hover)] transition cursor-pointer"
                     >
                       {copiedCodeIdx === sIdx
                         ? (lang === "en" ? "Copied!" : "已复制代码!")
@@ -243,7 +243,7 @@ export function PaperBlogViewer({
                   : "Copy BibTeX"}
               </button>
             </div>
-            <div className="rounded-[var(--radius-lg)] bg-[var(--bg-elevated)] p-5 text-[12px] text-[#f5f5f7] leading-relaxed overflow-x-auto whitespace-pre">
+            <div className="rounded-[var(--radius-lg)] bg-[#f1f5f9] border border-[var(--line)] p-5 text-[12px] text-[var(--ink)] leading-relaxed overflow-x-auto whitespace-pre">
               <code>{article.bibtex}</code>
             </div>
           </section>
