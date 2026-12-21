@@ -173,8 +173,8 @@ export function PaperReaderDrawer({
               </p>
               <p>
                 {lang === "en"
-                  ? `In relation to TERRA-OASIS, the methodologies explored in this paper directly inform our 14B Causal DiT backbone, spatial memory caching, and low-latency WebGPU edge shader decoders.`
-                  : `在与 TERRA-OASIS 开源体系的协同上，该研究所验证的自回归因果注意机制与时空潜流形表征，为我们的 140 亿参数 Causal DiT 骨干网络、时空滑动记忆缓存以及 WebGPU 边缘端推流提供了关键的技术支撑。`}
+                  ? `In relation to TERRA, the methodologies explored in this paper directly inform our 14B Causal DiT backbone, spatial memory caching, and low-latency WebGPU edge shader decoders.`
+                  : `在与 TERRA 开源体系的协同上，该研究所验证的自回归因果注意机制与时空潜流形表征，为我们的 140 亿参数 Causal DiT 骨干网络、时空滑动记忆缓存以及 WebGPU 边缘端推流提供了关键的技术支撑。`}
               </p>
             </div>
           </div>
@@ -196,7 +196,7 @@ export function PaperReaderDrawer({
               </button>
             </div>
 
-            <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-[var(--bg-elevated)] p-4 text-[12px] text-[#f5f5f7] leading-relaxed">
+            <div className="overflow-x-auto rounded-[var(--radius-lg)] bg-[#f1f5f9] border border-[var(--line)] p-4 text-[12px] text-[var(--ink)] leading-relaxed">
               <pre className="m-0 whitespace-pre">
                 <code>{paper.bibtex}</code>
               </pre>
@@ -208,8 +208,8 @@ export function PaperReaderDrawer({
         <div className="p-5 bg-[var(--bg-surface)] flex flex-wrap items-center justify-between gap-3 text-[13px]">
           <div className="text-[var(--ink-faint)]">
             {lang === "en"
-              ? "Integrated into TERRA-OASIS World Knowledge Base"
-              : "已收录入 TERRA-OASIS 世界模型学术知识库"}
+              ? "Integrated into TERRA World Knowledge Base"
+              : "已收录入 TERRA 世界模型学术知识库"}
           </div>
           <button
             type="button"

@@ -103,25 +103,25 @@ export default function Rollouts() {
                 height="16"
                 patternUnits="userSpaceOnUse"
               >
-                <circle cx="8" cy="8" r="1" fill="#3d4744" />
+                <circle cx="8" cy="8" r="1" fill="rgba(15,23,42,0.12)" />
               </pattern>
             </defs>
             <rect width="320" height="148" fill="url(#grid)" />
-            <g stroke="#6d7a62" strokeWidth="3" strokeDasharray="5 7">
+            <g stroke="#94a3b8" strokeWidth="3" strokeDasharray="5 7">
               <path d="M104 88H155Q168 88 181 101L192 112Q200 120 215 120H280" />
             </g>
             <path
-              stroke="#bef976"
+              stroke="#2563eb"
               strokeWidth="5"
               d="M24 120L48 96Q56 88 68 88H116Q132 88 142 78L186 34Q196 24 211 24H280"
             />
-            <g stroke="#bef976" fill="#141819" strokeWidth="4">
+            <g stroke="#2563eb" fill="#ffffff" strokeWidth="4">
               <circle cx="24" cy="120" r="7" />
               <circle cx="104" cy="88" r="7" />
               <circle cx="280" cy="24" r="8" />
-              <circle cx="280" cy="120" r="6" stroke="#6d7a62" />
+              <circle cx="280" cy="120" r="6" stroke="#94a3b8" />
             </g>
-            <circle cx="280" cy="24" r="19" fill="#bef976" opacity=".16" />
+            <circle cx="280" cy="24" r="19" fill="#2563eb" opacity=".16" />
           </svg>
         </header>
         <section className={s.panel}>

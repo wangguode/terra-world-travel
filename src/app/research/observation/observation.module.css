@@ -16,7 +16,7 @@
 .page h1 { font-weight: 650; font-size: clamp(36px, 4.4vw, 64px); margin-top: 12px; letter-spacing: -.043em; text-wrap: balance; }
 .page p { color: var(--muted); line-height: 1.65; margin-top: 12px; }
 .page header p { font-size: 18px; max-width: 800px; text-wrap: pretty; }
-.lab { background: var(--bg-surface); border: 1px solid var(--rule); box-shadow: none; border-radius: 22px; display: grid; grid-template-columns: minmax(0,1fr) 320px; overflow: hidden; }
+.lab { background: var(--bg-surface); border: 1px solid var(--rule); box-shadow: var(--shadow-card); border-radius: 16px; display: grid; grid-template-columns: minmax(0,1fr) 320px; overflow: hidden; }
 .plot, .lab aside { padding: 26px; }
 .plot { background: var(--bg-surface); display: flex; flex-direction: column; justify-content: space-between; }
 .meta, .readout { justify-content: space-between; flex-wrap: wrap; }

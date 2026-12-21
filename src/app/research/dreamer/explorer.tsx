@@ -131,7 +131,7 @@ export default function Explorer() {
                 >
                   <CartesianGrid
                     vertical={false}
-                    stroke="#343b3b"
+                    stroke="rgba(15, 23, 42, 0.07)"
                     strokeDasharray="3 4"
                   />
                   <XAxis
@@ -141,7 +141,7 @@ export default function Explorer() {
                     axisLine={false}
                     tickLine={false}
                     tickMargin={9}
-                    tick={{ fill: "#a1aaa8" }}
+                    tick={{ fill: "#64748b" }}
                   />
                   <YAxis
                     width={53}
@@ -149,16 +149,16 @@ export default function Explorer() {
                     axisLine={false}
                     tickLine={false}
                     tickMargin={8}
-                    tick={{ fill: "#a1aaa8" }}
+                    tick={{ fill: "#64748b" }}
                   />
                   <Tooltip
                     formatter={(v) => format(Number(v))}
                     labelFormatter={(x) => `${Number(x) - 20}k – ${x}k`}
-                    contentStyle={{ borderRadius: 12, background: "#141819", border: "1px solid #303536", color: "#f2f5f3" }}
+                    contentStyle={{ borderRadius: 12, background: "#ffffff", border: "1px solid rgba(15, 23, 42, 0.08)", color: "#0f172a", boxShadow: "0 8px 24px -4px rgba(15,23,42,0.08)" }}
                   />
                   <ReferenceLine
                     x={at.end}
-                    stroke="#8b9694"
+                    stroke="#94a3b8"
                     strokeDasharray="4 4"
                   />
                   {keys.map((k, i) => (
@@ -166,7 +166,7 @@ export default function Explorer() {
                       key={k}
                       dataKey={k}
                       name={names[k]}
-                      stroke={i ? "#e0a15a" : "#bef976"}
+                      stroke={i ? "#7c3aed" : "#2563eb"}
                       strokeWidth={3}
                       strokeDasharray={i ? "7 4" : undefined}
                       dot={false}

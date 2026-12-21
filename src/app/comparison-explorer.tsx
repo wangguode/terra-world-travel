@@ -225,10 +225,10 @@ export function ComparisonExplorer({
             ))}
           </div>
           <svg viewBox="0 0 420 240" role="img" aria-label={t("XY gripper path for the selected window", "当前窗口夹爪 XY 路径")}>
-            <rect x="0" y="0" width="420" height="240" rx="12" fill="#0a0e0e" />
-            {showHold && <circle cx={holdPoint[0]} cy={holdPoint[1]} r="7" fill="#ba9cff" />}
-            {showTracking && <polyline points={project(tracking, bounds)} fill="none" stroke="#bef976" strokeWidth="2.4" />}
-            {showTruth && <polyline points={project(truth, bounds)} fill="none" stroke="#f2f5f3" strokeWidth="2.2" />}
+            <rect x="0" y="0" width="420" height="240" rx="12" fill="#f8fafc" />
+            {showHold && <circle cx={holdPoint[0]} cy={holdPoint[1]} r="7" fill="#7c3aed" />}
+            {showTracking && <polyline points={project(tracking, bounds)} fill="none" stroke="#2563eb" strokeWidth="2.4" />}
+            {showTruth && <polyline points={project(truth, bounds)} fill="none" stroke="#0f172a" strokeWidth="2.2" />}
           </svg>
           <ul className={s.legend}>
             <li><i className={s.truth} />{t("Ground truth", "实测轨迹")}</li>

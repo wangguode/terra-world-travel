@@ -24,8 +24,8 @@ export function CopilotDrawer({ isOpen, onClose, initialQuery }: CopilotDrawerPr
 
   const initialGreeting =
     lang === "en"
-      ? "Hello! I am the TERRA-OASIS World Model AI Assistant. I have indexed all 100 milestone world model research papers (2024–2026) and official SDK developer specifications. Ask me about Oasis, GameNGen, Genie 2, Cosmos, Sora, GAIA-1, or local Python SDK integration!"
-      : "您好！我是 TERRA-OASIS 世界模型学术与技术助手。我已接入 2024–2026 年业界 100 篇前沿世界模型文献知识库与官方开发者规范。您可以向我询问 Oasis、GameNGen、Genie 2、Cosmos、Sora、GAIA-1 等学术突破，或咨询本地 SDK 与动作注入开发协议！";
+      ? "Hello! I am the TERRA World Model AI Assistant. I have indexed all 100 milestone world model research papers (2024–2026) and official SDK developer specifications. Ask me about Oasis, GameNGen, Genie 2, Cosmos, Sora, GAIA-1, or local Python SDK integration!"
+      : "您好！我是 TERRA 世界模型学术与技术助手。我已接入 2024–2026 年业界 100 篇前沿世界模型文献知识库与官方开发者规范。您可以向我询问 Oasis、GameNGen、Genie 2、Cosmos、Sora、GAIA-1 等学术突破，或咨询本地 SDK 与动作注入开发协议！";
 
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
     {
@@ -101,7 +101,7 @@ export function CopilotDrawer({ isOpen, onClose, initialQuery }: CopilotDrawerPr
           if (lang === "en") {
             responseText = `The 14B Causal DiT world model relies on action-conditioned autoregressive spatio-temporal diffusion. By coupling continuous kinematics with sliding temporal attention windows and dual-agent anchors, the model maintains high-fidelity physics and eliminates structural collapse over infinite horizons.`;
           } else {
-            responseText = `TERRA-OASIS 14B 因果扩散世界模型基于动作条件自回归推演范式。通过将连续 6-DoF 运动学向量输入投影至潜流形空间，结合时序滑动注意力窗口与全局记忆锚点，能够彻底消除累积误差，在普通浏览器中即时实现 60 FPS 无坍塌连续交互漫游。`;
+            responseText = `TERRA 14B 因果扩散世界模型基于动作条件自回归推演范式。通过将连续 6-DoF 运动学向量输入投影至潜流形空间，结合时序滑动注意力窗口与全局记忆锚点，能够彻底消除累积误差，在普通浏览器中即时实现 60 FPS 无坍塌连续交互漫游。`;
           }
         }
 

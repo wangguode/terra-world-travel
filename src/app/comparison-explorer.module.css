@@ -1,5 +1,6 @@
 .section {
   padding: 64px 0 12px;
+  scroll-margin-top: 88px;
 }
 .kicker {
   display: flex;
@@ -75,6 +76,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
 }
 .matrix {
   width: 100%;
@@ -130,6 +132,7 @@
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   padding: 16px;
+  box-shadow: var(--shadow-card);
 }
 .series { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .plotCard svg { width: 100%; height: auto; display: block; }
@@ -151,7 +154,7 @@
   border-radius: 3px;
   vertical-align: middle;
 }
-.truth { background: #f2f5f3; }
+.truth { background: #0f172a; }
 .track { background: var(--accent); }
 .hold { background: var(--hold); }
 .windowMeta { margin: 8px 0 14px; }

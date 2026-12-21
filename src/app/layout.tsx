@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "TERRA-OASIS",
+    title: "TERRA",
   },
 };
 
@@ -53,7 +53,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0c0f10",
+  themeColor: "#f8fafc",
 };
 
 export default function RootLayout({
