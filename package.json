@@ -1,8 +1,8 @@
 {
-  "name": "terra-oasis",
+  "name": "terra-world-travel",
   "version": "2.0.0",
   "private": false,
-  "description": "TERRA-OASIS · Earth and world model research explorer",
+  "description": "TERRA · World Models and Spatial Intelligence research showcase",
   "author": "wangguode",
   "license": "MIT",
   "scripts": {

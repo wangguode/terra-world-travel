@@ -20,6 +20,7 @@ import {
 import { useLanguage } from "@/lib/language-context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ArchiveBanner, ArchiveReturn } from "@/components/archive-chrome";
 import scores from "../../../../public/experiments/dreamer/atari.json";
 import s from "./explorer.module.css";
 
@@ -74,6 +75,7 @@ export default function Explorer() {
   return (
     <>
     <SiteHeader />
+    <ArchiveBanner />
     <main className={s.page} lang={lang}>
       <div className={s.wrap}>
         <header>
@@ -297,6 +299,7 @@ export default function Explorer() {
             </Link>
           </div>
         </footer>
+        <ArchiveReturn current="dreamer" />
         <SiteFooter />
       </div>
     </main>

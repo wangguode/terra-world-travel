@@ -1,12 +1,12 @@
-# TERRA · Tabletop robot motion prediction
+# TERRA · World Models & Spatial Intelligence
 
-**Replay recorded robot tasks and score two fixed motion-prediction rules in your browser.** No VLA model runs; the scoring code and the source data checks are in this repo.
+**TERRA is a World Models and Spatial Intelligence research showcase.** The current verifiable experiment is 089 gripper motion prediction: replay recorded robot tasks and score two fixed motion-prediction rules in your browser. No VLA model runs; the scoring code and the source data checks are in this repo.
 
 [![Live](https://img.shields.io/badge/live-terra.statementflow.win-2563eb?style=flat-square)](https://terra.statementflow.win/)
 ![Next.js](https://img.shields.io/badge/Next.js-black?style=flat-square&logo=nextdotjs)
 ![License MIT](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)
 
-[**Open evaluation**](https://terra.statementflow.win/) · [Comparison](https://terra.statementflow.win/#compare) · [Method](https://terra.statementflow.win/#method) · [For teams](https://terra.statementflow.win/#teams) · [Reproducibility](https://terra.statementflow.win/docs/reproducibility) · [Verify 089](#verify-089) · [Run locally](#run-locally) · [Author profile](https://github.com/wangguode)
+[**Open evaluation**](https://terra.statementflow.win/) · [Comparison](https://terra.statementflow.win/#compare) · [Method](https://terra.statementflow.win/#method) · [For teams](https://terra.statementflow.win/#teams) · [Docs](https://terra.statementflow.win/docs) · [Reproducibility](https://terra.statementflow.win/docs/reproducibility) · [Archive](https://terra.statementflow.win/research) · [Verify 089](#verify-089) · [Run locally](#run-locally) · [Author profile](https://github.com/wangguode)
 
 [![TERRA · recorded block sorting and half-second predictions](./docs/terra-089.jpg)](https://terra.statementflow.win/)
 
@@ -40,7 +40,9 @@ The [reproducibility notes](https://terra.statementflow.win/docs/reproducibility
 
 ## Archive · Earth and world models
 
-[Fly over the Matterhorn](https://terra.statementflow.win/?flight=matterhorn) · [Compare DreamerV3 and PPO](https://terra.statementflow.win/research/dreamer) · [Test spatial memory](https://terra.statementflow.win/research/rollouts) · [Replay 088](https://terra.statementflow.win/research/observation) · [Reading list](https://terra.statementflow.win/research)
+[Archive index](https://terra.statementflow.win/research) · [Fly over the Matterhorn](https://terra.statementflow.win/earth?flight=matterhorn) · [Compare DreamerV3 and PPO](https://terra.statementflow.win/research/dreamer) · [Test spatial memory](https://terra.statementflow.win/research/rollouts) · [Replay 088](https://terra.statementflow.win/research/observation) · [Reading list](https://terra.statementflow.win/research#reading)
+
+Legacy links `/?flight=matterhorn` and `#hero-3d-world` redirect to `/earth`.
 
 **What happens when an agent learns from imagined experience?** Pick a game, move the slider and inspect the runs behind each point. Start with [Alien](https://terra.statementflow.win/research/dreamer#alien), then try [Freeway](https://terra.statementflow.win/research/dreamer#freeway), where the ranking changes. These curves compare whole algorithms. They do not isolate the effect of imagination.
 
@@ -58,7 +60,7 @@ The [reproducibility notes](https://terra.statementflow.win/docs/reproducibility
 - **Synthetic experiments.** In [085](https://terra.statementflow.win/research/rollouts), two routes changed in each of 64 worlds. With noisy labels and new observations, recent-first voting got 1,592 of 2,048 paths entirely right, versus 1,070 for pooled voting. Without fresh evidence it did not win. [086](https://terra.statementflow.win/research/rollouts#sampling) varies the observation budget. [087](https://terra.statementflow.win/research/rollouts#timing) fixes it at 64 observations. Late sampling beat spaced sampling when a midway detour persisted (+9.13 percentage points), but lost when it reverted (−5.42). The [standalone generator](./public/experiments/run-087.mjs) creates new seeded worlds rather than reconstructing 085. These are symbolic tasks, not real navigation tests. The [audit](./docs/085-audit.md) checks aggregate counts, not the unpublished environment generator.
 - **Earth viewer.** MapLibre renders satellite imagery and elevation tiles. The flight is not neural video generation. Desktop: W/A/S/D to fly, Q/E to turn, Space/F to climb or descend. Terrain requires WebGL and network access. The benchmark works without 3D.
 
-**中文入口**：[飞越马特洪峰](https://terra.statementflow.win/?flight=matterhorn)用真实影像和高程渲染地形；[公开基准](https://terra.statementflow.win/research/dreamer)可切换 26 款游戏、查看同一时间段内有多少次运行留下了记录；[路线改道实验](https://terra.statementflow.win/research/rollouts)检验旧记忆何时会误导判断。[采样时机实验](https://terra.statementflow.win/research/rollouts#timing)比较同等预算下早采、隔步采和晚采的差异。[第 088 号实验](https://terra.statementflow.win/research/observation)用最后一次采样换取一次主动复查，展示为什么查到了改道也可能帮不上这趟行程。合成实验不代表实地导航。
+**中文入口**：[飞越马特洪峰](https://terra.statementflow.win/earth?flight=matterhorn)用真实影像和高程渲染地形；[公开基准](https://terra.statementflow.win/research/dreamer)可切换 26 款游戏、查看同一时间段内有多少次运行留下了记录；[路线改道实验](https://terra.statementflow.win/research/rollouts)检验旧记忆何时会误导判断。[采样时机实验](https://terra.statementflow.win/research/rollouts#timing)比较同等预算下早采、隔步采和晚采的差异。[第 088 号实验](https://terra.statementflow.win/research/observation)用最后一次采样换取一次主动复查，展示为什么查到了改道也可能帮不上这趟行程。合成实验不代表实地导航。
 
 ## Verify the archived scores
 

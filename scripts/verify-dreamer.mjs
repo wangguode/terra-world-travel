@@ -29,7 +29,7 @@ try {
   await snap("dreamer", 1440);
   await page.locator("select").selectOption("freeway");
   await expect(page.locator("aside b")).toHaveText(["0.0", "2.2"]);
-  await page.locator("nav button").click();
+  await page.locator(".site-lang").click();
   await expect(page.locator("main")).toHaveAttribute("lang", "zh");
   await snap("dreamer-cn", 1280);
   await page.locator('a[href="#up_n_down"]').click();

@@ -253,6 +253,28 @@ export default function Tabletop() {
   const subject = t("Tabletop evaluation pilot", "桌面操作评测试点");
   const brief = t("Robot and task:\nLog format and rate:\nCandidates to compare:\nAcceptable error and horizon:",
     "机器人与任务：\n日志格式与频率：\n希望对比的方案：\n可接受的误差和预测步长：");
+
+  useEffect(() => {
+    const land = () => {
+      const id = window.location.hash.slice(1);
+      if (!id) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        return;
+      }
+      document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    const frame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(land);
+    });
+    const later = window.setTimeout(land, 120);
+    window.addEventListener("hashchange", land);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(later);
+      window.removeEventListener("hashchange", land);
+    };
+  }, []);
+
   return (
     <>
     <SiteHeader />
@@ -260,10 +282,10 @@ export default function Tabletop() {
       <div className={s.wrap}>
         <div className={s.intro}>
           <div>
-            <div className={s.kicker}>{t("VLA research", "VLA 研究")} <span>/</span> {t("Offline replay", "离线回放")} <span>/</span> 089</div>
+            <div className={s.kicker}>{t("World models · Spatial intelligence", "世界模型 · 空间智能")} <span>/</span> {t("Offline replay", "离线回放")} <span>/</span> 089</div>
             <h1>{t("Gripper motion prediction", "夹爪运动预测评测")}</h1>
-            <p>{t("Follow recorded commands or stay put? Compare both with real motion. No VLA inference.",
-              "跟随记录的指令，还是保持原位？用真机轨迹核对哪种预测更准。未运行 VLA 模型。")}</p>
+            <p>{t("Follow recorded commands or stay put? Compare both with real motion. No VLA inference. Earlier world-model experiments stay in the Archive.",
+              "跟随记录的指令，还是保持原位？用真机轨迹核对哪种预测更准。未运行 VLA 模型。更早的世界模型实验保留在归档中。")}</p>
           </div>
           <div className={s.evidence}>
             <a href={source} target="_blank" rel="noreferrer"><Database size={15}/>PBench-Real · {data.revision.slice(0, 7)}<ArrowUpRight size={14}/></a>

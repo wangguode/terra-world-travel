@@ -185,6 +185,9 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
 
   useEffect(() => {
     if (!ready) return;
+    // Only rewrite the Earth archive URL. A late replaceState must not
+    // put ?flight= back onto / after the visitor leaves this page.
+    if (!window.location.pathname.replace(/\/$/, "").endsWith("/earth")) return;
     const route = new URL(window.location.href);
     if (isPilotMode && activeId !== "globe") {
       route.searchParams.set("flight", activeId);

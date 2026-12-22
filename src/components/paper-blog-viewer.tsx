@@ -335,8 +335,8 @@ export function PaperBlogViewer({
               </div>
               <p className="text-[12px] text-[var(--ink-muted)] leading-relaxed">
                 {lang === "en"
-                  ? "Consult Copilot AI for mathematical derivations, model weight formats, or WebGPU integration."
-                  : "针对本文中的潜流形数学公式推导、模型权重格式或 WebGPU 边缘集成向 AI 实时提问。"}
+                  ? "Ask about this paper’s public abstract and notes. TERRA does not host model weights or an SDK."
+                  : "可询问本文公开摘要与阅读笔记。TERRA 不提供模型权重或 SDK。"}
               </p>
               <button
                 type="button"

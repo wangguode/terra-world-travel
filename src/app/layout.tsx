@@ -5,9 +5,9 @@ import { LanguageProvider } from "@/lib/language-context";
 // 全局 SEO 与 OpenGraph 基础元数据配置
 export const metadata: Metadata = {
   metadataBase: new URL("https://terra.statementflow.win"),
-  title: "TERRA · Tabletop Robot Motion Prediction",
+  title: "TERRA · World Models & Spatial Intelligence",
   description:
-    "Compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. Inspect errors frame by frame. No VLA inference.",
+    "World Models and Spatial Intelligence research showcase. Current verifiable experiment: compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. No VLA inference.",
   alternates: {
     canonical: "/",
   },
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "TERRA · Tabletop Robot Motion Prediction",
+    title: "TERRA · World Models & Spatial Intelligence",
     description:
-      "Compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. Inspect errors frame by frame. No VLA inference.",
+      "World Models and Spatial Intelligence research showcase. Current verifiable experiment: compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. No VLA inference.",
     url: "https://terra.statementflow.win",
     siteName: "TERRA",
     type: "website",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TERRA · Tabletop Robot Motion Prediction",
+    title: "TERRA · World Models & Spatial Intelligence",
     description:
-      "Compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. Inspect errors frame by frame. No VLA inference.",
+      "World Models and Spatial Intelligence research showcase. Current verifiable experiment: compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. No VLA inference.",
     images: ["/og/terra-089.jpg"],
   },
   appleWebApp: {
