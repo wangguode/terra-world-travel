@@ -38,6 +38,10 @@ The [reproducibility notes](https://terra.statementflow.win/docs/reproducibility
 
 **Team pilot / 团队试点**：一个任务、两个策略版本。拟交付指令与观测对齐审计、分版本和步长的均值与 P95、高误差片段、CSV 与复算脚本。联系 [hello@statementflow.win](mailto:hello@statementflow.win)，先说明日志字段、采样率和误差容限，确认报价和数据处理方式前请勿发送私有轨迹。
 
+## Offline workflow check · LIBERO
+
+[LeRobot / LIBERO-Spatial task 0](./docs/libero-import.md) · Validate a local export and its reset log manifest for 10 initial states. Run `python3 scripts/verify-libero.py` to test the importer offline. No policy runs or benchmark results are included. This check is separate from 089.
+
 ## Archive · Earth and world models
 
 [Archive index](https://terra.statementflow.win/research) · [Fly over the Matterhorn](https://terra.statementflow.win/earth?flight=matterhorn) · [Compare DreamerV3 and PPO](https://terra.statementflow.win/research/dreamer) · [Test spatial memory](https://terra.statementflow.win/research/rollouts) · [Replay 088](https://terra.statementflow.win/research/observation) · [Reading list](https://terra.statementflow.win/research#reading)
