@@ -1,9 +1,15 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Languages } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+
+function subscribeHash(notify: () => void) {
+  window.addEventListener("hashchange", notify);
+  return () => window.removeEventListener("hashchange", notify);
+}
 
 interface SiteHeaderProps {
   variant?: "solid" | "overlay";
@@ -12,6 +18,8 @@ interface SiteHeaderProps {
 export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
   const { lang, toggleLang } = useLanguage();
   const pathname = usePathname();
+  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
+  const active = hash === "#applications" ? "#guide" : hash || "#evaluation";
   const t = (en: string, zh: string) => (lang === "en" ? en : zh);
   const overlay = variant === "overlay";
   const archive = pathname === "/research" || pathname.startsWith("/research/") || pathname === "/earth";
@@ -29,14 +37,14 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
           TERRA
         </a>
         <nav aria-label={t("Primary", "主导航")}>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/" aria-current={pathname === "/" ? "page" : undefined}>
-            {t("Evaluation", "评测")}
-          </a>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/#compare">{t("Compare", "对比")}</a>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/#method">{t("Method", "方法")}</a>
+          {[
+            ["#evaluation", t("Replay", "真机回放")],
+            ["#guide", t("World models", "认识世界模型")],
+            ["#compare", t("Compare", "对比")],
+            ["#method", t("Method", "方法")],
+          ].map(([id, label]) => (
+            <a key={id} href={`/${id}`} aria-current={pathname === "/" && active === id ? "page" : undefined}>{label}</a>
+          ))}
           <Link href="/research" aria-current={archive ? "page" : undefined}>
             {t("Archive", "归档")}
           </Link>

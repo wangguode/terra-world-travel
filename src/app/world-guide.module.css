@@ -1,0 +1,29 @@
+.guide { padding-top: 56px; }
+.label { font: 600 12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.guide h2 { font-size: clamp(26px, 2.4vw, 36px); font-weight: 580; margin: 8px 0 20px; }
+.guide > p { margin-top: 18px; max-width: 98ch; }
+.guide a { color: var(--accent); gap: 3px; }
+.guide a:hover { text-decoration: underline; }
+.lesson, .grid article { border: 1px solid #dce5f4; border-radius: 18px; background: #fff; box-shadow: var(--shadow-card); }
+.lesson { display: grid; grid-template-columns: 1.25fr 1fr; padding: 22px; gap: 28px; align-items: center; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair figure { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 12px; background: radial-gradient(#c8d7fc 1px,transparent 1px) 0 0/14px 14px,#eef4ff; }
+.pair span { font-size: 56px; color: var(--accent); }
+.pair figcaption { position: absolute; top: 9px; left: 9px; color: white; background: #142342dd; padding: 4px 9px; border-radius: 7px; font: 12px var(--font-mono); }
+.quiz h3, .grid h3 { margin-bottom: 6px; font-size: 21px; }
+.quiz p, .grid p { font-size: 15px; }
+.quiz b { display: block; margin-top: 12px; color: var(--accent); }
+.options, .actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; }
+.options button, .actions button { padding: 10px 14px; font-weight: 600; border-radius: 10px; color: #1751c9; background: #eaf2ff; }
+.options button + button { background: #f3eeff; color: #7030c7; }
+.options button:hover, .actions button:hover { box-shadow: inset 0 0 0 1px; }
+.actions a { padding: 10px 0; font-weight: 550; }
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.grid article { --color: #195ecb; display: flex; flex-direction: column; align-items: flex-start; padding: 24px; background: linear-gradient(145deg, color-mix(in srgb, var(--color) 7%, white), white 76%); }
+.grid article:nth-child(2) { --color: #7338c9; }
+.grid article:nth-child(3) { --color: #00786c; }
+.grid article div { display: flex; align-items: center; gap: 9px; color: var(--color); margin-bottom: 22px; font-weight: 600; }
+.grid article p { margin-bottom: 18px; }
+.grid article a { margin-top: auto; font-weight: 550; color: var(--color); }
+@media (max-width: 900px) { .lesson, .grid { grid-template-columns: 1fr; } .lesson { padding: 14px; gap: 16px; } }
+@media (max-width: 590px) { .pair figcaption { font-size: 10px; top: 4px; left: 4px; padding: 2px 4px; } .pair span { font-size: 30px; } }

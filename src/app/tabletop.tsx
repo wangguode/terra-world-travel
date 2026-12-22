@@ -2,33 +2,24 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowDownToLine, ArrowUpRight, Box, Boxes, ChevronLeft, ChevronRight,
-  CircleDot, Database, DoorOpen, Info, Maximize, Pause, Play,
+  ArrowDownToLine, ArrowUpRight, ArrowDown, ChevronLeft, ChevronRight,
+  Database, Info, Maximize, Pause, Play,
   ScanLine, Target,
 } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CiteBlock } from "@/components/cite-block";
+import Image from "next/image";
+import { scenes, folder, type Scene, type OpenReplay } from "./experiment";
+import { WorldGuide } from "./world-guide";
 import { ComparisonExplorer } from "./comparison-explorer";
 import data from "../../public/experiments/089/trajectories.json";
 import { evaluate, gain, horizons, toCSV } from "../../public/experiments/089/score.mjs";
 import s from "./tabletop.module.css";
 
-const scenes = [
-  { id: "desk01", icon: Boxes, label: ["Sort blocks", "积木分拣"], start: 202,
-    task: ["Place the blue L and red cube in their matching boxes.", "将蓝色 L 形积木和红色方块分别放进同色盒子。"] },
-  { id: "tic_tac_toe", icon: Box, label: ["Place cube", "方块摆放"], start: 180,
-    task: ["Place the black cube in the far center cell.", "把黑色方块放入最远一排的中间格。"] },
-  { id: "microwave", icon: DoorOpen, label: ["Open door", "打开炉门"], start: 237,
-    task: ["Open the microwave door.", "打开微波炉的门。"] },
-  { id: "toaster", icon: CircleDot, label: ["Press button", "按下按钮"], start: 166,
-    task: ["Press the white button on the right.", "按下右侧的白色按钮。"] },
-] as const;
-type Scene = typeof scenes[number];
 type Result = ReturnType<typeof evaluate>;
 const { fps, episodes } = data;
-const folder = `${process.env.__NEXT_ROUTER_BASEPATH || ""}/experiments/089`;
 const source = `${data.source}/tree/${data.revision}`;
 const email = "hello@statementflow.win";
 const frameCount = Object.values(episodes).reduce((sum, rows) => sum + rows.length, 0);
@@ -82,7 +73,7 @@ function ErrorPlot({ result, index, seek }: { result: Result; index: number; see
   );
 }
 
-function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: number) => void }) {
+function Workbench({ scene, initialFrame, h, setH }: { scene: Scene; initialFrame: number; h: number; setH: (h: number) => void }) {
   const { lang } = useLanguage();
   const t = (en: string, zh: string) => lang === "en" ? en : zh;
   const frames = episodes[scene.id];
@@ -93,10 +84,10 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
     windows.filter(w => w.error < w.holdError),
     windows.filter(w => w.holdError < w.error),
   ], [windows]);
-  const [end, setEnd] = useState<number>(scene.start);
+  const [end, setEnd] = useState<number>(initialFrame);
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
-  const requested = useRef<number>(scene.start);
+  const requested = useRef<number>(initialFrame);
   const [failed, setFailed] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const w = windows[end - h];
@@ -197,16 +188,17 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
             </div>
           </div>
           <p className={s.caption}><Target size={16}/>{scene.task[lang === "en" ? 0 : 1]}</p>
+          <p className={s.scope}>{t("Recorded motion and two fixed rules. No VLA inference or simulation.", "真机记录对比两种固定规则，未运行 VLA 推理或仿真。")}</p>
         </div>
         <div className={s.metrics}>
           <div className={s.horizon}>
-            <span>{t("Prediction horizon", "预测步长")} <small>{Math.round(h * 1000 / fps)} ms</small></span>
+            <span>{t("Look ahead", "预测时长")} <small>{Math.round(h * 1000 / fps)} ms</small></span>
             <div>{horizons.map(n => <button key={n} aria-pressed={n === h} onClick={() => {
               if (end < n) seek(n);
               setH(n);
             }}>{n}{t("f", " 帧")}</button>)}</div>
           </div>
-          <div className={s.heading}><h2>{t("Mean endpoint error", "平均终点误差")}</h2><small>{windows.length} {t("windows", "个窗口")}</small></div>
+          <div className={s.heading}><h2>{t("Mean gripper error · lower is better", "夹爪位置平均误差 · 越小越准")}</h2><small>{windows.length} {t("windows", "个窗口")}</small></div>
           <div className={s.values}>
             {[t("Action tracking", "动作跟随"), t("Hold position", "位置保持")].map((label, i) => {
               const matches = closer[i];
@@ -215,7 +207,7 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
                   <span>{label}</span><strong>{(i === 0 ? mean : holdMean).toFixed(2)}</strong> mm
                   <button disabled={!matches.length} onClick={() => seek((matches.find(m => m.end > end) ?? matches[0]).end)}
                     aria-label={t(`Next window where ${label.toLowerCase()} is closer (${matches.length})`, `查看下一个${label}更准的窗口（共 ${matches.length} 个）`)}>
-                    {t(`Closer in ${matches.length} · Next`, `${matches.length} 个窗口更准 · 下一个`)}<ChevronRight size={14}/>
+                    {t(`Closer in ${matches.length}`, `${matches.length} 个窗口更准`)}<ChevronRight size={14}/>
                   </button>
                 </div>
               );
@@ -224,15 +216,15 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
           <ErrorPlot result={result} index={end - h} seek={seek} />
           <div className={s.frame}><span>{t("Frame", "帧")} {w.start} → {end}</span><b>{w.error.toFixed(2)} mm</b><b>{w.holdError.toFixed(2)} mm</b></div>
           <details className={s.audit}>
-            <summary><Info size={15}/>{t("Check this window", "核对当前窗口")}</summary>
+            <summary><Info size={15}/>{t("Inspect XYZ coordinates", "核对三维坐标")}</summary>
             <p>{t(`Both start at frame ${w.start}. Hold stays there. Tracking moves ${gain * 100}% toward each recorded target (frames ${w.start}–${end - 1}). Compare each prediction with the observed XYZ at frame ${end}.`,
               `两者从第 ${w.start} 帧实测位置出发。位置保持不动；动作跟随按第 ${w.start} 至 ${end - 1} 帧的指令，每步向目标移动剩余距离的 ${gain * 100}%。分别与第 ${end} 帧实测位置计算三维距离。`)}</p>
+            <table>
+              <thead><tr><th>{t("Gripper", "夹爪位置")} · mm</th><th>X</th><th>Y</th><th>Z</th></tr></thead>
+              <tbody>{positions.map(([name, vec]) =>
+                <tr key={name}><th>{name}</th>{vec.map((v, i) => <td key={i}>{v.toFixed(2)}</td>)}</tr>)}</tbody>
+            </table>
           </details>
-          <table>
-            <thead><tr><th>{t("Gripper", "夹爪位置")} · mm</th><th>X</th><th>Y</th><th>Z</th></tr></thead>
-            <tbody>{positions.map(([name, vec]) =>
-              <tr key={name}><th>{name}</th>{vec.map((v, i) => <td key={i}>{v.toFixed(2)}</td>)}</tr>)}</tbody>
-          </table>
         </div>
       </div>
       <div className={s.summary}>
@@ -248,7 +240,16 @@ function Workbench({ scene, h, setH }: { scene: Scene; h: number; setH: (h: numb
 export default function Tabletop() {
   const { lang } = useLanguage();
   const t = (en: string, zh: string) => lang === "en" ? en : zh;
-  const [scene, setScene] = useState<Scene>(scenes[0]);
+  const [replay, setReplay] = useState<{ scene: Scene; frame: number; version: number }>({
+    scene: scenes[0], frame: scenes[0].start, version: 0,
+  });
+  const { scene } = replay;
+  const openReplay: OpenReplay = (id, horizon, frame) => {
+    const next = scenes.find(item => item.id === id);
+    if (!next || frame < horizon || frame >= episodes[id].length) return;
+    setH(horizon);
+    setReplay(previous => ({ scene: next, frame, version: previous.version + 1 }));
+  };
   const [h, setH] = useState(15);
   const subject = t("Tabletop evaluation pilot", "桌面操作评测试点");
   const brief = t("Robot and task:\nLog format and rate:\nCandidates to compare:\nAcceptable error and horizon:",
@@ -278,46 +279,38 @@ export default function Tabletop() {
   return (
     <>
     <SiteHeader />
-    <main lang={lang} className={s.page} id="evaluation">
+    <main lang={lang} className={s.page}>
       <div className={s.wrap}>
         <div className={s.intro}>
           <div>
-            <div className={s.kicker}>{t("World models · Spatial intelligence", "世界模型 · 空间智能")} <span>/</span> {t("Offline replay", "离线回放")} <span>/</span> 089</div>
-            <h1>{t("Gripper motion prediction", "夹爪运动预测评测")}</h1>
-            <p>{t("Follow recorded commands or stay put? Compare both with real motion. No VLA inference. Earlier world-model experiments stay in the Archive.",
-              "跟随记录的指令，还是保持原位？用真机轨迹核对哪种预测更准。未运行 VLA 模型。更早的世界模型实验保留在归档中。")}</p>
+            <div className={s.kicker}>{t("World models", "世界模型")} <span>/</span> {t("Robotics", "机器人")} <span>/</span> 089</div>
+            <h1>{t("What happens ", "如果这样做，")}<em>{t("next?", "接下来会怎样？")}</em></h1>
+            <p>{t("A world model learns how a scene changes with an action. If a robot gets a lift command, where will its gripper be half a second later?",
+              "世界模型从数据中学习环境如何变化，用来预测行动的后果。比如，机械臂接到抬升指令，半秒后夹爪会在哪里？")}</p>
           </div>
-          <div className={s.evidence}>
-            <a href={source} target="_blank" rel="noreferrer"><Database size={15}/>PBench-Real · {data.revision.slice(0, 7)}<ArrowUpRight size={14}/></a>
-            <span>{scenes.length} {t("clips", "段真机录像")} · {frameCount.toLocaleString("en-US")} {t("frames", "帧")} · {fps} Hz</span>
-            <div>
-              <a download href={`${folder}/trajectories.json`}>{t("Trajectories", "轨迹")} ↓ JSON</a>
-              <a download href={`${folder}/score.mjs`}>{t("Scoring code", "计分代码")} ↓ JS</a>
-            </div>
+          <div className={s.entry}>
+            <a className={s.cta} href="#guide">{t("Try a prediction", "试着预测一次")} <ArrowDown size={17}/></a>
+            <a href="#applications">{t("Where is this used?", "有哪些方向和应用？")}</a>
           </div>
         </div>
-        <section className={s.panel} aria-label={t("Action-conditioned prediction", "动作条件预测")}>
+        <section id="evaluation" tabIndex={-1} className={s.panel} aria-label={t("Action-conditioned prediction", "动作条件预测")}>
           <div className={s.tasks}>
-            {scenes.map(item => <button key={item.id} onClick={() => setScene(item)} aria-pressed={scene === item}>
-              <item.icon size={17}/>{item.label[lang === "en" ? 0 : 1]}
+            {scenes.map(item => <button key={item.id} onClick={() => {
+              if (item !== scene) setReplay({ scene: item, frame: item.start, version: 0 });
+            }} aria-pressed={scene === item} aria-label={item.label[lang === "en" ? 0 : 1]}>
+              <Image src={`${folder}/${item.id}.jpg`} width={56} height={42} alt=""/>
+              <span>{item.label[lang === "en" ? 0 : 1]}<small>{(episodes[item.id].length / fps).toFixed(1)} s</small></span>
             </button>)}
-            <a href={`${source}/${scene.id}`} target="_blank" rel="noreferrer">PBench-Real · EP 000 <ArrowUpRight size={14}/></a>
+            <a href={`${source}/${scene.id}`} target="_blank" rel="noreferrer"><Database size={15}/> PBench-Real <ArrowUpRight size={14}/></a>
           </div>
-          <Workbench key={scene.id} scene={scene} h={h} setH={setH} />
+          <Workbench key={`${scene.id}-${replay.version}`} scene={scene} initialFrame={replay.frame} h={h} setH={setH} />
         </section>
-        <ComparisonExplorer
-          onOpenReplay={(id, horizon) => {
-            const next = scenes.find((item) => item.id === id);
-            if (!next) return;
-            setScene(next);
-            setH(horizon);
-            document.getElementById("evaluation")?.scrollIntoView({ behavior: "smooth" });
-          }}
-        />
+        <WorldGuide onOpenReplay={openReplay} />
+        <ComparisonExplorer onOpenReplay={openReplay} />
         <section id="method" className={s.method}>
           <div className={s.kicker}>{t("Method", "研究方法")}</div>
           <h2>{t("What changes when you know the commands?", "知道动作指令，预测就一定更准吗？")}</h2>
-          <p>{t("Select Next under either baseline to see where it was closer. Counts are overlapping windows, not task successes. Try one frame, then 15. Holding still wins at one frame in all four clips. At half a second the ranking reverses. These are four examples, not a benchmark-wide result.", "点击任一基线下的「下一个」，查看它更准的窗口。窗口彼此重叠，计数不代表任务成功次数。再把步长从 1 帧切到 15 帧。四条轨迹在 1 帧时都是保持不动更准，半秒时则是动作跟随更准。这只描述选取的四个样本，不能外推到整个数据集。")}</p>
+          <p>{t("Select the count under either rule to see where it was closer. Counts are overlapping windows, not task successes. Try one frame, then 15. Holding still wins at one frame in all four clips. At half a second the ranking reverses. These are four examples, not a benchmark-wide result.", "点击任一规则下方的窗口数，查看它更准的窗口。窗口彼此重叠，计数不代表任务成功次数。再把步长从 1 帧切到 15 帧。四条轨迹在 1 帧时都是保持不动更准，半秒时则是动作跟随更准。这只描述选取的四个样本，不能外推到整个数据集。")}</p>
           <div className={s.notes}>
             <div><h3>{t("01  /  Recorded input", "01  /  真机输入")}</h3>
               <p>{t("Episode 0 from each PBench-Real scene, SO-101 at 30 Hz. We use gripper tool center XYZ in the robot base frame, not object positions. The video shows the window’s final frame and is not a predictor input.", "取 PBench-Real 四个场景各第 0 条 SO-101 记录（30 Hz）。只评测基座坐标系下夹爪工具中心的 XYZ，不预测物体位置。录像对应窗口终点帧，不作为预测输入。")}</p></div>
@@ -328,7 +321,8 @@ export default function Tabletop() {
               <p>{t("The chart plots 3D distance to the recorded position at t+h in mm. Average over all N−h overlapping windows, stride 1. This measures offline command tracking, not task success or closed-loop VLA performance.", "曲线表示预测终点与 t+h 帧实测位置的三维欧氏距离（毫米）。步幅为 1，对 N−h 个重叠窗口取均值。仅衡量离线指令跟随误差，不代表操作成功率或 VLA 闭环能力。")}</p></div>
           </div>
           <div className={s.links}>
-            <a href={source}>PBench-Real · Xia et al. <ArrowUpRight size={14}/></a>
+            <span>{scenes.length} {t("clips", "段录像")} · {frameCount.toLocaleString("en-US")} {t("frames", "帧")} · {fps} Hz</span>
+            <a href={source}>PBench-Real · Xia et al. · {data.revision.slice(0, 7)} <ArrowUpRight size={14}/></a>
             <a href={`${folder}/LICENSE.txt`}>Apache-2.0</a>
             <a download href={`${folder}/trajectories.json`}>{t("Trajectories", "轨迹数据")} ↓ JSON</a>
             <a download href={`${folder}/score.mjs`}>{t("Scoring code", "计分代码")} ↓ JS</a>

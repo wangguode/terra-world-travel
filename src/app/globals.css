@@ -109,6 +109,9 @@ nextjs-portal {
   box-shadow: 0 0 0 4px var(--accent-ring);
 }
 
+#guide,
+#applications { scroll-margin-top: 48px; }
+
 #evaluation,
 #compare,
 #method,
@@ -268,7 +271,7 @@ nextjs-portal {
 
 .site-header {
   border-bottom: 1px solid var(--line-soft);
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.96);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -535,6 +538,8 @@ nextjs-portal {
     font-size: 13px;
     padding: 8px 0 12px;
   }
+  #guide,
+  #applications { scroll-margin-top: 112px; }
   #evaluation,
   #compare,
   #method,

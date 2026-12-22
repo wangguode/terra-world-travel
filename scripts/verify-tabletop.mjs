@@ -24,7 +24,7 @@ try {
   await shot('en');
   await expect(frame).toHaveValue('202');
   await expect(page.locator('video')).toHaveAttribute('poster', /desk01\.jpg$/);
-  const values = page.locator('#evaluation section strong');
+  const values = page.locator('#evaluation strong');
   await expect(values).toHaveText(['12.12', '36.16']);
   await button('1f').click();
   await expect(values).toHaveText(['4.26', '2.57']);
@@ -50,9 +50,45 @@ try {
     await button(label).click();
     await ready(scene);
   }
+  await page.getByRole('link', {name: 'Try a prediction'}).click();
+  await expect(page.locator('nav [aria-current]')).toHaveText('World models');
+  await expect(page.locator('#guide-title')).toBeInViewport();
+  await expect(page.locator('#guide img')).toHaveCount(1);
+  await button('Stay in place').click();
+  const answer = page.locator('#guide [role=status]');
+  await expect(answer).toContainText('22.84 mm');
+  await expect(answer).toContainText('54.33 mm');
+  await button('Try one frame').click();
+  await button('Stay in place').click();
+  await expect(answer).toContainText('You got it');
+  await expect(answer).toContainText('5.82 mm');
+  await expect(answer).toContainText('4.05 mm');
+  await expect.poll(() => page.locator('#guide img').evaluateAll(images => images.every(i => i.naturalWidth > 0))).toBe(true);
+  await page.getByRole('link', {name: 'Inspect replay'}).click();
+  await expect(frame).toHaveValue('188');
+  await ready('desk01');
+  await expect(button('1f')).toHaveAttribute('aria-pressed', 'true');
+  await frame.press('Home');
+  await button('30f').click();
+  await expect(frame).toHaveValue('30');
+  await expect(page.locator('#applications article')).toHaveCount(3);
+  for (const [label, scene, horizon] of [['Sort blocks', 'desk01', 15], ['Open door', 'microwave', 6]]) {
+    await page.locator('nav a[href="/#compare"]').click();
+    await expect(page.locator('nav [aria-current]')).toHaveText('Compare');
+    await button(new RegExp(`^${label} · ${horizon}f`)).click();
+    await button('Worst tracking window').click();
+    const end = (await page.locator('#compare p').filter({hasText: '→'}).innerText()).match(/→ (\d+)/)[1];
+    if (scene === 'desk01') assert.equal(end, '272');
+    await page.getByRole('link', {name: 'Replay this window'}).click();
+    await expect(page).toHaveURL(/#evaluation$/);
+    await expect(frame).toHaveValue(end);
+    await expect(button(`${horizon}f`)).toHaveAttribute('aria-pressed', 'true');
+    await ready(scene);
+    await expect(page.locator('nav [aria-current]')).toHaveText('Replay');
+  }
   await button('中文').click();
   await page.reload();
-  await expect(page.locator('h1')).toHaveText('夹爪运动预测评测');
+  await expect(page.locator('h1')).toHaveText('如果这样做，接下来会怎样？');
   await shot('zh');
   await expect(page.locator('#teams a')).toHaveAttribute('href', /^mailto:hello@statementflow\.win\?subject=.+&body=.+/);
   for (const width of [390, 320]) {
@@ -67,7 +103,7 @@ try {
   await ready('desk01');
   assert.equal(page.url(), new URL('/', base).href);
   assert.deepEqual(errors, []);
-  console.log('089 playback, horizons, CSV, languages, mobile, contact and Earth return passed');
+  console.log('089 guide, exact replay handoff, playback, horizons, CSV, languages, mobile, contact and Earth return passed');
 } finally {
   await browser.close();
 }

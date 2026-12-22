@@ -66,8 +66,12 @@ def prepare(check_only):
                             '-crf', '23', '-g', '15', '-movflags', '+faststart', '-metadata',
                             f'comment=TERRA transcode of PBench-Real {scene} EP0 right_rear; Xia et al. Apache-2.0', dest], check=True)
             poster = {'desk01': 202, 'tic_tac_toe': 180, 'microwave': 237, 'toaster': 166}[scene]
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', dest, '-vf',
-                            rf'select=eq(n\,{poster})', '-frames:v', '1', '-q:v', '3', OUTPUT / f'{scene}.jpg'], check=True)
+            stills = {poster: scene}
+            if scene == 'desk01':
+                stills.update({187: 'desk01-187', 188: 'desk01-188'})
+            for frame, name in stills.items():
+                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', dest, '-vf',
+                                rf'select=eq(n\,{frame})', '-frames:v', '1', '-q:v', '3', OUTPUT / f'{name}.jpg'], check=True)
         check_video(dest, len(samples))
         print(scene, len(samples), 'aligned frames')
     data = {'notice': 'TERRA XYZ extract of PBench-Real, Xia et al. Apache-2.0; see LICENSE.txt',

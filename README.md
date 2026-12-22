@@ -6,9 +6,15 @@
 ![Next.js](https://img.shields.io/badge/Next.js-black?style=flat-square&logo=nextdotjs)
 ![License MIT](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)
 
-[**Open evaluation**](https://terra.statementflow.win/) · [Comparison](https://terra.statementflow.win/#compare) · [Method](https://terra.statementflow.win/#method) · [For teams](https://terra.statementflow.win/#teams) · [Docs](https://terra.statementflow.win/docs) · [Reproducibility](https://terra.statementflow.win/docs/reproducibility) · [Archive](https://terra.statementflow.win/research) · [Verify 089](#verify-089) · [Run locally](#run-locally) · [Author profile](https://github.com/wangguode)
+[**Explore TERRA**](https://terra.statementflow.win/) · [Try a prediction](https://terra.statementflow.win/#guide) · [Applications](https://terra.statementflow.win/#applications) · [Comparison](https://terra.statementflow.win/#compare) · [Method](https://terra.statementflow.win/#method) · [For teams](https://terra.statementflow.win/#teams) · [Docs](https://terra.statementflow.win/docs) · [Reproducibility](https://terra.statementflow.win/docs/reproducibility) · [Archive](https://terra.statementflow.win/research) · [Verify 089](#verify-089) · [Run locally](#run-locally) · [Author profile](https://github.com/wangguode)
 
 [![TERRA · recorded block sorting and half-second predictions](./docs/terra-089.jpg)](https://terra.statementflow.win/)
+
+**What is a world model?** It learns how an environment evolves. A policy proposes a move; an action-conditioned world model predicts its consequences. A planner can use those predictions to compare moves before acting. Explore examples in robotics, interactive environments and driving simulation.
+
+**[Try it in two steps](https://terra.statementflow.win/#guide)** — Start at frame 187. Guess which rule is closer after half a second, then after one frame. Reveal the recorded endpoints and open the exact window in the replay. The rules illustrate how to check a prediction; they are **not** learned world models. The recordings cannot tell us what a different command would have done.
+
+**世界模型入门**：从同一帧出发，猜半秒后和下一帧的夹爪位置，再用真机记录核对。了解机器人规划、交互环境与驾驶仿真的不同用法，区分「选择动作」与「预测动作的后果」。
 
 **089 · `/`** — Replay four recorded SO-101 tabletop tasks. Compare action tracking with holding still at 1, 6, 15 and 30 frames. Scrub the video or error plot, jump to the largest tracking error, and export every window as CSV. Switch between English and 中文 in the header.
 

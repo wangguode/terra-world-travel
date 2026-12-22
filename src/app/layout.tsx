@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://terra.statementflow.win"),
   title: "TERRA · World Models & Spatial Intelligence",
   description:
-    "World Models and Spatial Intelligence research showcase. Current verifiable experiment: compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. No VLA inference.",
+    "What is a world model? Try a prediction, explore applications, and check two fixed rules against four real robot recordings. No VLA inference or simulation.",
   alternates: {
     canonical: "/",
   },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "TERRA · World Models & Spatial Intelligence",
     description:
-      "World Models and Spatial Intelligence research showcase. Current verifiable experiment: compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. No VLA inference.",
+      "What is a world model? Try a prediction, explore applications, and check two fixed rules against four real robot recordings. No VLA inference or simulation.",
     url: "https://terra.statementflow.win",
     siteName: "TERRA",
     type: "website",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TERRA · World Models & Spatial Intelligence",
     description:
-      "World Models and Spatial Intelligence research showcase. Current verifiable experiment: compare action-conditioned gripper motion with a hold baseline on four recorded SO-101 trajectories. No VLA inference.",
+      "What is a world model? Try a prediction, explore applications, and check two fixed rules against four real robot recordings. No VLA inference or simulation.",
     images: ["/og/terra-089.jpg"],
   },
   appleWebApp: {
