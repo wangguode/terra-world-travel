@@ -21,7 +21,7 @@
 .credit { color:#344c6d; font-size:12px; display:flex; align-items:center; gap:6px; justify-content:center; flex-wrap:wrap; }
 .rail { background:#fff; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:30px max(4%,(100% - 1184px)/2); border-bottom:1px solid #dae2ed; }
 .rail strong { font-size:17px; font-weight:600; letter-spacing:-.025em; }
-.rail small { display:block; margin-top:5px; font:12px var(--mono); color:#546579; letter-spacing:0; }
+.rail small { display:block; margin-top:5px; font:12px var(--font-mono); color:#546579; letter-spacing:0; }
 .rail button[aria-pressed] { gap:14px; justify-content:flex-start; text-align:left; font-weight:550; line-height:1.25; font-size:15px; }
 .rail img { width:clamp(68px,6vw,94px); aspect-ratio:1.52; border-radius:10px; object-fit:cover; }
 .rail button[aria-pressed=true] img { outline:2px solid #1766e6; outline-offset:3px; }

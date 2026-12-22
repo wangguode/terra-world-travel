@@ -707,6 +707,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
         <div aria-label="Flight Compass" className={ui.compass}>
           <strong>{String(telemetry.heading).padStart(3, "0")}° {headingToCardinal(telemetry.heading)}</strong>
           <span>{telemetry.speedKmh} km/h</span>
+          {telemetry.groundElev === null && !terrainError && <span>{t("Loading terrain…", "正在载入地形…")}</span>}
           {telemetry.groundElev !== null && <span>{t("Terrain", "地面")} {telemetry.groundElev.toLocaleString(lang === "en" ? "en-US" : "zh-CN")} m</span>}
         </div>
       )}

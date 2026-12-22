@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import EarthClient from "./earth-client";
+import EarthArchive from "../earth-archive";
 
 const title = "Explore Earth · TERRA";
 const description =
@@ -21,5 +21,5 @@ export const metadata: Metadata = {
 };
 
 export default function EarthPage() {
-  return <EarthClient />;
+  return <EarthArchive />;
 }

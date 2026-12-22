@@ -2,7 +2,7 @@
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import True3DWorldGame from "@/components/true-3d-world-game";
+import EarthClient from "./earth/earth-client";
 import { useLanguage } from "@/lib/language-context";
 import earth from "@/components/earth.module.css";
 
@@ -15,7 +15,7 @@ export default function EarthArchive() {
       <SiteHeader />
       <main lang={lang} className={earth.explorer}>
         <section id="hero-3d-world" className="relative w-full bg-[#030712]">
-          <True3DWorldGame />
+          <EarthClient />
         </section>
         <div className="terra-wrap" style={{ padding: "28px 0 12px" }}>
           <p className="terra-muted">

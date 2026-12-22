@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Expand, MoveHorizontal, X } from "lucide-react";
 import { EARTH_PRESETS } from "@/lib/earth-presets";
@@ -141,7 +140,7 @@ export function EarthAtlas() {
         <span>{t(item.place.english, item.place.label)}<small>{item.date}</small></span>
       </button>)}
       <button className={s.expand} onClick={open}><Expand size={15}/>{t("View ISS photo", "查看空间站实拍")}</button>
-      <Link prefetch={false} className={s.fly} href={`/earth?flight=${photo.id}`}>{t(`Fly over ${name}`, `飞越${name}`)} <ArrowUpRight size={16}/></Link>
+      <a className={s.fly} href={`/earth?flight=${photo.id}`}>{t(`Fly over ${name}`, `飞越${name}`)} <ArrowUpRight size={16}/></a>
     </div>
     <dialog className={s.dialog} ref={dialog} aria-label={name} onClose={() => setExpanded(false)}>
       {expanded && <>
@@ -149,7 +148,7 @@ export function EarthAtlas() {
         <Image width={1280} height={854} src={`/atlas/${photo.id}.webp`} alt={name} />
         <div>
           <h2>{name} · {photo.date}</h2>
-          <Link prefetch={false} className={s.terrain} href={`/earth?flight=${photo.id}`}>{t(`Fly over ${name}`, `飞越${name}`)} <ArrowUpRight size={15}/></Link>
+          <a className={s.terrain} href={`/earth?flight=${photo.id}`}>{t(`Fly over ${name}`, `飞越${name}`)} <ArrowUpRight size={15}/></a>
           <a target="_blank" rel="noreferrer" href={`${nasa}${photo.source}/`}>NASA / JSC · {photo.frame} <ArrowUpRight size={14}/></a>
           <p>{photo.detail[lang === "en" ? 0 : 1]}</p>
           <small>{t("This is an observation, not a prediction.", "这是航天员拍下的画面，不是模型预测。")}</small>

@@ -44,7 +44,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
           ].map(([id, label]) => (
             <a key={id} href={`/${id}`} aria-current={pathname === "/" && active === id ? "page" : undefined}>{label}</a>
           ))}
-          <Link href="/research" aria-current={archive ? "page" : undefined}>
+          <Link prefetch={false} href="/research" aria-current={archive ? "page" : undefined}>
             {t("Research", "研究归档")}
           </Link>
         </nav>

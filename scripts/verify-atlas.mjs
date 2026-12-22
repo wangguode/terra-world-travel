@@ -66,11 +66,19 @@ try {
   await atlas.getByRole('button', {name:/日本富士山.*2016/}).click();
   await atlas.getByText('查看空间站实拍').click();
   assert.deepEqual(tiles, []);
+  const flight = page.waitForRequest(r => r.isNavigationRequest() && r.url().endsWith('/earth?flight=fuji'));
   await dialog.getByRole('link', {name:'飞越日本富士山'}).click();
+  assert.equal((await flight).resourceType(), 'document');
   await expect(page).toHaveURL(/\/earth\?flight=fuji$/);
   await expect(page.getByRole('button', {name:'日本富士山',pressed:true})).toBeEnabled({timeout:45000});
   await expect.poll(() => tiles.some(url=>url.includes('mapterhorn'))).toBe(true);
   await page.close();
+
+  const shell = await browser.newPage({baseURL, javaScriptEnabled:false});
+  await shell.goto('/earth?flight=venice');
+  await expect(shell.getByRole('link',{name:'TERRA',exact:true})).toBeVisible();
+  await expect(shell.getByText('Loading 3D Earth…')).toBeVisible();
+  await shell.close();
 
   const fallback = await browser.newPage({baseURL});
   fallback.on('pageerror', e => errors.push(e.message));
