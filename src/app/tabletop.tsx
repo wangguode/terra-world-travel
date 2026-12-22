@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowDownToLine, ArrowUpRight, ArrowDown, ChevronLeft, ChevronRight,
+  ArrowDownToLine, ArrowUpRight, ChevronLeft, ChevronRight,
   Database, Info, Maximize, Pause, Play,
   ScanLine, Target,
 } from "lucide-react";
@@ -13,6 +13,7 @@ import { CiteBlock } from "@/components/cite-block";
 import Image from "next/image";
 import { scenes, folder, type Scene, type OpenReplay } from "./experiment";
 import { EarthAtlas } from "./earth-atlas";
+import { PushLab } from "./push-lab";
 import { WorldGuide } from "./world-guide";
 import { ComparisonExplorer } from "./comparison-explorer";
 import data from "../../public/experiments/089/trajectories.json";
@@ -117,8 +118,14 @@ function Workbench({ scene, initialFrame, h, setH }: { scene: Scene; initialFram
         if (!controller.signal.aborted) setFailed(true);
       }
     }
-    void loadClip();
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      void loadClip();
+    }, { rootMargin: "800px" });
+    observer.observe(player);
     return () => {
+      observer.disconnect();
       controller.abort();
       player.pause();
       player.removeAttribute("src");
@@ -281,19 +288,13 @@ export default function Tabletop() {
     <>
     <SiteHeader />
     <main lang={lang} className={s.page}>
+      <div id="earth"><EarthAtlas /></div>
       <div className={s.wrap}>
-        <div id="earth" className={s.intro}>
-          <div>
-            <div className={s.kicker}>{t("World models", "世界模型")} <span>/</span> {t("Spatial intelligence", "空间智能")}</div>
-            <h1>{t("What happens ", "如果这样做，")}<em>{t("next?", "接下来会怎样？")}</em></h1>
-            <p>{t("A photograph shows what happened. A world model learns to predict what happens next. If a robot tries to lift a block, where will its gripper be half a second later?",
-              "照片记录的是过去。世界模型从数据中学习环境如何变化，预测行动的后果。比如，机械臂试着抬起积木，半秒后夹爪会在哪里？")}</p>
-            <div className={s.entry}>
-              <a className={s.cta} href="#guide">{t("Try a prediction", "试着预测一次")} <ArrowDown size={17}/></a>
-              <a href="#applications">{t("Where is this used?", "有哪些方向和应用？")}</a>
-            </div>
-          </div>
-          <EarthAtlas />
+        <PushLab />
+        <WorldGuide onOpenReplay={openReplay} />
+        <div className={s.lab}>
+          <h2>{t("Inside the recordings", "真机回放与误差分析")}</h2>
+          <div><a href="#compare">{t("Compare paths", "对比轨迹")} ↓</a><a href="#method">{t("Method", "研究方法")} ↓</a></div>
         </div>
         <section id="evaluation" tabIndex={-1} className={s.panel} aria-label={t("Action-conditioned prediction", "动作条件预测")}>
           <div className={s.tasks}>
@@ -307,7 +308,6 @@ export default function Tabletop() {
           </div>
           <Workbench key={`${scene.id}-${replay.version}`} scene={scene} initialFrame={replay.frame} h={h} setH={setH} />
         </section>
-        <WorldGuide onOpenReplay={openReplay} />
         <ComparisonExplorer onOpenReplay={openReplay} />
         <section id="method" className={s.method}>
           <div className={s.kicker}>{t("Method", "研究方法")}</div>

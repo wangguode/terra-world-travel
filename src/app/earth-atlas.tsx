@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Expand, MoveHorizontal, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Expand, MoveHorizontal, X } from "lucide-react";
 import { EARTH_PRESETS } from "@/lib/earth-presets";
 import { useLanguage } from "@/lib/language-context";
 import s from "./earth-atlas.module.css";
@@ -97,10 +97,20 @@ export function EarthAtlas() {
   }, [longitude]);
 
   return <section className={s.atlas} aria-label={t("Earth observations", "地球观测")}>
+    <div className={s.stage}>
+      <div className={s.copy}>
+        <div className={s.subject}>{t("World models", "世界模型")}</div>
+        <h1>{t("What happens", "如果这样做，")}<br/>{t("next?", "接下来会怎样？")}</h1>
+        <p>{t("A photo captures a moment. A world model learns how a scene changes when you act.", "照片记录眼前的世界。世界模型从数据中学习，预测一个动作会带来什么变化。")}</p>
+        <div className={s.actions}>
+          <a href="#simulate">{t("Run an experiment", "动手做实验")} <ArrowDown size={17}/></a>
+          <a href="#guide">{t("Try a prediction", "试着预测一次")} →</a>
+        </div>
+      </div>
     <div className={s.orbit}>
       <div className={s.sphere}>
         {available ? <>
-          <canvas width={640} height={640} ref={canvas} data-longitude={longitude}
+          <canvas width={848} height={848} ref={canvas} data-longitude={longitude}
             tabIndex={0} aria-label={t("Rotate Earth with the left and right arrows", "用左右方向键旋转地球")}
             onKeyDown={event => {
               if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
@@ -121,12 +131,13 @@ export function EarthAtlas() {
       </div>
       {available && <div className={s.credit}><MoveHorizontal size={14}/>{t("Drag", "拖动旋转")} · <a href={`${nasa}blue-marble-next-generation/base-topography-bathymetry/`} target="_blank" rel="noreferrer">NASA Blue Marble · 2004</a></div>}
     </div>
+    </div>
     <div className={s.rail}>
-      <strong>{t("Earth from orbit", "从太空看地球")}</strong>
+      <strong>{t("From orbit", "从太空看地球")}<small>NASA / ISS</small></strong>
       {photos.map(item => <button key={item.id} aria-pressed={item === photo} onClick={() => {
         setPhoto(item); setLongitude(item.place.center[0] - 24);
       }}>
-        <Image src={`/atlas/${item.id}-small.webp`} width={64} height={42} alt="" />
+        <Image src={`/atlas/${item.id}-small.webp`} width={100} height={66} alt="" />
         <span>{t(item.place.english, item.place.label)}<small>{item.date}</small></span>
       </button>)}
       <button className={s.expand} onClick={open}><Expand size={15}/>{t("View ISS photo", "查看空间站实拍")}</button>

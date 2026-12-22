@@ -28,6 +28,11 @@ async function run() {
     const page = await context.newPage();
     report.chrome = browser.version();
     const compass = page.getByLabel("Flight Compass");
+    const layer = page.getByTitle("估算建筑轮廓");
+    const vectorTiles = new Set();
+    page.on("response", response => {
+      if (response.ok() && /tiles\.openfreemap\.org\/.*\/14\/\d+\/\d+/.test(response.url())) vectorTiles.add(response.url());
+    });
     const coords = page.getByLabel("Camera coordinates");
     const waitForTerrain = async () => {
       await expect(page.locator("#hero-3d-world [aria-busy]")).toHaveAttribute("aria-busy", "false", { timeout: 45000 });
@@ -57,6 +62,7 @@ async function run() {
     await expect(page.getByLabel("Flight Compass")).toBeVisible({ timeout: 10000 });
     await expect(page).toHaveURL(/flight=matterhorn/);
     await waitForTerrain();
+    await expect(layer).toHaveAttribute("aria-pressed", "false");
     const dayShot = path.join(OUT_DIR, "earth-pilot-matterhorn-day-1440.png");
     await page.screenshot({ path: dayShot });
     report.screenshots.push(dayShot);
@@ -106,6 +112,10 @@ async function run() {
     await page.getByRole("button", { name: "纽约曼哈顿" }).click();
     await waitForTerrain();
     await expect(compass.locator("strong")).toContainText("209°");
+    await expect(layer).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => vectorTiles.size, {timeout: 30000}).toBeGreaterThan(0);
+    await expect(page.getByText("建筑高度为估算值")).toBeVisible();
+    report.checks.manhattanZ14 = vectorTiles.size;
     const manhattanPilotShot = path.join(OUT_DIR, "earth-pilot-manhattan-1440.png");
     await page.screenshot({ path: manhattanPilotShot });
     report.screenshots.push(manhattanPilotShot);
@@ -128,6 +138,22 @@ async function run() {
     await expect(page.getByLabel("Flight Compass")).toHaveCount(0);
     await page.getByRole("button", { name: "自由驾驶" }).click();
     await expect(page).toHaveURL(/flight=manhattan/);
+    await layer.click();
+    await expect(layer).toHaveAttribute("aria-pressed", "false");
+    for (const [id, name] of [["venice", "威尼斯"], ["hongkong", "香港维港"]]) {
+      vectorTiles.clear();
+      await page.getByRole("button", { name }).click();
+      await expect(layer).toHaveAttribute("aria-pressed", "true");
+      await waitForTerrain();
+      await expect.poll(() => vectorTiles.size, {timeout: 30000}).toBeGreaterThan(0);
+      await expect(page.getByText("建筑高度为估算值")).toBeVisible();
+      report.checks[id + "Z14"] = vectorTiles.size;
+      const file = path.join(OUT_DIR, `earth-pilot-${id}-1440.png`);
+      await page.screenshot({path:file});
+      report.screenshots.push(file);
+    }
+    await page.getByRole("button", { name: "纽约曼哈顿" }).click();
+    await expect(layer).toHaveAttribute("aria-pressed", "false");
     await page.getByRole("button", { name: "太空地球" }).click();
     await expect(page).not.toHaveURL(/flight=/);
     await page.waitForTimeout(2600);

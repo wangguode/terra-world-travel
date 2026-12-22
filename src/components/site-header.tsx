@@ -19,11 +19,10 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
   const { lang, toggleLang } = useLanguage();
   const pathname = usePathname();
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
-  const active = hash === "#applications" ? "#guide" : hash;
+  const active = hash === "#applications" ? "#guide" : ["#compare", "#method"].includes(hash) ? "#evaluation" : hash;
   const t = (en: string, zh: string) => (lang === "en" ? en : zh);
   const overlay = variant === "overlay";
   const archive = pathname === "/research" || pathname.startsWith("/research/");
-  const docs = pathname === "/docs" || pathname.startsWith("/docs/");
 
   return (
     <header className={`site-header${overlay ? " site-header-overlay" : ""}`}>
@@ -39,18 +38,14 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
         <nav aria-label={t("Primary", "主导航")}>
           <Link prefetch={false} href="/earth" aria-current={pathname === "/earth" || (pathname === "/" && hash === "#earth") ? "page" : undefined}>{t("Earth", "探索地球")}</Link>
           {[
-            ["#evaluation", t("Replay", "真机回放")],
+            ["#simulate", t("Simulation", "动作实验")],
             ["#guide", t("World models", "认识世界模型")],
-            ["#compare", t("Compare", "对比")],
-            ["#method", t("Method", "方法")],
+            ["#evaluation", t("Replay", "真机回放")],
           ].map(([id, label]) => (
             <a key={id} href={`/${id}`} aria-current={pathname === "/" && active === id ? "page" : undefined}>{label}</a>
           ))}
           <Link href="/research" aria-current={archive ? "page" : undefined}>
-            {t("Archive", "归档")}
-          </Link>
-          <Link href="/docs" aria-current={docs ? "page" : undefined}>
-            {t("Docs", "文档")}
+            {t("Research", "研究归档")}
           </Link>
         </nav>
         <div className="site-actions">

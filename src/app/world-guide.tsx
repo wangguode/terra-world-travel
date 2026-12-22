@@ -58,7 +58,7 @@ export function WorldGuide({ onOpenReplay }: { onOpenReplay: OpenReplay }) {
             </div>}
         </div>
       </div>
-      <p>{t("This exercise checks two rules against one recorded action sequence. It cannot show what would have happened under a different command. That would require a model or another trial.", "这里用同一段真机记录检验两种预测规则。录像只能告诉我们实际发生了什么。要回答「如果换一条指令会怎样」，还需要模型推演或再做一次实验。")}</p>
+      <p>{t("Unlike the simulation, a recording captures only one sequence of actions. Here we can change the prediction rule, not the robot’s commands.", "仿真可以换个方向再试。真机录像只记录了一种操作，所以这里改变的是预测规则，而不是机器人的指令。")} <a href="#applications">{t("Explore applications", "了解世界模型的应用")} ↓</a></p>
     </section>
     <section id="applications" className={s.guide} aria-labelledby="use-title">
       <div className={s.label}>{t("Research directions", "研究方向与应用")}</div>
@@ -69,7 +69,7 @@ export function WorldGuide({ onOpenReplay }: { onOpenReplay: OpenReplay }) {
       </article>)}</div>
       <p>{t("A vision-language-action policy such as ", "例如，视觉语言动作模型（VLA）")}
         <a href="https://openvla.github.io/" target="_blank" rel="noreferrer">OpenVLA <ArrowUpRight size={14}/></a>
-        {t(" takes an image and an instruction and proposes a move. A world model predicts the consequences of a move. A planner can compare those futures before acting. TERRA tests one piece: how to measure a prediction against a real recording.", " 根据图像和指令提出「下一步怎么做」。世界模型推演「这样做会怎样」。规划器可以比较几种后果再选择动作。TERRA 目前只验证其中一环：如何用真机记录衡量预测误差。")}</p>
+        {t(" takes an image and an instruction and proposes a move. A world model predicts the consequences of a move. A planner can compare those futures before acting. Here you can change a simulated action or test a prediction against a recording.", " 根据图像和指令提出「下一步怎么做」。世界模型推演「这样做会怎样」。规划器可以比较几种后果再选择动作。在这里，你可以改变仿真中的动作，也可以用真机记录检验预测。")}</p>
     </section>
   </>;
 }

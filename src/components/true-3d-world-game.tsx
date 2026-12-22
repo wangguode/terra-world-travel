@@ -51,6 +51,12 @@ const LIGHT_THEMES: Record<AtmosphereTheme, maplibregl.LightSpecification> = {
   },
 };
 
+// Coastal presets have incomplete z13/14 DEM coverage. Keep mountain detail
+// separate from the lower-resolution terrain below the city extrusions.
+function dem(id: string) {
+  return EARTH_PRESETS.find(p => p.id === id)?.city ? "coastalDem" : "terrainDem";
+}
+
 const FLIGHTS = EARTH_PRESETS.filter(preset => !preset.isOrbit);
 const PILOT_PITCH = 78;
 const RAD = Math.PI / 180;
@@ -137,7 +143,8 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     speedKmh: number; heading: number;
   } | null>(null);
   const [minimal, setMinimal] = useState(false);
-  const [buildings, setBuildings] = useState(false);
+  const [layerChoices, setLayerChoices] = useState<Record<string, boolean>>({});
+  const [buildingError, setBuildingError] = useState(false);
   const [terrainError, setTerrainError] = useState(false);
   const [imageryError, setImageryError] = useState(false);
 
@@ -177,7 +184,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
           projection: {
             type: "globe",
           },
-          terrain: initial.isOrbit ? undefined : { source: "terrainDem", exaggeration: 1 },
+          terrain: initial.isOrbit ? undefined : { source: dem(initial.id), exaggeration: 1 },
           light: LIGHT_THEMES.day,
           sources: {
             satellite: {
@@ -197,6 +204,13 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
               encoding: "terrarium",
               tileSize: 512,
               maxzoom: 14,
+            },
+            coastalDem: {
+              type: "raster-dem",
+              tiles: ["https://tiles.mapterhorn.com/{z}/{x}/{y}.webp"],
+              encoding: "terrarium",
+              tileSize: 512,
+              maxzoom: 12,
             },
             relief: {
               type: "raster-dem",
@@ -226,6 +240,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
             },
             {
               id: "alpine-relief",
+              layout: { visibility: initial.city ? "none" : "visible" },
               type: "hillshade",
               source: "relief",
               minzoom: 9,
@@ -240,12 +255,13 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
             },
             {
               id: "real-3d-buildings",
-              layout: { visibility: "none" },
-              filter: [">", ["to-number", ["get", "render_height"], 0], 0],
+              layout: { visibility: initial.city ? "visible" : "none" },
+              filter: ["all", ["!=", ["get", "hide_3d"], true], [">", ["to-number", ["get", "render_height"], 0], ["step", ["zoom"], 20, 15, 15, 16, 0]]],
               type: "fill-extrusion",
               source: "openmaptiles",
               "source-layer": "building",
-              minzoom: 13.8,
+              // The z13 tiles contain merged footprints without heights.
+              minzoom: 14,
               paint: {
                 "fill-extrusion-color": [
                   "interpolate",
@@ -262,7 +278,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
                 ],
                 "fill-extrusion-height": ["to-number", ["get", "render_height"], 0],
                 "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
-                "fill-extrusion-opacity": 0.95,
+                "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0.32, 15, 0.78, 17, 0.88],
                 "fill-extrusion-vertical-gradient": true,
               },
             },
@@ -284,11 +300,13 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) queueMicrotask(() => setIsCinematic(false));
     map.on("error", (event) => {
+      if ("sourceId" in event && event.sourceId === "openmaptiles") setBuildingError(true);
       if ("sourceId" in event && event.sourceId === "satellite") setImageryError(true);
-      if ("sourceId" in event && event.sourceId === "terrainDem") setTerrainError(true);
+      if ("sourceId" in event && event.sourceId === dem(activeIdRef.current)) setTerrainError(true);
     });
     map.on("sourcedata", (event) => {
-      if (event.sourceId === "terrainDem" && event.tile?.state === "loaded") setTerrainError(false);
+      if (event.sourceId === "openmaptiles" && event.tile?.state === "loaded") setBuildingError(false);
+      if (event.sourceId === dem(activeIdRef.current) && event.tile?.state === "loaded") setTerrainError(false);
       if (event.sourceId === "satellite" && event.tile?.state === "loaded") {
         setImageryError(false);
         setReady(true);
@@ -304,7 +322,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     // Only request a DEM near the surface. A 1:1 vertical scale also keeps elevation readings in metres.
     map.on("zoom", () => {
       if (!map.getSource("terrainDem")) return;
-      if (map.getZoom() >= 9 && !map.getTerrain()) map.setTerrain({ source: "terrainDem", exaggeration: 1 });
+      if (map.getZoom() >= 9 && !map.getTerrain()) map.setTerrain({ source: dem(activeIdRef.current), exaggeration: 1 });
       if (map.getZoom() < 8 && map.getTerrain()) map.setTerrain(null);
     });
     map.on("resize", () => {
@@ -471,7 +489,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
           );
           const elevation = altitude + rise - distance * Math.cos(pitch * RAD) / target.meterInMercatorCoordinateUnits();
           // Don't lock in a temporary sea-level target while the first DEM is in flight.
-          if (map.getCenterClampedToGround() && (map.getCenterElevation() !== 0 || map.isSourceLoaded("terrainDem"))) {
+          if (map.getCenterClampedToGround() && (map.getCenterElevation() !== 0 || map.isSourceLoaded(dem(activeIdRef.current)))) {
             map.setCenterClampedToGround(false);
           }
           map.jumpTo({ center: target.toLngLat().wrap(), elevation, zoom, bearing: nextBearing, pitch }, { pilotStep: true });
@@ -490,7 +508,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
         sampleTime = 0;
         const c = isPilotModeRef.current && map.getZoom() >= 9 ? pilotEye(map).eye.toLngLat().wrap() : map.getCenter().wrap();
         const z = map.getZoom();
-        const elev = map.getTerrain() && map.isSourceLoaded("terrainDem") ? map.queryTerrainElevation(c) : null;
+        const elev = map.getTerrain() && map.isSourceLoaded(dem(activeIdRef.current)) ? map.queryTerrainElevation(c) : null;
         const speedMps = Math.hypot(physics.velForward, physics.velRight);
         const hdg = Math.round(((map.getBearing() % 360) + 360) % 360);
         setTelemetry({
@@ -524,11 +542,25 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
 
   const currentPreset = EARTH_PRESETS.find((p) => p.id === activeId) ?? EARTH_PRESETS[0];
 
+  const buildings = layerChoices[activeId] ?? Boolean(currentPreset.city);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (ready && map?.getLayer("real-3d-buildings")) {
+      map.setLayoutProperty("real-3d-buildings", "visibility", buildings ? "visible" : "none");
+    }
+  }, [ready, buildings]);
+
   const flyToPreset = (preset: EarthPreset) => {
     const map = mapRef.current;
     if (!map) return;
 
+    activeIdRef.current = preset.id;
     setActiveId(preset.id);
+    setTerrainError(false);
+    map.setLayoutProperty("alpine-relief", "visibility", preset.city ? "none" : "visible");
+    if (!preset.isOrbit && map.getTerrain() && map.getTerrain()?.source !== dem(preset.id)) {
+      map.setTerrain({ source: dem(preset.id), exaggeration: 1 });
+    }
     map.setCenterClampedToGround(true);
     if (preset.isOrbit) {
       setIsPilotMode(false);
@@ -616,7 +648,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     <nav hidden={minimal} className={overview ? ui.launch : ui.dock} aria-label={t("Destinations", "目的地")}>
       {(overview ? FLIGHTS : EARTH_PRESETS).map((preset) => {
         const primary = overview && preset === FLIGHTS[0];
-        const city = preset.id === "manhattan" || preset.id === "hongkong" || preset.id === "venice";
+        const city = preset.city;
         const Icon = primary ? Plane : preset.isOrbit ? Globe2 : city ? Building2 : Mountain;
         const name = t(preset.english, preset.label);
         return (
@@ -684,6 +716,8 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
             isPilotMode ? `${t("Pilot", "自由驾驶")} · ${t(currentPreset.english, currentPreset.label)}` :
             currentPreset.isOrbit ? t("Orbital view", "轨道卫星全景") : t("Terrain view", "地形视角")}
         </div>
+        {buildings && <div className={ui.layer} role="status">{buildingError ? t("Buildings unavailable", "建筑数据暂不可用") :
+          (telemetry?.zoom ?? currentPreset.zoom) < 14 ? t("Zoom in for buildings", "放大后显示建筑") : t("Estimated building heights", "建筑高度为估算值")}</div>}
         {!isPilotMode && <h1>{t(currentPreset.english, currentPreset.label)}</h1>}
         <div className={ui.coords} aria-label="Camera coordinates">
           {telemetry && <>{telemetry.lat}　{telemetry.lon}</>}
@@ -701,9 +735,8 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       <div className={ui.tools}>
         <button title={minimal ? t("Show controls", "显示控件") : t("Hide controls", "隐藏控件")} onClick={() => setMinimal(v => !v)}>{minimal ? <Eye/> : <EyeOff/>}</button>
         {!minimal && <>
-        {!currentPreset.isOrbit && <button aria-pressed={buildings} title={t("Estimated building outlines", "估算建筑轮廓")} onClick={() => {
-          mapRef.current?.setLayoutProperty("real-3d-buildings", "visibility", buildings ? "none" : "visible");
-          setBuildings(!buildings);
+        {!currentPreset.isOrbit && <button disabled={!ready} aria-pressed={buildings} title={t("Estimated building outlines", "估算建筑轮廓")} onClick={() => {
+          setLayerChoices(choices => ({ ...choices, [activeId]: !buildings }));
         }}><Building2/></button>}
         {!isPilotMode && <button title={isCinematic ? t("Pause orbit", "暂停巡航") : t("Resume orbit", "继续巡航")} onClick={() => setIsCinematic(v => !v)}>
           {isCinematic ? <Pause/> : <Play/>}

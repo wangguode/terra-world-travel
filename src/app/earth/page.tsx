@@ -3,7 +3,7 @@ import EarthClient from "./earth-client";
 
 const title = "Explore Earth · TERRA";
 const description =
-  "Explore six locations with satellite imagery and elevation data. These are mapped observations, not live imagery or predictions.";
+  "Explore six locations with satellite imagery, terrain and estimated city building heights. These are mapped observations, not live imagery or predictions.";
 
 export const metadata: Metadata = {
   title,

@@ -668,3 +668,14 @@ nextjs-portal {
     transition: none !important;
   }
 }
+
+/* Shared masthead and deep links */
+.site-header nav { font-size:14px; }
+.site-header .site-lang { border:0; background:transparent; font-size:14px; }
+.site-header .terra-btn-primary { border-radius:99px; background:#142033; font-size:14px; font-weight:500; }
+.site-header .terra-btn-primary:hover { background:#174ab0; }
+#simulate, #earth { scroll-margin-top:var(--header-h); }
+@media(max-width:1100px) {
+  #simulate, #earth { scroll-margin-top:135px; }
+  .site-header nav { font-size:12px; }
+}

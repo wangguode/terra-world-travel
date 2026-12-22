@@ -20,8 +20,8 @@ export default function EarthArchive() {
         <div className="terra-wrap" style={{ padding: "28px 0 12px" }}>
           <p className="terra-muted">
             {t(
-              "MapLibre projects recorded imagery onto elevation data. The camera moves, not the world. This is not a live feed or a model prediction.",
-              "MapLibre 将历史影像铺在高程数据上。飞行改变的是观察视角，不是实时画面，也不是模型对未来的预测。",
+              "MapLibre projects recorded imagery onto elevation data. City views add estimated OpenStreetMap building heights where available. This is not a live feed or a model prediction.",
+              "MapLibre 将历史影像铺在高程数据上。城市默认叠加有高度数据的建筑轮廓。建筑高度可能为估算值，不是实时画面，也不是模型对未来的预测。",
             )}
           </p>
           {/* A full navigation clears the flight query before the legacy redirect runs. */}

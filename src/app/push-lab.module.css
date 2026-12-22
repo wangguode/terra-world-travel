@@ -1,0 +1,25 @@
+.section { padding-top:clamp(48px,6vw,92px); }
+.label { font:600 12px var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+.section h2 { font-size:clamp(28px,3.3vw,48px); line-height:1.15; letter-spacing:-.045em; font-weight:600; margin:12px 0 30px; }
+.layout { display:grid; grid-template-columns:1.45fr 1fr; gap:6%; align-items:center; }
+.board { border-radius:24px; overflow:hidden; background:linear-gradient(145deg,#eef6fc,#d7e8f9); }
+.board svg { display:block; width:100%; }
+.board circle:last-child,.board g rect { filter:drop-shadow(.006px -.009px .007px #123e7077); }
+.board figcaption { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; font-size:13px; padding:12px 18px; color:#344765; background:#edf4fa; }
+.board figcaption span { display:inline-flex; align-items:center; gap:6px; }
+.board figcaption span::before { content:""; width:24px; border-top:2px dashed #475671; }
+.board figcaption .current::before { border-top:3px solid #155dd9; }
+.board figcaption .previous::before { border-top:3px dashed #9260cb; }
+.section .controls h3 { font-size:clamp(22px,2vw,30px); letter-spacing:-.035em; line-height:1.2; }
+.choices,.row { display:flex; gap:12px; align-items:center; margin-top:20px; }
+.choices button { font-weight:550; padding:10px 0; flex:1; border-radius:12px; border:1px solid #cdd9e6; }
+.choices button[aria-pressed=true] { color:#134cb1; border-color:#155dd9; background:#edf5ff; }
+.choices button:hover { border-color:#155dd9; }
+.row .run { background:#155dd9; color:white; border-radius:40px; padding:13px 22px; font-weight:550; }
+.row .run:hover { background:#124bad; }
+.results div { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; border-top:1px solid #d3dde8; margin-top:16px; padding-top:12px; }
+.results b { font-weight:600; }
+.controls .export { color:#164f9f; margin-top:18px; font-size:13px; }
+.section > p { max-width:78ch; margin:24px 0 10px; }
+.section small { color:#52647c; font-size:13px; }
+@media(max-width:900px) { .layout { grid-template-columns:1fr; gap:24px; } }

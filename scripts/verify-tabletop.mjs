@@ -20,7 +20,13 @@ try {
     await ready('desk01');
     await page.screenshot({ path: `screenshots/089/${name}.png` });
   };
+  const clips = [];
+  page.on('request', r => { if (r.url().endsWith('.mp4')) clips.push(r.url()); });
+  const openReplay = () => page.locator('nav a[href="/#evaluation"]').click();
   await page.goto(base);
+  await expect(page.locator('#earth canvas')).toHaveAttribute('data-longitude', /.+/);
+  assert.deepEqual(clips, [], 'Earth should not request robot video');
+  await openReplay();
   await shot('en');
   await expect(frame).toHaveValue('202');
   await expect(page.locator('video')).toHaveAttribute('poster', /desk01\.jpg$/);
@@ -73,8 +79,8 @@ try {
   await expect(frame).toHaveValue('30');
   await expect(page.locator('#applications article')).toHaveCount(3);
   for (const [label, scene, horizon] of [['Sort blocks', 'desk01', 15], ['Open door', 'microwave', 6]]) {
-    await page.locator('nav a[href="/#compare"]').click();
-    await expect(page.locator('nav [aria-current]')).toHaveText('Compare');
+    await page.locator('a[href="#compare"]').click();
+    await expect(page.locator('nav [aria-current]')).toHaveText('Replay');
     await button(new RegExp(`^${label} · ${horizon}f`)).click();
     await button('Worst tracking window').click();
     const end = (await page.locator('#compare p').filter({hasText: '→'}).innerText()).match(/→ (\d+)/)[1];
@@ -100,8 +106,9 @@ try {
   await page.goto(new URL('/?flight=matterhorn', base).href, { waitUntil: 'domcontentloaded' });
   await page.waitForURL(/\/earth/);
   await page.getByRole('link', { name: 'TERRA', exact: true }).click();
+  await expect(page).toHaveURL(new URL('/', base).href);
+  await openReplay();
   await ready('desk01');
-  assert.equal(page.url(), new URL('/', base).href);
   assert.deepEqual(errors, []);
   console.log('089 guide, exact replay handoff, playback, horizons, CSV, languages, mobile, contact and Earth return passed');
 } finally {

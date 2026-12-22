@@ -1,24 +1,40 @@
 # TERRA · World Models & Spatial Intelligence
 
-**What can we observe, and what can we predict?** Rotate Earth, inspect an astronaut photograph, then predict a robot’s next move. Experiment 089 scores two fixed rules against four real recordings in your browser. No VLA inference runs here.
+**What can we observe, and what can we predict?** Rotate Earth, inspect an astronaut photograph, change one action in a simulation, then test a prediction against a recorded robot motion. Experiment 089 scores two fixed rules against four real recordings in your browser. No VLA inference runs here.
 
 [![Live](https://img.shields.io/badge/live-terra.statementflow.win-2563eb?style=flat-square)](https://terra.statementflow.win/)
 ![Next.js](https://img.shields.io/badge/Next.js-black?style=flat-square&logo=nextdotjs)
 ![License MIT](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)
 
-[**Explore TERRA**](https://terra.statementflow.win/) · [Try a prediction](https://terra.statementflow.win/#guide) · [Applications](https://terra.statementflow.win/#applications) · [Comparison](https://terra.statementflow.win/#compare) · [Method](https://terra.statementflow.win/#method) · [For teams](https://terra.statementflow.win/#teams) · [Docs](https://terra.statementflow.win/docs) · [Reproducibility](https://terra.statementflow.win/docs/reproducibility) · [Archive](https://terra.statementflow.win/research) · [Verify 089](#verify-089) · [Run locally](#run-locally) · [Author profile](https://github.com/wangguode)
+[**Explore TERRA**](https://terra.statementflow.win/) · [Run the simulation](https://terra.statementflow.win/#simulate) · [Try a prediction](https://terra.statementflow.win/#guide) · [Applications](https://terra.statementflow.win/#applications) · [Comparison](https://terra.statementflow.win/#compare) · [Method](https://terra.statementflow.win/#method) · [For teams](https://terra.statementflow.win/#teams) · [Docs](https://terra.statementflow.win/docs) · [Reproducibility](https://terra.statementflow.win/docs/reproducibility) · [Archive](https://terra.statementflow.win/research) · [Verify 089](#verify-089) · [Run locally](#run-locally) · [Author profile](https://github.com/wangguode)
 
 [![TERRA · Earth observations and robot motion evaluation](./docs/terra-089.jpg)](https://terra.statementflow.win/)
 
-**[Observe Earth](https://terra.statementflow.win/#earth)** — Rotate NASA’s Blue Marble, open a dated ISS photograph, then fly over [Mount Fuji](https://terra.statementflow.win/earth?flight=fuji), [Venice](https://terra.statementflow.win/earth?flight=venice) or [Manhattan](https://terra.statementflow.win/earth?flight=manhattan). Flights project separate imagery onto elevation data. Moving the camera is not a prediction or a live feed. [Image sources and credits](./public/atlas/CREDITS.md).
+**[Observe Earth](https://terra.statementflow.win/#earth)** — Rotate NASA’s Blue Marble, open a dated ISS photograph, then fly over [Mount Fuji](https://terra.statementflow.win/earth?flight=fuji), [Venice](https://terra.statementflow.win/earth?flight=venice) or [Manhattan](https://terra.statementflow.win/earth?flight=manhattan). Flights project separate imagery onto elevation data. Manhattan, Venice and [Hong Kong](https://terra.statementflow.win/earth?flight=hongkong) start with building outlines on. Heights from OpenFreeMap may be estimated; only features with usable heights appear, with more detail as you zoom in. The layer toggle remembers your choice per location until you leave the explorer. Moving the camera is not a prediction or a live feed. [Image sources and credits](./public/atlas/CREDITS.md).
 
 Desktop flight controls: W/A/S/D to move, Q/E to turn, Space/F to climb or descend. Terrain needs WebGL and network access; the homepage does not need WebGL. Legacy links `/?flight=matterhorn` and `#hero-3d-world` redirect to `/earth`.
 
 **What is a world model?** It learns how an environment evolves. A policy proposes a move; an action-conditioned world model predicts its consequences. A planner can use those predictions to compare moves before acting. Explore examples in robotics, interactive environments and driving simulation.
 
+### [Can one degree change the outcome?](https://terra.statementflow.win/#simulate)
+
+[![Two simulated launches, one glancing collision and one direct hit](./docs/terra-push.jpg)](https://terra.statementflow.win/#simulate)
+
+The browser runs [a frictionless cannon-es scene](./src/lib/push.ts) on demand. Launch a 1 kg ball with a 1 N·s impulse. The dashed forecast assumes constant velocity; the simulator checks collisions at 120 Hz. Compare the ball’s center after one second with the forecast **and** with the target. These are different tests:
+
+| Angle | First contact step | Forecast error | Center inside target |
+| --- | ---: | ---: | --- |
+| 14° | 63 | 38.3 cm | No |
+| 15° | None | < 0.01 cm | Yes |
+| 20° | None | < 0.01 cm | No |
+
+Export the last two distinct runs as JSON, including the scene, 121 positions per run and the first contact step. These results describe this particular geometry and time step, not a trained predictor or a physical robot.
+
+### Real robot recordings
+
 **[Try it in two steps](https://terra.statementflow.win/#guide)** — Start at frame 187. Guess which rule is closer after half a second, then after one frame. Reveal the recorded endpoints and open the exact window in the replay. The rules illustrate how to check a prediction; they are **not** learned world models. The recordings cannot tell us what a different command would have done.
 
-**世界模型入门**：先转动地球，查看空间站实拍和同一地点的地形。再从同一帧真机录像出发，猜半秒后和下一帧的夹爪位置，再用真机记录核对。了解机器人规划、交互环境与驾驶仿真的不同用法，区分「选择动作」与「预测动作的后果」。
+**世界模型入门**：先转动地球，查看空间站实拍和同一地点的地形。接着在物理仿真中把发射角从 14° 改为 15°，观察小球是擦到挡板还是穿过空隙。再从同一帧真机录像出发，猜半秒后和下一帧的夹爪位置，再用真机记录核对。了解机器人规划、交互环境与驾驶仿真的不同用法，区分「选择动作」与「预测动作的后果」。
 
 **089 · `/`** — Replay four recorded SO-101 tabletop tasks. Compare action tracking with holding still at 1, 6, 15 and 30 frames. Scrub the video or error plot, jump to the largest tracking error, and export every window as CSV. Switch between English and 中文 in the header.
 
@@ -37,6 +53,7 @@ The homepage also includes an interactive comparison explorer at `/#compare`. Pi
 ```sh
 node --test scripts/verify-089.mjs  # offline: independent check of all 6,620 windows
 # With Chrome and npm run dev running in another terminal:
+WORLD_URL=http://localhost:3000 node scripts/verify-push.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-tabletop.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-atlas.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-world.mjs

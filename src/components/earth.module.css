@@ -118,3 +118,14 @@
   .studies a { padding:18px 32px 18px 0; }
   .studies a + a { border-left:none; border-top:1px solid var(--line); }
 }
+.layer { font-size:12px; color:#d8e7fc; margin-top:4px; }
+@media (min-width:760px) {
+  .compass { top:24px; padding:10px 16px; }
+  .local { bottom:124px; padding:16px 20px; border-radius:16px; }
+  .local .mode { color:white; font-size:15px; letter-spacing:0; text-transform:none; }
+  .local .pilot, .dock button[aria-pressed=true] { background:#fff; color:#142337; }
+  .local .pilot:hover { background:#e4eeff; }
+  .dock { border-radius:40px; gap:1px; }
+  .dock button { border-radius:28px; padding:11px clamp(10px,1.25vw,22px); }
+  .tools { right:24px; }
+}

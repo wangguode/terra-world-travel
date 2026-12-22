@@ -7,6 +7,7 @@ export interface EarthPreset {
   pitch: number;
   bearing: number;
   isOrbit?: boolean;
+  city?: boolean;
 }
 
 export const EARTH_PRESETS: EarthPreset[] = [
@@ -34,7 +35,8 @@ export const EARTH_PRESETS: EarthPreset[] = [
     label: "纽约曼哈顿",
     english: "Manhattan",
     center: [-73.9855, 40.7484],
-    zoom: 13.95,
+    city: true,
+    zoom: 15.15,
     pitch: 55,
     // Look down the street grid toward the harbor, away from the upper Hudson imagery seam.
     bearing: -151,
@@ -53,7 +55,8 @@ export const EARTH_PRESETS: EarthPreset[] = [
     label: "威尼斯",
     english: "Venice",
     center: [12.335, 45.437],
-    zoom: 13.65,
+    city: true,
+    zoom: 14.85,
     pitch: 52,
     bearing: 135,
   },
@@ -61,10 +64,11 @@ export const EARTH_PRESETS: EarthPreset[] = [
     id: "hongkong",
     label: "香港维港",
     english: "Hong Kong",
-    center: [114.1694, 22.2855],
-    zoom: 13.6,
+    center: [114.164, 22.2795],
+    city: true,
+    zoom: 15.05,
     pitch: 57,
-    bearing: -18,
+    bearing: 159,
   },
   {
     id: "zhangjiajie",
