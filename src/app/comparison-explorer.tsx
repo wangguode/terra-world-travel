@@ -62,6 +62,7 @@ export function ComparisonExplorer({
   const [h, setH] = useState(15);
   const [series, setSeries] = useState<Series>("all");
   const matrixWrap = useRef<HTMLDivElement>(null);
+  const skipMatrixCenter = useRef(true);
   const scene = scenes.find((item) => item.id === sceneId) ?? scenes[0];
   const frames = episodes[sceneId];
   const result = useMemo(() => evaluate(frames, h), [frames, h]);
@@ -125,8 +126,18 @@ export function ComparisonExplorer({
   const holdPoint = project([window.hold], bounds).split(",");
 
   useEffect(() => {
-    const active = matrixWrap.current?.querySelector("[aria-pressed='true']");
-    active?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    if (skipMatrixCenter.current) {
+      skipMatrixCenter.current = false;
+      return;
+    }
+    const wrap = matrixWrap.current;
+    const active = wrap?.querySelector<HTMLElement>("[aria-pressed='true']");
+    if (!wrap || !active) return;
+    // Keep centering inside the matrix scroller. scrollIntoView also moves the page.
+    const wrapBox = wrap.getBoundingClientRect();
+    const cellBox = active.getBoundingClientRect();
+    const delta = cellBox.left + cellBox.width / 2 - (wrapBox.left + wrapBox.width / 2);
+    wrap.scrollTo({ left: Math.max(0, wrap.scrollLeft + delta), behavior: "smooth" });
   }, [sceneId, h]);
 
   return (

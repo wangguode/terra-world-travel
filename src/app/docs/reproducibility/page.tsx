@@ -90,6 +90,7 @@ WORLD_URL=http://localhost:3000 node scripts/verify-observation.mjs`}</pre>
           </section>
 
           <p className={s.links}>
+            <Link href="/docs">{t("Documentation hub", "文档首页")}</Link>
             <Link href="/#compare">{t("Open the comparison explorer", "打开对比浏览器")}</Link>
             <Link href="/">{t("Open the evaluation replay", "打开评测回放")}</Link>
             <a href="https://github.com/wangguode/terra-world-travel">{t("Source", "源码")}</a>

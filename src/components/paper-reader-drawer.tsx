@@ -173,8 +173,8 @@ export function PaperReaderDrawer({
               </p>
               <p>
                 {lang === "en"
-                  ? `In relation to TERRA, the methodologies explored in this paper directly inform our 14B Causal DiT backbone, spatial memory caching, and low-latency WebGPU edge shader decoders.`
-                  : `在与 TERRA 开源体系的协同上，该研究所验证的自回归因果注意机制与时空潜流形表征，为我们的 140 亿参数 Causal DiT 骨干网络、时空滑动记忆缓存以及 WebGPU 边缘端推流提供了关键的技术支撑。`}
+                  ? `This is an external reading note. TERRA’s current verifiable experiment is 089 gripper motion prediction; the site does not run this paper’s model.`
+                  : `这是外部阅读笔记。TERRA 当前可核验实验是 089 夹爪运动预测，本站并不运行该论文中的模型。`}
               </p>
             </div>
           </div>

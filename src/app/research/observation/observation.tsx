@@ -5,6 +5,7 @@ import { ScanLine, History, RotateCcw, Download } from 'lucide-react';
 import { useLanguage } from '@/lib/language-context';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { ArchiveBanner, ArchiveReturn } from '@/components/archive-chrome';
 import data from '../../../../public/experiments/088.json';
 import s from './observation.module.css';
 
@@ -27,7 +28,7 @@ export default function Observation() {
   };
   const checking = choice === 'conflict';
   const probe = e.halfway.probe;
-  return <><SiteHeader /><main className={s.page} lang={lang}>
+  return <><SiteHeader /><ArchiveBanner /><main className={s.page} lang={lang}>
     <header>
       <div className={s.kicker}>{t('Experiment 088   /   Spatial memory', '实验 088   /   空间记忆')}</div>
       <h1>{t('One last look before departure', '出发前，还要再看一眼吗？')}</h1>
@@ -101,6 +102,7 @@ export default function Observation() {
         <div className={s.files}>{['run-088.mjs','run-087.mjs','088.json'].map(name => <a key={name} href={'/experiments/'+name} download><Download size={14}/>{name}</a>)}</div>
       </div>
     </section>
+    <ArchiveReturn current="observation" />
     <SiteFooter />
   </main></>;
 }

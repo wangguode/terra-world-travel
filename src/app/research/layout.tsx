@@ -1,35 +1,26 @@
 import type { Metadata } from "next";
 
-// 学术知识库子页面独立 Canonical 与 OpenGraph 配置
+const title = "Archive · Earlier World Models research · TERRA";
+const description =
+  "Archive of earlier TERRA World Models and Spatial Intelligence work: DreamerV3 vs PPO, spatial memory 085–087, observation 088, 3D Earth flight, and a work-in-progress reading index.";
+
 export const metadata: Metadata = {
-  title: "World Models Research & Knowledge Graph · TERRA",
-  description:
-    "Explore synthetic spatial memory experiments and a working index of world model research.",
-  alternates: {
-    canonical: "/research",
-  },
+  title,
+  description,
+  alternates: { canonical: "/research" },
   openGraph: {
-    title: "World Models Research & Knowledge Graph · TERRA",
-    description:
-      "Spatial memory experiments, reading notes and a working index of world model research.",
+    title,
+    description,
     url: "https://terra.statementflow.win/research",
     siteName: "TERRA",
     type: "website",
-    images: [
-      {
-        url: "/images/showcase/2-knowledge-graph.png",
-        width: 1200,
-        height: 630,
-        alt: "TERRA World Models Knowledge Graph",
-      },
-    ],
+    images: [{ url: "/og/terra-089.jpg", width: 2880, height: 1900, alt: "TERRA evaluation" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "World Models Research & Knowledge Graph · TERRA",
-    description:
-      "Spatial memory experiments, reading notes and a working index of world model research.",
-    images: ["/images/showcase/2-knowledge-graph.png"],
+    title,
+    description,
+    images: ["/og/terra-089.jpg"],
   },
 };
 

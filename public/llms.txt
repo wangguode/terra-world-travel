@@ -1,6 +1,6 @@
 # TERRA
 
-> Offline tabletop robot motion-prediction evaluation. Replay four recorded SO-101 tasks, compare two fixed rules, and inspect published archive experiments. No VLA inference.
+> World Models and Spatial Intelligence research showcase. The current verifiable experiment is 089 gripper motion prediction: replay four recorded SO-101 tasks, compare two fixed rules, and inspect published archive experiments. No VLA inference.
 
 - Live application: https://terra.statementflow.win
 - GitHub repository: https://github.com/wangguode/terra-world-travel
@@ -11,14 +11,19 @@
 
 - **Tabletop evaluation (`/`)**: Replay PBench-Real episode 0 clips and score action tracking against a hold baseline at 1, 6, 15 and 30 frames.
 - **Comparison explorer (`/#compare`)**: Switch clips and horizons to compare ground-truth, tracking and hold gripper paths using the same recorded XYZ.
+- **Docs (`/docs`)**: Reproducibility commands, data and license boundaries, failure modes, and BibTeX citation.
 - **Reproducibility (`/docs/reproducibility`)**: Offline scoring commands, fixed seeds and dataset revisions, and failure modes from the published outputs.
-- **Archive**: DreamerV3 vs PPO published Atari 100k runs, synthetic spatial-memory experiments 085–088, and an Earth flight viewer.
+- **Archive (`/research`)**: DreamerV3 vs PPO published Atari 100k runs, synthetic spatial-memory experiments 085–088, 3D Earth flight (`/earth`), and a work-in-progress World Models reading index.
 
 ## Key pages
 
 - [Evaluation](https://terra.statementflow.win/): Recorded replay and per-window errors. Desk01 at 15 frames: 12.12 mm tracking vs 36.16 mm hold.
 - [Comparison explorer](https://terra.statementflow.win/#compare): Interactive ground-truth vs prediction comparison.
+- [Method](https://terra.statementflow.win/#method)
+- [Docs](https://terra.statementflow.win/docs)
 - [Reproducibility and failure modes](https://terra.statementflow.win/docs/reproducibility)
+- [Archive](https://terra.statementflow.win/research)
 - [DreamerV3 vs PPO](https://terra.statementflow.win/research/dreamer): Alien last interval 1,007.7 vs 275.4.
 - [Observation 088](https://terra.statementflow.win/research/observation): Targeted checks 71.29% on the equal-mix synthetic replay.
+- [3D Earth flight](https://terra.statementflow.win/earth)
 - [Source](https://github.com/wangguode/terra-world-travel)

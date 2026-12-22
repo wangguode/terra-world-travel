@@ -1,7 +1,7 @@
 {
-  "name": "TERRA · Tabletop Robot Motion Prediction",
+  "name": "TERRA · World Models and Spatial Intelligence",
   "short_name": "TERRA",
-  "description": "Compare motion prediction baselines on real robot trajectories, explore Earth and browse the research archive.",
+  "description": "World Models and Spatial Intelligence research showcase. Current verifiable experiment: 089 gripper motion prediction.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8fafc",

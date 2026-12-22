@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 
 // 开发者文档子页面独立 Canonical 与 OpenGraph 配置
 export const metadata: Metadata = {
-  title: "Documentation · TERRA",
+  title: "Documentation & reproducibility · TERRA",
   description:
-    "TERRA documentation, including reproducibility notes, offline scoring commands, and failure modes from the published evaluation outputs.",
+    "TERRA documentation for the 089 gripper evaluation: offline scoring commands, data and license boundaries, failure modes, and BibTeX citation. No VLA inference.",
   alternates: {
     canonical: "/docs",
   },
   openGraph: {
-    title: "Documentation · TERRA",
+    title: "Documentation & reproducibility · TERRA",
     description:
-      "TERRA documentation, including reproducibility notes, offline scoring commands, and failure modes from the published evaluation outputs.",
+      "TERRA documentation for the 089 gripper evaluation: offline scoring commands, data and license boundaries, failure modes, and BibTeX citation. No VLA inference.",
     url: "https://terra.statementflow.win/docs",
     siteName: "TERRA",
     type: "website",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Documentation · TERRA",
+    title: "Documentation & reproducibility · TERRA",
     description:
-      "TERRA documentation, including reproducibility notes, offline scoring commands, and failure modes from the published evaluation outputs.",
+      "TERRA documentation for the 089 gripper evaluation: offline scoring commands, data and license boundaries, failure modes, and BibTeX citation. No VLA inference.",
     images: ["/og/terra-089.jpg"],
   },
 };

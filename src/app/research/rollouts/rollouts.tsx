@@ -6,6 +6,7 @@ import { Download } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ArchiveBanner, ArchiveReturn } from "@/components/archive-chrome";
 import report from "../../../../public/experiments/085.json";
 import sampling from "../../../../public/experiments/086.json";
 import Timing from "./timing";
@@ -70,6 +71,7 @@ export default function Rollouts() {
   return (
     <>
     <SiteHeader />
+    <ArchiveBanner />
     <main lang={lang} className={s.page}>
       <div className={s.wrap}>
         <header className={s.hero}>
@@ -265,7 +267,8 @@ export default function Rollouts() {
           </div>
         </section>
         <Timing t={t} />
-        <SiteFooter omitObservation />
+        <ArchiveReturn current="rollouts" />
+        <SiteFooter />
       </div>
     </main>
     </>
