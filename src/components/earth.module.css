@@ -53,8 +53,8 @@
  .local .mode {letter-spacing:.08em;}
 }
 
-/* Reserve the lower edge of the first screen for the research links. */
-.explorer { --study-height: 140px; }
+/* Keep the destination dock visible below the sticky header. */
+.explorer { --study-height: var(--header-h); }
 .overview { height:calc(100dvh - var(--study-height)); min-height:520px; }
 .overview:fullscreen { height:100dvh; }
 .intro { top:52%; transform:translateY(-50%); left:5%; width:clamp(218px,19vw,280px); }
@@ -96,7 +96,7 @@
   .studies svg { right:7px; }
 }
 @media (max-width:940px) {
-  .explorer { --study-height:160px; }
+
   .intro { width:205px; }
   .studies { align-items:stretch; padding-block:16px; }
   .launch button { font-size:14px; }

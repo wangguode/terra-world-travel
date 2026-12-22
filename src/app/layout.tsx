@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://terra.statementflow.win"),
   title: "TERRA · World Models & Spatial Intelligence",
   description:
-    "What is a world model? Try a prediction, explore applications, and check two fixed rules against four real robot recordings. No VLA inference or simulation.",
+    "Explore Earth through NASA imagery, then learn how world models predict change. Test two fixed motion rules against four real robot recordings.",
   alternates: {
     canonical: "/",
   },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "TERRA · World Models & Spatial Intelligence",
     description:
-      "What is a world model? Try a prediction, explore applications, and check two fixed rules against four real robot recordings. No VLA inference or simulation.",
+      "Explore Earth through NASA imagery, then learn how world models predict change. Test two fixed motion rules against four real robot recordings.",
     url: "https://terra.statementflow.win",
     siteName: "TERRA",
     type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: "/og/terra-089.jpg",
         width: 2880,
         height: 1900,
-        alt: "TERRA recorded block sorting and half-second predictions",
+        alt: "TERRA interactive Earth, astronaut photos and robot motion evaluation",
       },
     ],
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TERRA · World Models & Spatial Intelligence",
     description:
-      "What is a world model? Try a prediction, explore applications, and check two fixed rules against four real robot recordings. No VLA inference or simulation.",
+      "Explore Earth through NASA imagery, then learn how world models predict change. Test two fixed motion rules against four real robot recordings.",
     images: ["/og/terra-089.jpg"],
   },
   appleWebApp: {

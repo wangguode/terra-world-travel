@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import EarthClient from "./earth-client";
 
-const title = "3D Earth flight · TERRA archive";
+const title = "Explore Earth · TERRA";
 const description =
-  "Archive viewer: MapLibre satellite imagery and elevation tiles. This flight is not neural video generation. Return to the 089 gripper evaluation from the archive banner.";
+  "Explore six locations with satellite imagery and elevation data. These are mapped observations, not live imagery or predictions.";
 
 export const metadata: Metadata = {
   title,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: "/earth",
     siteName: "TERRA",
     type: "website",
-    images: [{ url: "/og/terra-089.jpg", width: 2880, height: 1900, alt: "TERRA evaluation" }],
+    images: [{ url: "/og/terra-089.jpg", width: 2880, height: 1900, alt: "TERRA Earth observations and robot evaluation" }],
   },
   twitter: { title, description, card: "summary_large_image", images: ["/og/terra-089.jpg"] },
 };

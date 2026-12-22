@@ -19,10 +19,10 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
   const { lang, toggleLang } = useLanguage();
   const pathname = usePathname();
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
-  const active = hash === "#applications" ? "#guide" : hash || "#evaluation";
+  const active = hash === "#applications" ? "#guide" : hash;
   const t = (en: string, zh: string) => (lang === "en" ? en : zh);
   const overlay = variant === "overlay";
-  const archive = pathname === "/research" || pathname.startsWith("/research/") || pathname === "/earth";
+  const archive = pathname === "/research" || pathname.startsWith("/research/");
   const docs = pathname === "/docs" || pathname.startsWith("/docs/");
 
   return (
@@ -37,6 +37,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
           TERRA
         </a>
         <nav aria-label={t("Primary", "主导航")}>
+          <Link prefetch={false} href="/earth" aria-current={pathname === "/earth" || (pathname === "/" && hash === "#earth") ? "page" : undefined}>{t("Earth", "探索地球")}</Link>
           {[
             ["#evaluation", t("Replay", "真机回放")],
             ["#guide", t("World models", "认识世界模型")],

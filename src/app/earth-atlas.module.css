@@ -1,0 +1,40 @@
+.atlas { display: grid; grid-template-columns: minmax(0,1fr) 36%; align-items: center; gap: 4%; width: 100%; max-width: 620px; margin: auto; }
+.orbit { display: grid; justify-items: center; gap: 12px; min-width: 0; }
+.sphere { position: relative; width: min(100%, 312px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 12px #709effa6, 0 14px 38px #16458530; }
+.sphere canvas,.sphere img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; touch-action: pan-y; cursor: grab; }
+.sphere canvas:active { cursor: grabbing; }
+.sphere::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 12px #aff2ff, inset 6px 6px 22px #6fadee96, inset -16px -20px 42px #00205c78; }
+.sphere .marker { position: absolute; transform: translate(-50%,-50%); width: 36px; height: 36px; border-radius: 50%; background: #fff3; border: 1px solid #fffa; }
+.marker::after { content: ''; height: 16px; width: 16px; border-radius: 50%; background: #ff643b; border: 3px solid white; box-shadow: 0 1px 6px #0005; }
+.sphere .marker:hover { background: #ffffff70; }
+.credit { color: #455a7c; font-size: 11px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.credit a:hover { text-decoration: underline; }
+.rail { display: grid; gap: 6px; }
+.rail strong { margin-bottom: 4px; font-size: 17px; letter-spacing: -.03em; }
+.rail button[aria-pressed] { justify-content: flex-start; gap: 12px; text-align: left; line-height: 1.25; padding: 6px; border-radius: 14px; border: 1px solid transparent; font-weight: 550; }
+.rail img { width: 34%; aspect-ratio: 1.52; border-radius: 9px; object-fit: cover; }
+.rail small { display: block; margin-top: 4px; color: #506484; font: 11px var(--mono); }
+.rail button[aria-pressed=true], .rail button[aria-pressed]:hover { background: #ffffffeb; border-color: #bcd4ff; color: #134fc4; box-shadow: 0 4px 12px #194aa00e; }
+.rail .expand { color: #224a94; font-size: 13px; padding-block: 6px; }
+.rail .fly { min-height: 40px; border-radius: 12px; color: #184ac3; background: #ffffffda; box-shadow: 0 1px 4px #12305a10; font-weight: 550; }
+.rail .fly:hover { background: #245deb; color: white; }
+.dialog { position: fixed; margin: auto; padding: 0; border: 0; width: min(900px,94vw); max-height: 92dvh; border-radius: 20px; color: var(--ink); background: white; }
+.dialog::backdrop { background: #041130b8; backdrop-filter: blur(5px); }
+.dialog img { width: 100%; max-height: 65dvh; object-fit: contain; background: #091527; }
+.dialog div { padding: 16px 24px 20px; }
+.dialog h2 { font-size: 19px; font-weight: 600; }
+.dialog a { color: var(--accent); font-size: 13px; }
+.dialog p { margin-block: 8px; }
+.dialog small { font-size: 13px; color: var(--ink-muted); }
+.dialog .terrain { margin-inline-end: 18px; font-weight: 600; }
+.dialog .try { margin-inline-start: 8px; }
+.dialog .close { position: absolute; top: 12px; right: 12px; color: white; background: #081732cc; border-radius: 50%; padding: 8px; }
+@media(max-width: 1100px) { .atlas { grid-template-columns: minmax(0, 1fr) 39%; } .rail button[aria-pressed] { gap: 7px; } }
+@media(max-width: 540px) {
+  .atlas { grid-template-columns: minmax(0, 1fr) 44%; gap: 8px; }
+  .rail { gap: 2px; font-size: 12px; }
+  .rail strong { font-size: 14px; }
+  .rail small,.credit { font-size: 10px; }
+  .rail button[aria-pressed] { padding: 3px; gap: 5px; }
+  .rail .expand,.rail .fly { font-size: 11px; gap: 3px; }
+}

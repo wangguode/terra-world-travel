@@ -2,7 +2,6 @@
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { ArchiveBanner, ArchiveReturn } from "@/components/archive-chrome";
 import True3DWorldGame from "@/components/true-3d-world-game";
 import { useLanguage } from "@/lib/language-context";
 import earth from "@/components/earth.module.css";
@@ -14,7 +13,6 @@ export default function EarthArchive() {
   return (
     <div className="min-h-[100dvh] bg-[var(--bg-ground)] text-[var(--ink)] overflow-x-hidden">
       <SiteHeader />
-      <ArchiveBanner />
       <main lang={lang} className={earth.explorer}>
         <section id="hero-3d-world" className="relative w-full bg-[#030712]">
           <True3DWorldGame />
@@ -22,11 +20,17 @@ export default function EarthArchive() {
         <div className="terra-wrap" style={{ padding: "28px 0 12px" }}>
           <p className="terra-muted">
             {t(
-              "This archive flight uses MapLibre satellite imagery and elevation tiles. It is not neural video generation. Desktop: W/A/S/D to fly, Q/E to turn, Space/F to climb or descend.",
-              "此归档飞行使用 MapLibre 卫星影像和高程瓦片，不是神经视频生成。桌面端：W/A/S/D 飞行，Q/E 转向，Space/F 升降。",
+              "MapLibre projects recorded imagery onto elevation data. The camera moves, not the world. This is not a live feed or a model prediction.",
+              "MapLibre 将历史影像铺在高程数据上。飞行改变的是观察视角，不是实时画面，也不是模型对未来的预测。",
             )}
           </p>
-          <ArchiveReturn current="earth" />
+          {/* A full navigation clears the flight query before the legacy redirect runs. */}
+          <div className="archive-return">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/#earth">{t("Astronaut photos", "空间站实拍")}</a>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/#guide">{t("Try a robot prediction →", "试着预测机械臂的下一步 →")}</a>
+          </div>
           <SiteFooter />
         </div>
       </main>

@@ -5,22 +5,12 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { ArrowUpRight, Globe2, Mountain, Building2, Pause, Play, Maximize, Minimize, Volume2, VolumeX, Sun, Sunset, Plane, Network, Eye, EyeOff } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { EARTH_PRESETS, type EarthPreset } from "@/lib/earth-presets";
 import ui from "./earth.module.css";
 import { SkySoundEngine } from "@/world/audio";
 
 interface True3DWorldGameProps {
   onToggleSpecs?: () => void;
-}
-
-interface EarthPreset {
-  id: string;
-  label: string;
-  english: string;
-  center: [number, number];
-  zoom: number;
-  pitch: number;
-  bearing: number;
-  isOrbit?: boolean;
 }
 
 type AtmosphereTheme = "day" | "golden";
@@ -60,65 +50,6 @@ const LIGHT_THEMES: Record<AtmosphereTheme, maplibregl.LightSpecification> = {
     position: [1.65, 250, 16],
   },
 };
-
-const EARTH_PRESETS: EarthPreset[] = [
-  {
-    id: "globe",
-    label: "太空地球",
-    english: "Earth",
-    center: [104.2, 31.5],
-    zoom: 2.15,
-    pitch: 0,
-    bearing: 0,
-    isOrbit: true,
-  },
-  {
-    id: "matterhorn",
-    label: "马特洪峰",
-    english: "Matterhorn",
-    center: [7.6586, 45.9763],
-    zoom: 12.45,
-    pitch: 67,
-    bearing: -128,
-  },
-  {
-    id: "manhattan",
-    label: "纽约曼哈顿",
-    english: "Manhattan",
-    center: [-73.9855, 40.7484],
-    zoom: 13.95,
-    pitch: 55,
-    // Look down the street grid toward the harbor, away from the upper Hudson imagery seam.
-    bearing: -151,
-  },
-  {
-    id: "fuji",
-    label: "日本富士山",
-    english: "Mount Fuji",
-    center: [138.7274, 35.3606],
-    zoom: 11.55,
-    pitch: 64,
-    bearing: 118,
-  },
-  {
-    id: "hongkong",
-    label: "香港维港",
-    english: "Hong Kong",
-    center: [114.1694, 22.2855],
-    zoom: 13.6,
-    pitch: 57,
-    bearing: -18,
-  },
-  {
-    id: "zhangjiajie",
-    label: "张家界",
-    english: "Zhangjiajie",
-    center: [110.4785, 29.051],
-    zoom: 12.9,
-    pitch: 62,
-    bearing: 38,
-  },
-];
 
 const FLIGHTS = EARTH_PRESETS.filter(preset => !preset.isOrbit);
 const PILOT_PITCH = 78;
@@ -185,7 +116,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
 
   useEffect(() => {
     if (!ready) return;
-    // Only rewrite the Earth archive URL. A late replaceState must not
+    // Only rewrite the Earth viewer URL. A late replaceState must not
     // put ?flight= back onto / after the visitor leaves this page.
     if (!window.location.pathname.replace(/\/$/, "").endsWith("/earth")) return;
     const route = new URL(window.location.href);
@@ -237,7 +168,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
         dragPan: Boolean(initial.isOrbit),
         canvasContextAttributes: { antialias: true },
         keyboard: false,
-        pitch: initial.isOrbit ? initial.pitch : PILOT_PITCH,
+        pitch: initial.pitch,
         bearing: initial.bearing,
         maxPitch: 83,
         attributionControl: false,
@@ -310,6 +241,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
             {
               id: "real-3d-buildings",
               layout: { visibility: "none" },
+              filter: [">", ["to-number", ["get", "render_height"], 0], 0],
               type: "fill-extrusion",
               source: "openmaptiles",
               "source-layer": "building",
@@ -318,7 +250,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
                 "fill-extrusion-color": [
                   "interpolate",
                   ["linear"],
-                  ["coalesce", ["get", "render_height"], 12],
+                  ["to-number", ["get", "render_height"], 0],
                   0,
                   "#7f8a96",
                   40,
@@ -328,7 +260,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
                   260,
                   "#e6eff8",
                 ],
-                "fill-extrusion-height": ["coalesce", ["get", "render_height"], 12],
+                "fill-extrusion-height": ["to-number", ["get", "render_height"], 0],
                 "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
                 "fill-extrusion-opacity": 0.95,
                 "fill-extrusion-vertical-gradient": true,
@@ -614,7 +546,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     const camera = {
       center: preset.center,
       zoom: preset.isOrbit ? orbitZoom(map.getContainer()) : preset.zoom,
-      pitch: preset.isOrbit ? preset.pitch : PILOT_PITCH,
+      pitch: preset.pitch,
       bearing: preset.bearing,
     };
     if (switchRegion) map.jumpTo(camera);
@@ -673,8 +605,8 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
   if (renderError) {
     return (
       <div role="alert" className="mx-auto max-w-xl px-8 pt-36 pb-20 text-center text-white">
-        {t("Flight requires WebGL. Enable hardware acceleration and reload. The research below works without 3D.",
-          "飞行需要 WebGL，请开启硬件加速后刷新。下方的研究数据无需 3D 即可查看。")}
+        {t("3D terrain needs WebGL. You can still view the astronaut photos on the homepage.",
+          "三维地形需要 WebGL。你仍然可以在首页查看空间站实拍。")}
       </div>
     );
   }
@@ -684,7 +616,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     <nav hidden={minimal} className={overview ? ui.launch : ui.dock} aria-label={t("Destinations", "目的地")}>
       {(overview ? FLIGHTS : EARTH_PRESETS).map((preset) => {
         const primary = overview && preset === FLIGHTS[0];
-        const city = preset.id === "manhattan" || preset.id === "hongkong";
+        const city = preset.id === "manhattan" || preset.id === "hongkong" || preset.id === "venice";
         const Icon = primary ? Plane : preset.isOrbit ? Globe2 : city ? Building2 : Mountain;
         const name = t(preset.english, preset.label);
         return (
@@ -707,7 +639,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
   return (
     <div
       ref={containerRef}
-      className={`relative ${overview && !minimal ? ui.overview : "h-[100dvh] min-h-[640px]"} w-full overflow-hidden select-none bg-[#030712] font-sans ${
+      className={`relative ${ui.overview} w-full overflow-hidden select-none bg-[#030712] font-sans ${
         isPilotMode ? "cursor-crosshair" : "cursor-grab"
       }`}
       style={{
@@ -769,7 +701,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       <div className={ui.tools}>
         <button title={minimal ? t("Show controls", "显示控件") : t("Hide controls", "隐藏控件")} onClick={() => setMinimal(v => !v)}>{minimal ? <Eye/> : <EyeOff/>}</button>
         {!minimal && <>
-        {!currentPreset.isOrbit && <button aria-pressed={buildings} title={t("Building outlines in 3D", "三维建筑轮廓")} onClick={() => {
+        {!currentPreset.isOrbit && <button aria-pressed={buildings} title={t("Estimated building outlines", "估算建筑轮廓")} onClick={() => {
           mapRef.current?.setLayoutProperty("real-3d-buildings", "visibility", buildings ? "none" : "visible");
           setBuildings(!buildings);
         }}><Building2/></button>}

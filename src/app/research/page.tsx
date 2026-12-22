@@ -62,8 +62,8 @@ function ArchiveIndex() {
         "在不生成视频的前提下，空间浏览器如何呈现卫星影像和高程？",
       ),
       scope: t(
-        "MapLibre renders Esri World Imagery, Mapterhorn DEM, and OpenStreetMap data. This is an archive viewer, not neural world generation.",
-        "MapLibre 渲染 Esri 卫星影像、Mapterhorn 高程和 OpenStreetMap 数据。这是归档浏览器，不是神经世界生成。",
+        "MapLibre renders Esri World Imagery, Mapterhorn DEM, and OpenStreetMap data. The camera moves over historical imagery; no future frames are predicted.",
+        "MapLibre 渲染 Esri 卫星影像、Mapterhorn 高程和 OpenStreetMap 数据。移动的是历史影像上的相机视角，并没有预测未来。",
       ),
     },
   ];

@@ -15,8 +15,8 @@ export function SiteFooter() {
         <Link href="/research/dreamer">DreamerV3 vs PPO</Link>
         <Link href="/research/rollouts">{t("Spatial memory", "空间记忆")} · 085–087</Link>
         <Link href="/research/observation">{t("Observation", "主动观测")} · 088</Link>
-        <Link href="/earth">{t("3D Earth flight", "三维地球飞行")}</Link>
       </div>
+      <Link prefetch={false} href="/earth">{t("3D Earth flight", "三维地球飞行")}</Link>
       <Link href="/docs">{t("Docs", "文档")}</Link>
       <a href="https://github.com/wangguode/terra-world-travel" target="_blank" rel="noopener noreferrer">
         {t("Source", "源码")} ↗

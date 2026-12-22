@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { CiteBlock } from "@/components/cite-block";
 import Image from "next/image";
 import { scenes, folder, type Scene, type OpenReplay } from "./experiment";
+import { EarthAtlas } from "./earth-atlas";
 import { WorldGuide } from "./world-guide";
 import { ComparisonExplorer } from "./comparison-explorer";
 import data from "../../public/experiments/089/trajectories.json";
@@ -281,17 +282,18 @@ export default function Tabletop() {
     <SiteHeader />
     <main lang={lang} className={s.page}>
       <div className={s.wrap}>
-        <div className={s.intro}>
+        <div id="earth" className={s.intro}>
           <div>
-            <div className={s.kicker}>{t("World models", "世界模型")} <span>/</span> {t("Robotics", "机器人")} <span>/</span> 089</div>
+            <div className={s.kicker}>{t("World models", "世界模型")} <span>/</span> {t("Spatial intelligence", "空间智能")}</div>
             <h1>{t("What happens ", "如果这样做，")}<em>{t("next?", "接下来会怎样？")}</em></h1>
-            <p>{t("A world model learns how a scene changes with an action. If a robot gets a lift command, where will its gripper be half a second later?",
-              "世界模型从数据中学习环境如何变化，用来预测行动的后果。比如，机械臂接到抬升指令，半秒后夹爪会在哪里？")}</p>
+            <p>{t("A photograph shows what happened. A world model learns to predict what happens next. If a robot tries to lift a block, where will its gripper be half a second later?",
+              "照片记录的是过去。世界模型从数据中学习环境如何变化，预测行动的后果。比如，机械臂试着抬起积木，半秒后夹爪会在哪里？")}</p>
+            <div className={s.entry}>
+              <a className={s.cta} href="#guide">{t("Try a prediction", "试着预测一次")} <ArrowDown size={17}/></a>
+              <a href="#applications">{t("Where is this used?", "有哪些方向和应用？")}</a>
+            </div>
           </div>
-          <div className={s.entry}>
-            <a className={s.cta} href="#guide">{t("Try a prediction", "试着预测一次")} <ArrowDown size={17}/></a>
-            <a href="#applications">{t("Where is this used?", "有哪些方向和应用？")}</a>
-          </div>
+          <EarthAtlas />
         </div>
         <section id="evaluation" tabIndex={-1} className={s.panel} aria-label={t("Action-conditioned prediction", "动作条件预测")}>
           <div className={s.tasks}>

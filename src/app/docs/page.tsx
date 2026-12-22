@@ -57,6 +57,8 @@ node public/experiments/run-088.mjs | cmp - public/experiments/088.json`}</pre>
             <p>{t("Browser checks need Chrome and a running app:", "浏览器核对需要 Chrome 和已启动的应用：")}</p>
             <pre>{`npm run dev
 WORLD_URL=http://localhost:3000 node scripts/verify-tabletop.mjs
+WORLD_URL=http://localhost:3000 node scripts/verify-atlas.mjs
+WORLD_URL=http://localhost:3000 node scripts/verify-world.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-dreamer.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-rollouts.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-observation.mjs`}</pre>
@@ -68,7 +70,7 @@ WORLD_URL=http://localhost:3000 node scripts/verify-observation.mjs`}</pre>
               <li>{t("089 uses PBench-Real revision 67f2def, episode 0 of desk01, tic_tac_toe, microwave and toaster. Trajectories remain Apache-2.0. TERRA code is MIT.", "089 使用 PBench-Real 修订 67f2def，四个场景各取第 0 条。轨迹仍为 Apache-2.0。TERRA 代码为 MIT。")}</li>
               <li>{t("Dreamer plots reuse the authors’ published Atari 100k runs at revision e01491f. They are not new training runs.", "Dreamer 图复用作者在修订 e01491f 公布的 Atari 100k 记录，不是新训练。")}</li>
               <li>{t("085–088 are synthetic spatial-memory experiments. They are not real navigation tests.", "085–088 是合成空间记忆实验，不是实地导航测试。")}</li>
-              <li>{t("The Earth viewer renders MapLibre satellite imagery and elevation tiles. It is not neural video generation.", "地球飞行器用 MapLibre 渲染卫星影像和高程瓦片，不是神经视频生成。")}</li>
+              <li>{t("The homepage uses NASA Blue Marble and dated ISS photographs. Flights use separate Esri imagery and Mapterhorn elevation data, not live footage or predictions.", "首页使用 NASA 地球合成影像和空间站照片。飞行页使用独立的 Esri 影像与 Mapterhorn 高程，不是实时录像或模型预测。")}</li>
             </ul>
           </section>
 
