@@ -42,6 +42,12 @@ The homepage also includes an interactive comparison explorer at `/#compare`. Pi
 
 **桌面操作评测台**：在首页切换积木分拣、方块摆放、打开炉门和按下按钮。录像是真机记录，曲线是浏览器用已记录指令复算的夹爪位置误差。**没有运行 VLA、生成视频或控制真机**，不评估物体运动、策略成功率或闭环性能。对比浏览器见 `/#compare`，方法见 `/#method`，团队试点见 `/#teams`，复现说明见 `/docs/reproducibility`。
 
+### [Held-out clips · 跨场景验证](https://terra.statementflow.win/#transfer)
+
+Can one tracking rate transfer to a different task? Hold out a complete recording. On the other three, pool all XYZ transitions, set `x = target(t) − observed(t)` and `y = observed(t+1) − observed(t)`, and fit `g = clamp(Σxy / Σx², 0, 1)`. Rotate the test recording four ways. Use each fit unchanged at all horizons, with the same commands and windows as the fixed baselines. No intermediate observations enter the forecast.
+
+On these four clips the fit beats both fixed rules at 1 and 6 frames, but trails 0.35 tracking at 15 and 30. For **desk01**, fitted vs fixed error goes from **8.64 vs 11.19 mm** at 200 ms to **13.20 vs 12.22 mm** at 1 s. This is an offline test of recorded motion, not a policy rollout. Download all 16 comparisons as CSV or open the worst fitted frame in the original replay (its scores remain the fixed baselines).
+
 ### What the numbers mean
 
 - [PBench-Real, Xia et al. (pinned revision)](https://huggingface.co/datasets/PBench/PBench-Real/tree/67f2def131a87093743a9be6e2e9642709c93d14) · [Apache-2.0](./public/experiments/089/LICENSE.txt). Episode 0 per scene, 1,707 frames at 30 Hz. TERRA transcoded the right-rear recordings without audio and [extracted XYZ](./public/experiments/089/trajectories.json) from `observation.eef_state` and `eef_action` (metres → mm, rounded to 0.001 mm). The video shows the endpoint, not a model input.
@@ -55,6 +61,8 @@ node --test scripts/verify-089.mjs  # offline: independent check of all 6,620 wi
 # With Chrome and npm run dev running in another terminal:
 WORLD_URL=http://localhost:3000 node scripts/verify-push.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-tabletop.mjs
+WORLD_URL=http://localhost:3000 node scripts/verify-transfer.mjs
+WORLD_URL=http://localhost:3000 node scripts/verify-flight-start.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-atlas.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-world.mjs
 # Optional source audit: uv, curl, ffprobe and network on first run

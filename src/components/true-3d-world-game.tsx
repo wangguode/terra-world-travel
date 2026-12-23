@@ -9,6 +9,27 @@ import { EARTH_PRESETS, type EarthPreset } from "@/lib/earth-presets";
 import ui from "./earth.module.css";
 import { SkySoundEngine } from "@/world/audio";
 
+// Both raster sources share MapLibre's FIFO image queue. The initial satellite
+// sweep can fill it before any elevation requests are issued. Split just this
+// burst, leaving the actual downloads, cancellation and LOD to MapLibre.
+function firstTileBatch() {
+  const capacity = maplibregl.getMaxParallelImageRequests();
+  let images = Math.ceil(capacity / 2);
+  let heights = capacity - images;
+  let released = false;
+  let nextTurn: Promise<void> | undefined;
+  return (url: string) => {
+    if (released) return;
+    const imagery = url.startsWith("https://server.arcgisonline.com/");
+    if (!imagery && !url.startsWith("https://tiles.mapterhorn.com/")) return;
+    nextTurn ??= new Promise<void>(resolve => setTimeout(() => {
+      released = true;
+      resolve();
+    }, 0));
+    if ((imagery ? images-- : heights--) <= 0) return nextTurn.then(() => ({ url }));
+  };
+}
+
 interface True3DWorldGameProps {
   onToggleSpecs?: () => void;
 }
@@ -170,6 +191,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       }
       map = new maplibregl.Map({
         container: host,
+        transformRequest: initial.isOrbit ? undefined : firstTileBatch(),
         center: initial.center,
         zoom: initial.isOrbit ? orbitZoom(host) : initial.zoom,
         dragPan: Boolean(initial.isOrbit),

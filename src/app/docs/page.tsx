@@ -20,8 +20,8 @@ export default function DocsPage() {
           <h1>{t("Documentation & reproducibility", "文档与可复现说明")}</h1>
           <p className={s.lead}>
             {t(
-              "TERRA is a World Models and Spatial Intelligence research showcase. The current verifiable experiment is 089 gripper motion prediction: recorded SO-101 replay, two fixed rules, and published error scores. This site does not run a VLA, generate video, or ship a model SDK.",
-              "TERRA 是世界模型与空间智能研究展示。当前可核验实验是 089 夹爪运动预测：真机 SO-101 回放、两种固定规则和已发布误差。本站不运行 VLA、不生成视频，也不提供模型 SDK。",
+              "TERRA is a World Models and Spatial Intelligence research showcase. The current verifiable experiment is 089 gripper motion prediction: recorded SO-101 replay, two fixed rules and a tracking rate fitted on separate clips. This site does not run a VLA, generate video, or ship a model SDK.",
+              "TERRA 是世界模型与空间智能研究展示。当前可核验实验是 089 夹爪运动预测：真机 SO-101 回放、两种固定规则，以及在其他片段上拟合的跟随系数。本站不运行 VLA、不生成视频，也不提供模型 SDK。",
             )}
           </p>
 
@@ -32,6 +32,8 @@ export default function DocsPage() {
                 <Link href="/">{t("089 evaluation replay", "089 评测回放")}</Link>
                 {" · "}
                 <Link href="/#compare">{t("comparison explorer", "对比浏览器")}</Link>
+                {" · "}
+                <Link href="/#transfer">{t("held-out recordings", "跨场景验证")}</Link>
                 {" · "}
                 <Link href="/#method">{t("method", "方法")}</Link>
               </li>
@@ -57,6 +59,8 @@ node public/experiments/run-088.mjs | cmp - public/experiments/088.json`}</pre>
             <p>{t("Browser checks need Chrome and a running app:", "浏览器核对需要 Chrome 和已启动的应用：")}</p>
             <pre>{`npm run dev
 WORLD_URL=http://localhost:3000 node scripts/verify-tabletop.mjs
+WORLD_URL=http://localhost:3000 node scripts/verify-transfer.mjs
+WORLD_URL=http://localhost:3000 node scripts/verify-flight-start.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-atlas.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-world.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-dreamer.mjs

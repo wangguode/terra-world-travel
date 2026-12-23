@@ -26,7 +26,8 @@ export const EARTH_PRESETS: EarthPreset[] = [
     label: "马特洪峰",
     english: "Matterhorn",
     center: [7.6586, 45.9763],
-    zoom: 12.45,
+    // Frame the ridge more tightly once the camera settles on the DEM.
+    zoom: 12.7,
     pitch: 78,
     bearing: -128,
   },

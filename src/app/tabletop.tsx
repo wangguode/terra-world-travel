@@ -15,6 +15,7 @@ import { scenes, folder, type Scene, type OpenReplay } from "./experiment";
 import { EarthAtlas } from "./earth-atlas";
 import { PushLab } from "./push-lab";
 import { WorldGuide } from "./world-guide";
+import { Transfer } from "./transfer";
 import { ComparisonExplorer } from "./comparison-explorer";
 import data from "../../public/experiments/089/trajectories.json";
 import { evaluate, gain, horizons, toCSV } from "../../public/experiments/089/score.mjs";
@@ -294,7 +295,7 @@ export default function Tabletop() {
         <WorldGuide onOpenReplay={openReplay} />
         <div className={s.lab}>
           <h2>{t("Inside the recordings", "真机回放与误差分析")}</h2>
-          <div><a href="#compare">{t("Compare paths", "对比轨迹")} ↓</a><a href="#method">{t("Method", "研究方法")} ↓</a></div>
+          <div><a href="#compare">{t("Compare paths", "对比轨迹")} ↓</a><a href="#transfer">{t("Test a fitted rate", "跨场景验证")} ↓</a><a href="#method">{t("Method", "研究方法")} ↓</a></div>
         </div>
         <section id="evaluation" tabIndex={-1} className={s.panel} aria-label={t("Action-conditioned prediction", "动作条件预测")}>
           <div className={s.tasks}>
@@ -309,6 +310,7 @@ export default function Tabletop() {
           <Workbench key={`${scene.id}-${replay.version}`} scene={scene} initialFrame={replay.frame} h={h} setH={setH} />
         </section>
         <ComparisonExplorer onOpenReplay={openReplay} />
+        <Transfer onOpenReplay={openReplay} />
         <section id="method" className={s.method}>
           <div className={s.kicker}>{t("Method", "研究方法")}</div>
           <h2>{t("What changes when you know the commands?", "知道动作指令，预测就一定更准吗？")}</h2>
@@ -317,8 +319,8 @@ export default function Tabletop() {
             <div><h3>{t("01  /  Recorded input", "01  /  真机输入")}</h3>
               <p>{t("Episode 0 from each PBench-Real scene, SO-101 at 30 Hz. We use gripper tool center XYZ in the robot base frame, not object positions. The video shows the window’s final frame and is not a predictor input.", "取 PBench-Real 四个场景各第 0 条 SO-101 记录（30 Hz）。只评测基座坐标系下夹爪工具中心的 XYZ，不预测物体位置。录像对应窗口终点帧，不作为预测输入。")}</p></div>
             <div><h3>{t("02  /  Two baselines", "02  /  两种基线")}</h3>
-              <p>{t(`Both start at the observed position at t. Hold freezes it. Tracking moves ${gain * 100}% toward each recorded target from t to t+h−1, with no state updates from the log. The gain is fixed, not learned.`,
-                `从 t 帧实测位置出发，位置保持不动；动作跟随依次读取 t 到 t+h−1 的已记录目标，每步走完剩余距离的 ${gain * 100}%，不读取中间实测位置。系数固定，未经训练。`)}</p></div>
+              <p>{t(`Both start at the observed position at t. Hold freezes it. Tracking moves ${gain * 100}% toward each recorded target from t to t+h−1, with no state updates from the log. The separate held-out test fits a rate by least squares on one-step changes in the other three clips.`,
+                `从 t 帧实测位置出发，位置保持不动；动作跟随依次读取 t 到 t+h−1 的已记录目标，每步走完剩余距离的 ${gain * 100}%，不读取中间实测位置。另设跨场景实验，用其余三段的单步位移做最小二乘拟合。`)}</p></div>
             <div><h3>{t("03  /  Scoring", "03  /  计算误差")}</h3>
               <p>{t("The chart plots 3D distance to the recorded position at t+h in mm. Average over all N−h overlapping windows, stride 1. This measures offline command tracking, not task success or closed-loop VLA performance.", "曲线表示预测终点与 t+h 帧实测位置的三维欧氏距离（毫米）。步幅为 1，对 N−h 个重叠窗口取均值。仅衡量离线指令跟随误差，不代表操作成功率或 VLA 闭环能力。")}</p></div>
           </div>

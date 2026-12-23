@@ -38,6 +38,8 @@ node public/experiments/run-088.mjs | cmp - public/experiments/088.json`}</pre>
             <p>{t("Browser checks need Chrome and a running app:", "浏览器核对需要 Chrome 和已启动的应用：")}</p>
             <pre>{`npm run dev
 WORLD_URL=http://localhost:3000 node scripts/verify-tabletop.mjs
+WORLD_URL=http://localhost:3000 node scripts/verify-transfer.mjs
+WORLD_URL=http://localhost:3000 node scripts/verify-flight-start.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-dreamer.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-rollouts.mjs
 WORLD_URL=http://localhost:3000 node scripts/verify-observation.mjs`}</pre>
@@ -53,6 +55,7 @@ WORLD_URL=http://localhost:3000 node scripts/verify-observation.mjs`}</pre>
             <h2>{t("Fixed samples, seeds, and datasets", "固定样本、种子与数据集")}</h2>
             <ul>
               <li>{t("089 uses PBench-Real revision 67f2def, episode 0 of desk01, tic_tac_toe, microwave and toaster. 1,707 frames at 30 Hz. Scoring is deterministic: gain 0.35, horizons 1/6/15/30, overlapping windows with stride 1.", "089 使用 PBench-Real 修订 67f2def，四个场景各取第 0 条。共 1,707 帧、30 Hz。计分是确定的：增益 0.35，步长 1/6/15/30，窗口步幅为 1。")}</li>
+              <li>{t("Held-out test: exclude one complete recording. On the other three, regress the next XYZ displacement on the current target minus observed XYZ, with no intercept and one shared coefficient clipped to [0, 1]. Reuse it for every horizon. Repeat for each recording. The fitted rate beats both baselines at 1 and 6 frames, but loses to fixed tracking at 15 and 30 on these clips.", "跨场景测试每次留出一整段，其余三段以目标减实测位置为输入，下一帧位移为输出，合并 XYZ 三轴做无截距最小二乘，系数限制在 [0, 1]。所有步长共用该系数，轮换测试四次。这四段中，拟合方法在 1、6 帧时优于两条基线，在 15、30 帧时落后于固定跟随。")}</li>
               <li>{t("Dreamer plots reuse the authors’ published Atari 100k runs at revision e01491f. Missing intervals stay null. They are not new training runs.", "Dreamer 图复用作者在修订 e01491f 公布的 Atari 100k 记录。缺失区间保持为空，不是新训练。")}</li>
               <li>{t("085 uses seeds 8500–8563. The public audit checks aggregate counts; the original generator is not in this package.", "085 使用种子 8500–8563。公开审计核对汇总计数，原始生成器不在本包中。")}</li>
               <li>{t("087 and 088 use seeds 8700–8763. 087 bootstrap: 2,000 draws, seed 870087. 088 bootstrap: 10,000 draws, seed 153971.", "087 与 088 使用种子 8700–8763。087 自助法 2,000 次、种子 870087。088 自助法 10,000 次、种子 153971。")}</li>

@@ -1,6 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { useSyncExternalStore } from "react";
+import { preconnect } from "react-dom";
+import True3DWorldGame from "@/components/true-3d-world-game";
 import { useLanguage } from "@/lib/language-context";
 import earth from "@/components/earth.module.css";
 
@@ -11,8 +13,12 @@ function LoadingMap() {
   </div>;
 }
 
-// 仅地图依赖浏览器。导航、返回入口和加载提示随静态页面交付。
-export default dynamic(() => import("@/components/true-3d-world-game"), {
-  ssr: false,
-  loading: LoadingMap,
-});
+// Ship the map in the /earth route's initial scripts instead of discovering a
+// second JS bundle after hydration. Keep the static, no-JS shell intact.
+const subscribe = () => () => {};
+export default function EarthClient() {
+  preconnect("https://server.arcgisonline.com", { crossOrigin: "anonymous" });
+  preconnect("https://tiles.mapterhorn.com", { crossOrigin: "anonymous" });
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
+  return hydrated ? <True3DWorldGame /> : <LoadingMap />;
+}
