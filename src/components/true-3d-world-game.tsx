@@ -530,7 +530,8 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
         sampleTime = 0;
         const c = isPilotModeRef.current && map.getZoom() >= 9 ? pilotEye(map).eye.toLngLat().wrap() : map.getCenter().wrap();
         const z = map.getZoom();
-        const elev = map.getTerrain() && map.isSourceLoaded(dem(activeIdRef.current)) ? map.queryTerrainElevation(c) : null;
+        const sample = map.terrain?.getElevationAndDEMStateForLngLat(c, Math.max(0, Math.floor(z)));
+        const elev = sample?.demState === "loaded" ? sample.elevation : null;
         const speedMps = Math.hypot(physics.velForward, physics.velRight);
         const hdg = Math.round(((map.getBearing() % 360) + 360) % 360);
         setTelemetry({
