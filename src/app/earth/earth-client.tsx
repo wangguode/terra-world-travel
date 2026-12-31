@@ -8,7 +8,7 @@ import earth from "@/components/earth.module.css";
 
 function LoadingMap() {
   const { lang } = useLanguage();
-  return <div className={`${earth.overview} grid place-items-center text-white`} role="status">
+  return <div className={`${earth.overview} grid place-items-center text-[var(--ink)]`} role="status">
     {lang === "zh" ? "正在载入三维地球…" : "Loading 3D Earth…"}
   </div>;
 }

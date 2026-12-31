@@ -21,5 +21,11 @@ export const metadata: Metadata = {
 };
 
 export default function EarthPage() {
-  return <EarthArchive />;
+  return (
+    <>
+      <link rel="preconnect" href="https://server.arcgisonline.com" crossOrigin="anonymous" />
+      <link rel="preconnect" href="https://tiles.mapterhorn.com" crossOrigin="anonymous" />
+      <EarthArchive />
+    </>
+  );
 }

@@ -71,16 +71,18 @@ export function ReadingIndex() {
           "这是外部论文的辅助阅读索引，不是 TERRA 实验。笔记仍在校对，引用前请核对原文。",
         )}
       </p>
-      <div className={s.toolbar} role="tablist" aria-label={t("Reading views", "阅读视图")}>
-        {([
-          ["graph", t("Graph", "图谱")],
-          ["papers", t("Papers", "文献")],
-          ["blogs", t("Notes", "笔记")],
-        ] as const).map(([id, label]) => (
-          <button key={id} type="button" aria-pressed={viewMode === id} onClick={() => setViewMode(id)}>
-            {label}
-          </button>
-        ))}
+      <div className={s.toolbar}>
+        <div role="tablist" aria-label={t("Reading views", "阅读视图")}>
+          {([
+            ["graph", t("Graph", "图谱")],
+            ["papers", t("Papers", "文献")],
+            ["blogs", t("Notes", "笔记")],
+          ] as const).map(([id, label]) => (
+            <button key={id} type="button" role="tab" aria-selected={viewMode === id} onClick={() => setViewMode(id)}>
+              {label}
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           onClick={() => {

@@ -14,7 +14,7 @@ export default function EarthArchive() {
     <div className="min-h-[100dvh] bg-[var(--bg-ground)] text-[var(--ink)] overflow-x-hidden">
       <SiteHeader />
       <main lang={lang} className={earth.explorer}>
-        <section id="hero-3d-world" className="relative w-full bg-[#030712]">
+        <section id="hero-3d-world" className="relative w-full bg-[var(--bg-ground)]">
           <EarthClient />
         </section>
         <div className="terra-wrap" style={{ padding: "28px 0 12px" }}>
