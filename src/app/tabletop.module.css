@@ -57,11 +57,11 @@
 .horizon { font-weight: 500; gap: 8px; }
 .horizon small, .heading small { color: var(--dim); font: 12px var(--mono); margin-left: 6px; white-space: nowrap; }
 .horizon div { display: flex; gap: 2px; background: var(--bg-inset); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
-.horizon button { font: 13px var(--mono); color: var(--ink-muted); border-radius: 8px; min-width: 48px; min-height: 29px; }
+.horizon button { font: 13px var(--mono); color: var(--ink-secondary); border-radius: 8px; min-width: 48px; min-height: 29px; }
 .horizon button[aria-pressed=true] { color: white; background: var(--accent); box-shadow: 0 2px 5px #245deb33; }
 .heading { margin: 16px 0 10px; }
 .heading h2 { font-size: 17px; font-weight: 550; }
-.values { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; color: var(--dim); font: 13px var(--mono); }
+.values { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; color: var(--ink-secondary); font: 13px var(--mono); }
 .values div { white-space: nowrap; padding: 10px 14px 5px; border-radius: 12px; background: #eef5ff; }
 .values div + div { background: #f5f0ff; }
 .values div strong { color: #195ada; }

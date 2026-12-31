@@ -174,11 +174,11 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     if (!host) return;
 
     let map: maplibregl.Map;
+    const target = new URLSearchParams(window.location.search).get("flight");
+    const initial = EARTH_PRESETS.find(p => p.id === target) ?? EARTH_PRESETS[0];
     try {
       // 指定静态托管的独立 Worker，兼容 Next.js 静态导出与 Cloudflare 边缘部署
       maplibregl.setWorkerUrl("/vendor/maplibre-gl-worker.js");
-      const target = new URLSearchParams(window.location.search).get("flight");
-      const initial = EARTH_PRESETS.find(p => p.id === target) ?? EARTH_PRESETS[0];
       if (!initial.isOrbit) {
         isCinematicRef.current = false;
         isPilotModeRef.current = true;
@@ -282,7 +282,6 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
               type: "fill-extrusion",
               source: "openmaptiles",
               "source-layer": "building",
-              // The z13 tiles contain merged footprints without heights.
               minzoom: 14,
               paint: {
                 "fill-extrusion-color": [
@@ -314,8 +313,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
     }
 
     mapRef.current = map;
-    const sound = new SkySoundEngine();
-    soundRef.current = sound;
+    soundRef.current = null;
 
     const syncFullscreen = () => setIsFullscreen(document.fullscreenElement === containerRef.current);
     document.addEventListener("fullscreenchange", syncFullscreen);
@@ -521,7 +519,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
           1.0,
           Math.hypot(physics.velForward, physics.velRight) / Math.max(30, baseMaxSpeed * 1.6)
         );
-        sound.updateFlightSpeed(0.12 + speedNorm * 0.88);
+        soundRef.current?.updateFlightSpeed(0.12 + speedNorm * 0.88);
       }
 
       // 实时刷新航空遥测仪表
@@ -557,7 +555,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
       document.removeEventListener("fullscreenchange", syncFullscreen);
-      sound.dispose();
+      soundRef.current?.dispose();
       map.remove();
       mapRef.current = null;
     };
@@ -644,7 +642,8 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
   const toggleSound = () => {
     const next = !isMuted;
     setIsMuted(next);
-    soundRef.current?.setMuted(next);
+    if (!soundRef.current) soundRef.current = new SkySoundEngine();
+    soundRef.current.setMuted(next);
   };
 
   const toggleFullscreen = () => {
@@ -659,7 +658,7 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
 
   if (renderError) {
     return (
-      <div role="alert" className="mx-auto max-w-xl px-8 pt-36 pb-20 text-center text-white">
+      <div role="alert" className="mx-auto max-w-xl px-8 pt-36 pb-20 text-center text-[var(--ink)]">
         {t("3D terrain needs WebGL. You can still view the astronaut photos on the homepage.",
           "三维地形需要 WebGL。你仍然可以在首页查看空间站实拍。")}
       </div>
@@ -694,21 +693,21 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
   return (
     <div
       ref={containerRef}
-      className={`relative ${ui.overview} w-full overflow-hidden select-none bg-[#030712] font-sans ${
+      className={`relative ${ui.overview} w-full overflow-hidden select-none bg-[#dbe7f3] font-sans ${
         isPilotMode ? "cursor-crosshair" : "cursor-grab"
       }`}
       style={{
         backgroundImage:
-          "radial-gradient(circle at 50% 45%, rgba(28, 78, 155, 0.28) 0%, rgba(5, 10, 22, 0.96) 62%, #02050c 100%)",
+          "radial-gradient(circle at 50% 42%, #f7fbff 0%, #d7e6f5 58%, #c5d7ea 100%)",
       }}
     >
       {/* 深空星点底纹 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60"
+        className="pointer-events-none absolute inset-0 opacity-40"
         style={{
           backgroundImage:
-            "radial-gradient(1px 1px at 14% 22%, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 28% 76%, rgba(190,220,255,0.7), transparent), radial-gradient(1.5px 1.5px at 78% 18%, rgba(255,255,255,0.85), transparent), radial-gradient(1px 1px at 86% 64%, rgba(210,235,255,0.65), transparent), radial-gradient(1px 1px at 62% 84%, rgba(255,255,255,0.6), transparent), radial-gradient(1.2px 1.2px at 42% 14%, rgba(255,255,255,0.7), transparent)",
+            "radial-gradient(1px 1px at 14% 22%, rgba(37,99,235,0.28), transparent), radial-gradient(1px 1px at 28% 76%, rgba(15,23,42,0.16), transparent), radial-gradient(1.5px 1.5px at 78% 18%, rgba(37,99,235,0.22), transparent), radial-gradient(1px 1px at 86% 64%, rgba(15,23,42,0.12), transparent)",
         }}
       />
 
@@ -718,11 +717,11 @@ export default function True3DWorldGame({ onToggleSpecs }: True3DWorldGameProps)
       {/* 顶/底轻暗角渐晕 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-[#030712]/75 via-[#030712]/25 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-[#f8fafc]/80 via-[#f8fafc]/20 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-36 bg-gradient-to-t from-[#030712]/85 via-[#030712]/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-36 bg-gradient-to-t from-[#f8fafc]/88 via-[#f8fafc]/28 to-transparent"
       />
 
       {/* 自由驾驶模式：顶部航空方向罗盘 + 屏幕中央极简微准星 */}

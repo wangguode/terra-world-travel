@@ -15,7 +15,7 @@
   --ink: #0f172a;
   --ink-secondary: #475569;
   --ink-muted: #64748b;
-  --ink-faint: #94a3b8;
+  --ink-faint: #5b6b80;
   --ink-inverse: #ffffff;
 
   --line: rgba(15, 23, 42, 0.08);
@@ -452,7 +452,7 @@ nextjs-portal {
 }
 
 .site-footer-matrix a {
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .not-found-page {
