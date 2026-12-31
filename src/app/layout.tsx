@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og/terra-089.jpg",
-        width: 2880,
-        height: 1900,
+        url: "/og/terra-og.jpg",
+        width: 1200,
+        height: 630,
         alt: "TERRA interactive Earth, astronaut photos and robot motion evaluation",
       },
     ],
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "TERRA · World Models & Spatial Intelligence",
     description:
       "Explore NASA imagery, change a launch angle in a physics simulation, then test motion predictions against four real robot recordings.",
-    images: ["/og/terra-089.jpg"],
+    images: ["/og/terra-og.jpg"],
   },
   appleWebApp: {
     capable: true,
@@ -56,6 +56,36 @@ export const viewport: Viewport = {
   themeColor: "#f8fafc",
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "TERRA",
+      url: "https://terra.statementflow.win/",
+      description:
+        "World Models and Spatial Intelligence research showcase. Experiment 089 is the primary result.",
+      publisher: { "@id": "https://terra.statementflow.win/#author" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://terra.statementflow.win/#author",
+      name: "Wang Guo",
+      url: "https://github.com/wangguode",
+      sameAs: ["https://github.com/wangguode", "https://dev.to/wangguode"],
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "TERRA",
+      codeRepository: "https://github.com/wangguode/terra-world-travel",
+      url: "https://terra.statementflow.win/",
+      license: "https://opensource.org/licenses/MIT",
+      programmingLanguage: ["TypeScript", "JavaScript"],
+      author: { "@id": "https://terra.statementflow.win/#author" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -64,6 +94,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-[var(--bg-ground)] text-[var(--ink)]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

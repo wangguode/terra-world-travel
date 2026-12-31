@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og/terra-089.jpg",
-        width: 2880,
-        height: 1900,
+        url: "/og/terra-og.jpg",
+        width: 1200,
+        height: 630,
         alt: "TERRA tabletop evaluation replay",
       },
     ],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "Documentation & reproducibility · TERRA",
     description:
       "TERRA documentation for the 089 gripper evaluation: offline scoring commands, data and license boundaries, failure modes, and BibTeX citation. No VLA inference.",
-    images: ["/og/terra-089.jpg"],
+    images: ["/og/terra-og.jpg"],
   },
 };
 

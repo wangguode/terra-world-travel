@@ -13,7 +13,8 @@
 - **Comparison explorer (`/#compare`)**: Switch clips and horizons to compare ground-truth, tracking and hold gripper paths using the same recorded XYZ.
 - **Docs (`/docs`)**: Reproducibility commands, data and license boundaries, failure modes, and BibTeX citation.
 - **Reproducibility (`/docs/reproducibility`)**: Offline scoring commands, fixed seeds and dataset revisions, and failure modes from the published outputs.
-- **Archive (`/research`)**: DreamerV3 vs PPO published Atari 100k runs, synthetic spatial-memory experiments 085–088, 3D Earth flight (`/earth`), and a work-in-progress World Models reading index.
+- **Spatial viewer (`/earth`)**: MapLibre demo that renders satellite imagery, elevation and estimated city buildings. Camera motion over recorded maps.
+- **Archive (`/research`)**: DreamerV3 vs PPO published Atari 100k runs, synthetic spatial-memory experiments 085–088, and a work-in-progress World Models reading index.
 
 ## Key pages
 
@@ -25,5 +26,5 @@
 - [Archive](https://terra.statementflow.win/research)
 - [DreamerV3 vs PPO](https://terra.statementflow.win/research/dreamer): Alien last interval 1,007.7 vs 275.4.
 - [Observation 088](https://terra.statementflow.win/research/observation): Targeted checks 71.29% on the equal-mix synthetic replay.
-- [3D Earth flight](https://terra.statementflow.win/earth)
+- [Earth spatial viewer](https://terra.statementflow.win/earth): recorded imagery and elevation, not a live feed or a model prediction.
 - [Source](https://github.com/wangguode/terra-world-travel)

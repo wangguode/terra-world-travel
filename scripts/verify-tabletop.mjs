@@ -80,7 +80,7 @@ try {
   await expect(page.locator('#applications article')).toHaveCount(3);
   for (const [label, scene, horizon] of [['Sort blocks', 'desk01', 15], ['Open door', 'microwave', 6]]) {
     await page.locator('a[href="#compare"]').click();
-    await expect(page.locator('nav [aria-current]')).toHaveText('Replay');
+    await expect(page.locator('nav [aria-current]')).toHaveText('089 replay');
     await button(new RegExp(`^${label} · ${horizon}f`)).click();
     await button('Worst tracking window').click();
     const end = (await page.locator('#compare p').filter({hasText: '→'}).innerText()).match(/→ (\d+)/)[1];
@@ -90,7 +90,7 @@ try {
     await expect(frame).toHaveValue(end);
     await expect(button(`${horizon}f`)).toHaveAttribute('aria-pressed', 'true');
     await ready(scene);
-    await expect(page.locator('nav [aria-current]')).toHaveText('Replay');
+    await expect(page.locator('nav [aria-current]')).toHaveText('089 replay');
   }
   await button('中文').click();
   await page.reload();

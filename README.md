@@ -1,5 +1,9 @@
 # TERRA · World Models & Spatial Intelligence
 
+Experiment 089 asks whether recorded gripper commands predict the next half-second of SO-101 motion better than holding still. TERRA replays four real recordings offline and scores two fixed rules; no VLA inference runs. On desk01 at 15 frames (500 ms), action tracking averages **12.12 mm** error versus **36.16 mm** for holding still, across 550 overlapping windows. These four clips are not a dataset-wide benchmark, and the windows are not independent trials.
+
+[089 results](https://terra.statementflow.win/#evaluation) · [Reproducibility notes](https://terra.statementflow.win/docs/reproducibility) · [GitHub profile](https://github.com/wangguode)
+
 **What can we observe, and what can we predict?** Rotate Earth, inspect an astronaut photograph, change one action in a simulation, then test a prediction against a recorded robot motion. Experiment 089 scores two fixed rules against four real recordings in your browser. No VLA inference runs here.
 
 [![Live](https://img.shields.io/badge/live-terra.statementflow.win-2563eb?style=flat-square)](https://terra.statementflow.win/)
@@ -119,7 +123,7 @@ node public/experiments/run-088.mjs | cmp - public/experiments/088.json
 
 ```bibtex
 @software{wangguode2026terra,
-  author  = {wangguode},
+  author  = {Wang Guo},
   title   = {TERRA: Tabletop Robot Motion Prediction},
   year    = {2026},
   url     = {https://terra.statementflow.win/},

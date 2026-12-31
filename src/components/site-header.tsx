@@ -40,7 +40,7 @@ export function SiteHeader({ variant = "solid" }: SiteHeaderProps) {
           {[
             ["#simulate", t("Simulation", "动作实验")],
             ["#guide", t("World models", "认识世界模型")],
-            ["#evaluation", t("Replay", "真机回放")],
+            ["#evaluation", t("089 replay", "089 回放")],
           ].map(([id, label]) => (
             <a key={id} href={`/${id}`} aria-current={pathname === "/" && active === id ? "page" : undefined}>{label}</a>
           ))}

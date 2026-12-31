@@ -1,5 +1,5 @@
 export const TERRA_BIBTEX = `@software{wangguode2026terra,
-  author  = {wangguode},
+  author  = {Wang Guo},
   title   = {TERRA: Tabletop Robot Motion Prediction},
   year    = {2026},
   url     = {https://terra.statementflow.win/},

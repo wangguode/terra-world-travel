@@ -455,6 +455,64 @@ nextjs-portal {
   color: var(--ink-faint);
 }
 
+.not-found-page {
+  min-height: calc(100dvh - var(--header-h));
+  background: var(--bg-ground);
+  color: var(--ink);
+}
+
+.not-found-wrap {
+  width: var(--wrap);
+  margin: 0 auto;
+  padding: 72px 0 24px;
+}
+
+.not-found-kicker {
+  margin: 0;
+  color: var(--accent);
+  font: 600 12px/1.4 var(--font-mono);
+  letter-spacing: 0.11em;
+}
+
+.not-found-page h1 {
+  margin: 12px 0 16px;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.04em;
+}
+
+.not-found-page p {
+  max-width: 62ch;
+  color: var(--ink-secondary);
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 22px;
+  margin-top: 28px;
+}
+
+.not-found-actions a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 550;
+}
+
+.not-found-actions .terra-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #142033;
+  color: #fff;
+}
+
+.not-found-actions .terra-btn-primary:hover {
+  background: #174ab0;
+}
+
 .cite-block {
   margin: 48px 0 12px;
   padding: 28px;

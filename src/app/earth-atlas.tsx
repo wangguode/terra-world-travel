@@ -101,8 +101,25 @@ export function EarthAtlas() {
         <div className={s.subject}>{t("World models", "世界模型")}</div>
         <h1>{t("What happens", "如果这样做，")}<br/>{t("next?", "接下来会怎样？")}</h1>
         <p>{t("A photo captures a moment. A world model learns how a scene changes when you act.", "照片记录眼前的世界。世界模型从数据中学习，预测一个动作会带来什么变化。")}</p>
+        <aside className={s.primary} aria-labelledby="hero-089-title">
+          <div className={s.kicker}>{t("Experiment 089 · primary result", "实验 089 · 当前主结果")}</div>
+          <p id="hero-089-title">{t(
+            "Can recorded gripper commands predict the next 500 ms better than holding still?",
+            "已记录的夹爪指令，能否比保持不动更准地预测随后 500 ms 的位置？",
+          )}</p>
+          <p className={s.figure}>{t(
+            "desk01 · 15 frames: 12.12 mm tracking vs 36.16 mm hold · 550 windows",
+            "积木分拣 · 15 帧：动作跟随 12.12 mm，位置保持 36.16 mm · 550 个窗口",
+          )}</p>
+          <p className={s.scope}>{t(
+            "Offline replay of four real SO-101 recordings. No VLA inference.",
+            "离线回放四段 SO-101 真机录像。未运行 VLA 推理。",
+          )}</p>
+          <a href="#evaluation">{t("See the 089 results", "查看 089 结果")} →</a>
+        </aside>
         <div className={s.actions}>
-          <a href="#simulate">{t("Run an experiment", "动手做实验")} <ArrowDown size={17}/></a>
+          <a href="#evaluation">{t("See the 089 results", "查看 089 结果")} <ArrowDown size={17}/></a>
+          <a href="#simulate">{t("Run an experiment", "动手做实验")}</a>
           <a href="#guide">{t("Try a prediction", "试着预测一次")} →</a>
         </div>
       </div>
