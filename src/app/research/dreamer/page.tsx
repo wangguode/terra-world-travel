@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     description,
     url,
     type: "article",
-    images: [{ url: "/og/terra-089.jpg", width: 2880, height: 1900, alt: "TERRA evaluation" }],
+    images: [{ url: "/og/terra-og.jpg", width: 1200, height: 630, alt: "TERRA evaluation" }],
   },
-  twitter: { title, description, card: "summary_large_image", images: ["/og/terra-089.jpg"] },
+  twitter: { title, description, card: "summary_large_image", images: ["/og/terra-og.jpg"] },
 };
 export default function Page() {
   return <Explorer />;

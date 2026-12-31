@@ -53,19 +53,6 @@ function ArchiveIndex() {
         "探索性复用 087 的 64 个合成环境。等权混合整条路径命中率：定向 71.29%、随机 66.60%、固定 64.82%。不是独立导航基准。",
       ),
     },
-    {
-      href: "/earth",
-      label: t("3D Earth flight", "三维地球飞行"),
-      title: t("Fly over recorded terrain", "飞越真实地形"),
-      question: t(
-        "What does a spatial viewer show when it renders satellite imagery and elevation, without generating video?",
-        "在不生成视频的前提下，空间浏览器如何呈现卫星影像和高程？",
-      ),
-      scope: t(
-        "MapLibre renders Esri World Imagery, Mapterhorn DEM, and OpenStreetMap data. The camera moves over historical imagery; no future frames are predicted.",
-        "MapLibre 渲染 Esri 卫星影像、Mapterhorn 高程和 OpenStreetMap 数据。移动的是历史影像上的相机视角，并没有预测未来。",
-      ),
-    },
   ];
 
   return (
@@ -82,6 +69,13 @@ function ArchiveIndex() {
               "TERRA 当前可核验实验是 089 夹爪运动预测。下列研究属于同一条世界模型与空间智能路线。每张卡片写明研究问题和已发布的范围边界。",
             )}
           </p>
+          <p className={s.lead}>
+            {t(
+              "Earth is a spatial-viewer demo: MapLibre renders satellite imagery and elevation.",
+              "地球页是空间浏览器演示：MapLibre 呈现卫星影像和高程。",
+            )}{" "}
+            <Link href="/earth">{t("Open the Earth spatial viewer", "打开地球空间浏览器")}</Link>
+          </p>
           <div className={s.grid}>
             {studies.map((study) => (
               <Link className={s.card} href={study.href} key={study.href}>
@@ -92,7 +86,9 @@ function ArchiveIndex() {
               </Link>
             ))}
           </div>
-          <ReadingIndex />
+          <Suspense fallback={<p className={s.lead}>{t("Loading reading index…", "正在载入阅读索引…")}</p>}>
+            <ReadingIndex />
+          </Suspense>
           <ArchiveReturn current="index" />
           <SiteFooter />
         </div>
@@ -102,9 +98,5 @@ function ArchiveIndex() {
 }
 
 export default function ResearchPage() {
-  return (
-    <Suspense fallback={<div className="terra-page"><p className="terra-wrap">{/* static export */}Loading archive…</p></div>}>
-      <ArchiveIndex />
-    </Suspense>
-  );
+  return <ArchiveIndex />;
 }

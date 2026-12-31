@@ -5,7 +5,15 @@
 .copy:lang(zh) h1 { font-size:clamp(38px,5vw,72px); line-height:1.16; letter-spacing:-.05em; }
 .atlas .copy p { max-width:39ch; color:#34465e; font-size:clamp(17px,1.45vw,21px); line-height:1.55; text-wrap:pretty; }
 .copy:lang(zh) p { max-width:22em; line-height:1.75; }
-.actions { display:flex; align-items:center; gap:26px; flex-wrap:wrap; margin-top:34px; font-size:16px; font-weight:500; }
+.primary { margin-top:22px; padding:14px 16px 16px; border:1px solid #c5d7f2; border-radius:14px; background:#ffffffc7; text-align:left; }
+.kicker { color:#1653bd; font:600 11px/1.4 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }
+.atlas .copy .primary p { max-width:none; margin:8px 0 0; font-size:15px; line-height:1.5; color:#24364c; }
+.copy:lang(zh) .primary p { max-width:none; line-height:1.65; }
+.atlas .copy .figure { font-weight:600; color:#0a1427; }
+.atlas .copy .scope { font-size:13px; color:#4b5d73; }
+.primary a { display:inline-flex; margin-top:10px; color:#134db1; font-weight:600; font-size:14px; }
+.primary a:hover { text-decoration:underline; }
+.actions { display:flex; align-items:center; gap:26px; flex-wrap:wrap; margin-top:22px; font-size:16px; font-weight:500; }
 .actions a:first-child { color:white; background:#155dd9; border-radius:50px; padding:14px 24px; }
 .actions a:first-child:hover { background:#124bad; }
 .actions a+a { color:#134db1; }
@@ -44,7 +52,8 @@
   .stage {grid-template-columns:minmax(0,1fr); gap:32px; text-align:center;}
   .copy h1 {margin:12px 0 16px;}
   .copy p {margin:auto;}
-  .actions {margin-top:22px; justify-content:center; font-size:13px; gap:14px;}
+  .primary { text-align:left; }
+  .actions {margin-top:18px; justify-content:center; font-size:13px; gap:14px;}
   .sphere {width:min(76%,370px);}
   .rail {gap:18px 10px;}
   .rail button[aria-pressed] {flex-direction:column;text-align:center;}
